@@ -7,3 +7,4 @@ ipykernel
 Pillow
 torch
 tqdm
+scipy

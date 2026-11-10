@@ -53,3 +53,16 @@ model, checkpoint = load_model(output_dir / "best.pt")
 image, mask = validation_data[0]
 plot_prediction(model, image, mask, threshold=checkpoint["threshold"])
 ```
+
+## Separate and evaluate nucleus instances
+
+The U-Net predicts one semantic foreground mask. Marker-controlled watershed can split that
+foreground into separately labeled nucleus instances and evaluate them against the original
+per-nucleus masks:
+
+```powershell
+python -m src.unet.evaluate_watershed --output-dir outputs/unet_baseline_128 --tune
+```
+
+This writes instance precision, recall, F1, Data Science Bowl-style mean average precision,
+per-image results, density-stratified metrics, and presentation figures to the output directory.
