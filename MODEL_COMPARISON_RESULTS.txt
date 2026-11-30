@@ -1,0 +1,81 @@
+PRELIMINARY SHARED-VALIDATION COMPARISON: UNET VS YOLOV8N-SEG
+Date: 2026-11-23
+
+This preliminary 134-image comparison has been superseded by the leakage-free
+67-image result in FINAL_TEST_COMPARISON_RESULTS.txt.
+
+Protocol
+--------
+- Dataset: 2018 Data Science Bowl nuclei segmentation dataset.
+- Seed: 42.
+- Shared training images: 536.
+- Shared held-out images evaluated: 134.
+- Ground-truth nuclei scored by both models: 6,618 at native resolution.
+- U-Net input: 128 x 128; 486,553 parameters; marker-controlled watershed.
+- YOLO input: 640 x 640; 3,385,123 parameters; 100 training epochs from
+  pretrained yolov8n-seg.pt.
+- YOLO evaluation settings: confidence 0.25, NMS IoU 0.50, instance match IoU
+  0.50, maximum 1,000 detections.
+- Timing device for both models: NVIDIA GeForce RTX 3060.
+
+Overall results on the same 134 images and 6,618 nuclei
+-------------------------------------------------------
+Metric                         U-Net + watershed    YOLOv8n-Seg
+Foreground Dice                      0.8211             0.8973
+Foreground IoU                       0.7317             0.8205
+Instance precision                   0.6585             0.8608
+Instance recall                      0.5302             0.8220
+Instance F1                          0.5874             0.8409
+False negative rate                  0.4698             0.1780
+DSB mAP (IoU 0.50:0.95)              0.2889             0.5498
+Mean merge errors / image            3.3582             1.8433
+Mean split errors / image            4.7388             1.3358
+Median end-to-end ms / image        36.2884            12.5388
+FPS from median latency             27.5570            79.7527
+
+YOLO improved instance F1 by 0.2535 absolute, reduced FNR by 0.2918 absolute,
+and ran about 2.89 times faster by median latency. Its parameter count is about
+6.96 times larger than the compact U-Net.
+
+Instance F1 by density tertile
+------------------------------
+Density group                  U-Net + watershed    YOLOv8n-Seg
+Low                                   0.6978             0.9139
+Medium                                0.6934             0.9107
+High                                  0.5345             0.8121
+
+Primary artifacts
+-----------------
+- YOLO checkpoint:
+  outputs/yolov8n_seg/train_run/weights/best.pt
+- YOLO metrics:
+  outputs/yolov8n_seg/yoloseg_metrics.json
+- YOLO per-image results:
+  outputs/yolov8n_seg/yoloseg_per_image.csv
+- U-Net metrics:
+  outputs/unet_baseline_128/watershed_metrics.json
+- U-Net per-image results:
+  outputs/unet_baseline_128/watershed_per_image.csv
+- Comparison figure:
+  outputs/yolov8n_seg/results/yoloseg_vs_unet_comparison.png
+- Repository copy of comparison figure:
+  results/comparison/yoloseg_vs_unet_comparison.png
+- Training curves and qualitative/density figures:
+  outputs/yolov8n_seg/results/
+
+Interpretation and limitations
+------------------------------
+- This is a shared held-out/validation comparison, not a fully independent
+  final test estimate. YOLO used 67 of the 134 images for validation during
+  training; the U-Net checkpoint and watershed parameters were selected using
+  the 134-image validation set.
+- Both models were evaluated against identical native-resolution ground truth.
+  This corrected the old U-Net evaluator, which resized ground truth to 128 x
+  128 and silently omitted 126 tiny nuclei.
+- YOLO begins from pretrained weights while the compact U-Net training code
+  initializes from scratch, and the models use different input resolutions.
+- Timing was measured on the same GPU, but each pipeline has different batching
+  and preprocessing behavior. Treat the timing as practical end-to-end latency,
+  not an isolated kernel benchmark.
+- Generated datasets, checkpoints, and output files are ignored by Git. Nothing
+  has been pushed.

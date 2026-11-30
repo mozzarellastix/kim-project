@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import copy
 import csv
 import json
 import time
@@ -51,6 +52,63 @@ UNET_REFERENCE = {
 }
 
 
+def load_unet_reference(path: Path | None) -> dict:
+    """Load measured U-Net metrics while retaining defaults for legacy result files."""
+    reference = copy.deepcopy(UNET_REFERENCE)
+    if path is None or not path.exists():
+        return reference
+
+    measured = json.loads(path.read_text(encoding="utf-8"))
+    reference["parameters_count"] = int(
+        measured.get("parameter_count", reference["parameters_count"])
+    )
+    reference["val_pixel_dice"] = float(
+        measured.get("mean_fg_dice", reference["val_pixel_dice"])
+    )
+    reference["val_pixel_iou"] = float(
+        measured.get("mean_fg_iou", reference["val_pixel_iou"])
+    )
+    reference["unet_inference_ms_per_image"] = float(
+        measured.get(
+            "unet_inference_ms_per_image",
+            1000.0
+            * float(measured.get("unet_inference_seconds", 0.0))
+            / max(int(measured.get("validation_images", 1)), 1),
+        )
+    )
+    reference["watershed_ms_per_image"] = float(
+        measured.get(
+            "median_postprocess_ms",
+            measured.get("watershed_ms_per_image", reference["watershed_ms_per_image"]),
+        )
+    )
+    reference["total_ms_per_image"] = (
+        reference["unet_inference_ms_per_image"] + reference["watershed_ms_per_image"]
+    )
+
+    for destination, source in (
+        ("connected_components", measured.get("connected_component_baseline", {})),
+        ("watershed", measured),
+    ):
+        for key in ("precision", "recall", "f1", "mean_image_f1", "mean_average_precision"):
+            if key in source:
+                reference[destination][key] = float(source[key])
+        reference[destination]["fnr"] = float(
+            source.get("global_fnr", 1.0 - reference[destination]["recall"])
+        )
+
+    for name, group in measured.get("density_groups", {}).items():
+        if name not in reference["density_groups"]:
+            continue
+        for key in ("images", "precision", "recall", "f1"):
+            if key in group:
+                reference["density_groups"][name][key] = group[key]
+        reference["density_groups"][name]["fnr"] = float(
+            group.get("fnr", 1.0 - float(reference["density_groups"][name]["recall"]))
+        )
+    return reference
+
+
 def instances_to_label_map(instances: np.ndarray, shape: tuple[int, int]) -> np.ndarray:
     """Convert (N, H, W) binary instance stack into a 2D integer label map (H, W)."""
     labels = np.zeros(shape, dtype=np.int32)
@@ -86,13 +144,14 @@ def infer_and_evaluate_split(
     nms_iou: float = 0.5,
     max_det: int = 1000,
     eval_iou_thresh: float = 0.5,
+    device: str | None = None,
 ) -> tuple[list[dict[str, float | int | str]], list[dict]]:
     """Run timed end-to-end YOLOv8n-Seg inference + evaluation across `image_ids`."""
     # GPU warm-up pass on first image
     if image_ids:
         first_dir = id_to_path[image_ids[0]]
         first_img = str(first_dir / "images" / f"{image_ids[0]}.png")
-        _ = model.predict(first_img, imgsz=imgsz, verbose=False)
+        _ = model.predict(first_img, imgsz=imgsz, device=device, verbose=False)
 
     rows: list[dict[str, float | int | str]] = []
     visual_cache: list[dict] = []
@@ -123,6 +182,7 @@ def infer_and_evaluate_split(
             conf=conf,
             iou=nms_iou,
             max_det=max_det,
+            device=device,
             retina_masks=True,
             verbose=False,
         )[0]

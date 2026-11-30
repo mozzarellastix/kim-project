@@ -11,9 +11,9 @@ from ultralytics import YOLO
 
 from src.yoloseg.data import create_shared_splits, find_image_dirs
 from src.yoloseg.evaluate import (
-    UNET_REFERENCE,
     compute_and_save_density_figures,
     infer_and_evaluate_split,
+    load_unet_reference,
     save_training_curves_from_yolo_csv,
     save_yolo_examples_figure,
     save_yolo_pipeline_figure,
@@ -42,6 +42,18 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--conf", type=float, default=0.25)
     parser.add_argument("--nms-iou", type=float, default=0.50)
     parser.add_argument("--eval-iou", type=float, default=0.50)
+    parser.add_argument(
+        "--device",
+        type=str,
+        default=None,
+        help="Ultralytics device, for example '0', '1', or 'cpu'",
+    )
+    parser.add_argument(
+        "--unet-metrics",
+        type=Path,
+        default=Path("outputs/unet_baseline_128/watershed_metrics.json"),
+        help="Measured U-Net metrics JSON used for comparison (built-in baseline if absent)",
+    )
     return parser.parse_args()
 
 
@@ -61,6 +73,7 @@ def main() -> None:
 
     eval_ids = list(splits[args.eval_split])
     model = YOLO(str(args.weights))
+    unet_reference = load_unet_reference(args.unet_metrics)
 
     rows, visual_cache = infer_and_evaluate_split(
         model=model,
@@ -70,6 +83,7 @@ def main() -> None:
         conf=args.conf,
         nms_iou=args.nms_iou,
         eval_iou_thresh=args.eval_iou,
+        device=args.device,
     )
 
     summary = aggregate_rows(rows)
@@ -77,7 +91,7 @@ def main() -> None:
     summary["density_groups"] = density_info["tertiles_3way"]
     summary["density_groups_2way"] = density_info["median_2way"]
     summary["median_nuclei_threshold"] = density_info["median_nuclei_threshold"]
-    summary["unet_reference_comparison"] = UNET_REFERENCE
+    summary["unet_reference_comparison"] = unet_reference
 
     # Write per-image CSV (matching Silvia's watershed_per_image.csv + Christian's extra columns)
     per_image_csv = args.output_dir / "yoloseg_per_image.csv"
@@ -97,7 +111,7 @@ def main() -> None:
         results_dir / "yoloseg_vs_unet_comparison.png",
         summary,
         density_info["tertiles_3way"],
-        UNET_REFERENCE,
+        unet_reference,
     )
     yolo_train_csv = args.weights.parent.parent / "results.csv"
     save_training_curves_from_yolo_csv(yolo_train_csv, results_dir / "training_curves.png")

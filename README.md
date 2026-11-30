@@ -1,44 +1,77 @@
-# Nuclei Segmentation — Lightweight YOLOv8n-Seg Pipeline (Team 10)
+# Nuclei Segmentation — U-Net + Watershed and YOLOv8n-Seg
 
-This repository implements the **YOLOv8n-Seg** pipeline for **Team 10 (Christian Saldana & Silvia Flores-Osuna)** on the 2018 Data Science Bowl (`DSB2018`) dataset, structured to mirror [`kim-project-unet`](file:///c:/Users/casal/Downloads/kim-project-unet) for a direct, reproducible comparison against the compact **U-Net + Marker-Controlled Watershed** baseline.
+Team 10's comparison of two nuclei-instance-segmentation pipelines on the 2018 Data Science Bowl dataset:
 
-## Research Questions Addressed
+- a compact semantic U-Net followed by marker-controlled watershed; and
+- YOLOv8n-Seg, which predicts instance masks directly.
 
-1. **RQ1 — Segmentation Accuracy**: Compares YOLOv8n-Seg vs. U-Net + Watershed using **Foreground Pixel Dice**, **Foreground Pixel IoU**, **Instance Precision / Recall / F1** (at $\text{IoU} \ge 0.50$ and $\text{IoU} \ge 0.30$), and **DSB2018 mAP** ($\text{IoU } 0.50:0.95:0.05$).
-2. **RQ2 — Accuracy–Speed Tradeoff**: Measures end-to-end processing time in **milliseconds per image** (broken down into **preprocessing**, **inference**, and **postprocessing**, with `torch.cuda.synchronize()`), reporting both **median ms/image** and **FPS** alongside Dice and Instance F1.
-3. **RQ3 — Nucleus Crowding & Error Analysis**: Evaluates **False Negative Rate ($\text{FNR} = 1 - \text{Recall}$)** (missed nuclei), **Merge Errors** (single prediction covering $\ge 50\%$ of $\ge 2$ ground-truth nuclei), and **Split Errors** across both:
-   - **2-Way Median Split** (`Low-Density` vs. `High-Density`)
-   - **3-Way Tertile Split** (`Low`, `Medium`, `High` — matching `kim-project-unet`)
+Both evaluators use the same seed-42 split and the same foreground, instance, DSB mAP, crowding, merge/split-error, and timing definitions.
 
-## Project Structure (Mirrors `kim-project-unet`)
+## Environment
 
-- `YoloSeg.ipynb` — Complete, self-contained Google Colab / Jupyter notebook for end-to-end data extraction, polygon conversion, YOLOv8n-Seg training, timing/accuracy evaluation, and publication figure generation.
-- `src/yoloseg/data.py` — Reproducible dataset splitting (`shared_unet` seed-42 split and `legacy_numpy` split) and binary PNG mask $\to$ YOLO polygon conversion.
-- `src/yoloseg/metrics.py` — Pixel Dice/IoU, Hungarian instance matching (`match_instances`), DSB mAP, FNR, merge/split error quantification, and micro/macro aggregation.
-- `src/yoloseg/train.py` — CLI entry point for dataset conversion and `yolov8n-seg.pt` fine-tuning.
-- `src/yoloseg/evaluate.py` — Timed evaluation pipeline and publication-ready figure generators matching Silvia's U-Net visualizations.
-- `evaluate_yoloseg.py` — Top-level evaluation script (mirrors `evaluate_watershed.py`).
+Create a project-local virtual environment and install the dependencies:
 
-## Quick Start (CLI)
-
-```powershell
-py -m venv .venv
-.\.venv\Scripts\Activate.ps1
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
 python -m pip install -r requirements.txt
-
-# 1. Train YOLOv8n-Seg on the shared seed-42 split
-python -m src.yoloseg.train --data-dir data/stage1_train --epochs 100 --imgsz 640 --batch 32
-
-# 2. Evaluate on the 67-image test split (or --eval-split unet_val_134 for all 134 held-out images)
-python evaluate_yoloseg.py --weights outputs/yolov8n_seg/train_run/weights/best.pt --eval-split test
 ```
 
-## Output Files & Figures Generated
+On Windows PowerShell, activate with `.\.venv\Scripts\Activate.ps1` instead. Development and test dependencies are available through `requirements-dev.txt`.
 
-- `yoloseg_metrics.json` — Complete JSON summary (matches `watershed_metrics.json` + timing, Dice/IoU, FNR, and merge errors).
-- `yoloseg_per_image.csv` — Per-image metrics table (matches `watershed_per_image.csv` + `fg_dice`, `fg_iou`, `fnr`, `merge_errors`, `time_ms`, and density labels).
-- `results/training_curves.png` — Training & validation segmentation loss, mask precision/recall, and mAP curves.
-- `results/yoloseg_pipeline.png` — 6-panel visual workflow from microscopy input to predicted instances and boundary overlay.
-- `results/yoloseg_examples.png` — 3x4 visual comparison across Low, Medium, and High nuclear density.
-- `results/yoloseg_density_metrics.png` — Density-stratified bar charts (3-way tertiles and 2-way median split with FNR and merge errors).
-- `results/yoloseg_vs_unet_comparison.png` — Direct head-to-head comparison of YOLOv8n-Seg vs. Silvia's U-Net + Watershed across RQ1, RQ2, and RQ3.
+The dataset is expected at `data/stage1_train/<image-id>/{images,masks}`. Data, model checkpoints, and generated output directories are intentionally ignored by Git.
+
+## Compact U-Net + watershed
+
+Run a small end-to-end training check:
+
+```bash
+python -m src.unet.train --epochs 1 --limit 20 --base-channels 16 --batch-size 4
+```
+
+Train the 128-pixel baseline used by the project:
+
+```bash
+python -m src.unet.train \
+  --epochs 5 --image-size 128 --base-channels 8 --batch-size 8 \
+  --output-dir outputs/unet_baseline_128
+```
+
+Evaluate connected components and marker-controlled watershed:
+
+```bash
+python evaluate_unet.py --output-dir outputs/unet_baseline_128 --tune
+```
+
+The equivalent module command is `python -m src.unet.evaluate_watershed`. Evaluation records foreground Dice/IoU, instance precision/recall/F1 at IoU 0.50 and 0.30, DSB mAP, FNR, merge/split errors, density-stratified results, and inference/postprocessing time. Use `--refresh-cache` to re-run and re-time U-Net inference instead of using cached probability maps.
+
+## YOLOv8n-Seg
+
+Train on the shared seed-42 split:
+
+```bash
+python -m src.yoloseg.train \
+  --data-dir data/stage1_train --epochs 100 --imgsz 640 --batch 32
+```
+
+Evaluate on the 67-image test split:
+
+```bash
+python evaluate_yoloseg.py \
+  --weights outputs/yolov8n_seg/train_run/weights/best.pt \
+  --eval-split test \
+  --unet-metrics outputs/unet_baseline_128/watershed_metrics.json
+```
+
+Use `--eval-split unet_val_134` for the full held-out set used by the U-Net. When the specified U-Net metrics file exists, the comparison figure uses those measured results; otherwise it falls back to the checked-in reference values.
+
+## Important files
+
+- `src/unet/` — U-Net data, model, training, prediction, watershed, and evaluation code.
+- `src/yoloseg/` — YOLO data conversion, training, metrics, and evaluation code.
+- `evaluate_unet.py` and `evaluate_yoloseg.py` — top-level evaluation entry points.
+- `UNET_IMPLEMENTATION_NOTES.txt` — implementation and verification handoff.
+- `MODEL_COMPARISON_RESULTS.txt` — final shared-data comparison and limitations.
+- `FINAL_TEST_COMPARISON_RESULTS.txt` — untouched 67-image final-test comparison.
+- `UNET_PRESENTATION_NOTES.md` and `PRESENTATION_NOTES.md` — model-specific presentation notes.
+- `results/` — checked-in reference figures; new run outputs are written beneath `outputs/`.

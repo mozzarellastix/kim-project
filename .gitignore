@@ -1,0 +1,10 @@
+.venv/
+data/
+datasets/
+.ipynb_checkpoints/
+__pycache__/
+*.py[cod]
+*.pt
+.pytest_cache/
+outputs/
+models/
