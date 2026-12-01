@@ -1,0 +1,423 @@
+CODE WALKTHROUGH: U-NET + WATERSHED AND YOLOv8n-SEG
+=================================================
+
+This guide describes the current code after the merge cleanup. All paths
+are relative to the project root. This is an explanation of the code and
+existing artifacts, not a new training run or verification of old results.
+
+1. THE BIG PICTURE
+------------------
+The project compares two ways to identify individual nuclei in microscopy
+images. A mask is an image-sized array identifying pixels of interest.
+
+Semantic segmentation asks: which pixels belong to ANY nucleus?
+Instance segmentation asks: which pixels belong to EACH separate nucleus?
+
+U-Net predicts a combined foreground probability map. Watershed then tries
+to split that foreground into separate nuclei. YOLOv8n-Seg predicts object
+instances and their masks through the Ultralytics library.
+
+The main paths through the code are:
+
+  U-Net training:
+    src/unet/train.py
+      -> data.py loads images and combined masks
+      -> model.py predicts pixel scores
+      -> metrics.py calculates training loss
+      -> best.pt stores the best validation checkpoint
+
+  U-Net evaluation:
+    evaluate_unet.py -> src/unet/evaluate_watershed.py
+      -> predict.py reloads the checkpoint
+      -> watershed.py separates individual nuclei
+      -> src/yoloseg/metrics.py scores the predictions
+
+  YOLO training:
+    src/yoloseg/train.py -> data.py converts masks to polygon labels
+      -> Ultralytics trains YOLO -> train_run/weights/best.pt
+
+  YOLO evaluation:
+    evaluate_yoloseg.py -> src/yoloseg/evaluate.py
+      -> src/yoloseg/metrics.py scores predictions
+      -> CSV/JSON results and comparison figures
+
+Despite its folder name, src/yoloseg/metrics.py is the shared evaluation
+implementation used by BOTH pipelines.
+
+2. DATA AND SPLITS
+-------------------
+Expected dataset layout:
+
+  data/stage1_train/<image-id>/images/<image-id>.png
+  data/stage1_train/<image-id>/masks/<mask-file>.png
+
+Each sample has one microscopy image and multiple mask files, one per
+nucleus. U-Net combines these masks during training. Instance evaluation
+uses the separate original masks to check whether individual nuclei match.
+
+A split.json file lists the image IDs belonging to each partition:
+  train: used to update model weights.
+  val: used to select checkpoints and tune settings.
+  test: used to evaluate the frozen pipeline.
+
+With all 670 images, the default U-Net seed-42 split is 536 train/134 val.
+YOLO's default shared split keeps the same 536 training images and divides
+the held-out 134 into 67 validation and 67 test images. Its unet_val_134 key
+contains the combined held-out set; it is not another independent dataset.
+
+Use U-Net's --split-file to supply a three-way split. Training uses its
+train/val IDs and preserves the test IDs in the output split.json. The merge
+cleanup removed code that had silently replaced this with a random split.
+
+3. U-NET FILES
+---------------
+
+src/unet/data.py
+  Finds samples, creates reproducible splits, and loads training data.
+
+  find_image_ids() finds valid samples in sorted order. create_split() uses
+  a seeded Python shuffle. save_split() writes the selected IDs to JSON.
+
+  NucleiDataset.__getitem__() reads an RGB image, combines all nucleus masks
+  into one binary target, resizes the image and target, and scales RGB values
+  to 0 through 1. Images use bilinear interpolation; masks use nearest-neighbor
+  interpolation so their binary values remain meaningful. Training optionally
+  flips the image and mask together, horizontally and vertically.
+
+  One returned image has shape [3, height, width]. Its target has shape
+  [1, height, width]. Individual nucleus identities are deliberately absent
+  from this combined semantic training target.
+
+src/unet/model.py
+  Defines the compact U-Net neural network using PyTorch.
+
+  DoubleConv contains two convolution/BatchNorm/ReLU sequences. DownBlock
+  pools features to a smaller spatial size and applies DoubleConv. UpBlock
+  increases spatial size using a transposed convolution and combines the
+  result with the corresponding encoder features through a skip connection.
+
+  UNet.forward() runs four down blocks and four up blocks. The final 1x1
+  convolution returns one logit, or raw foreground score, per pixel. Sigmoid
+  converts logits into probabilities later.
+
+  base_channels controls network width. The documented compact baseline uses
+  8, while the class and training CLI default to 32. These produce different
+  model sizes, so use the experiment's actual command when reproducing it.
+
+src/unet/metrics.py
+  Provides the TRAINING loss and semantic validation metrics.
+
+  soft_dice_loss() measures overlap using continuous foreground probabilities.
+  BCEDiceLoss combines binary cross-entropy and Dice loss with equal weight
+  by default. Training adjusts weights to reduce this loss.
+  segmentation_scores() thresholds predictions and calculates pixel Dice/IoU.
+  These describe combined foreground overlap, not individual nucleus matches.
+
+src/unet/train.py
+  Coordinates the U-Net training run.
+
+  parse_args() reads settings such as epochs, learning rate, image size,
+  base channels, batch size, output directory, and split file.
+  seed_everything() seeds Python, NumPy, and PyTorch randomness.
+  choose_device() selects CPU or CUDA.
+
+  main() obtains the split, builds datasets and DataLoaders, creates U-Net,
+  and configures AdamW plus a learning-rate scheduler. run_epoch() processes
+  batches and calculates loss and overlap scores. It updates weights during
+  training; validation disables gradients and does not update weights.
+
+  After each epoch, validation Dice drives the scheduler. An improved
+  validation Dice saves best.pt. history.csv records the epoch metrics.
+  The checkpoint contains weights plus image size, base channels, threshold,
+  epoch, and validation Dice, allowing the model to be reconstructed later.
+
+  --limit selects a small subset for a quick check. It cannot be combined
+  with --split-file. The corrected code loads or creates the split once.
+
+src/unet/predict.py
+  Loads a trained checkpoint and displays semantic predictions.
+
+  load_model() reconstructs U-Net with the saved width, restores its weights,
+  moves it to the chosen device, and switches to evaluation mode.
+  plot_prediction() displays the image, target, probability map, and binary
+  prediction. It does not run watershed or the full instance evaluation.
+
+src/unet/watershed.py
+  Converts foreground probability maps into separate labeled objects.
+
+  watershed_instances() thresholds probabilities, fills holes, removes small
+  foreground components, and computes a distance transform. Pixels farther
+  inside an object have larger distance values. Local peaks become markers.
+  A priority-based flood assigns foreground pixels to those markers.
+
+  It returns an instance label image, the distance map, and the marker map.
+  Label 0 is background; positive integers identify predicted nuclei.
+  Threshold, marker spacing, minimum component size, and minimum peak height
+  influence whether nearby nuclei merge or individual nuclei split too much.
+
+  connected_component_instances() is a simpler baseline: each disconnected
+  foreground region becomes one object, so touching nuclei can stay merged.
+  The file also contains IoU/matching helpers. The current full evaluator
+  uses the common scoring implementation in src/yoloseg/metrics.py instead.
+
+src/unet/evaluate_watershed.py
+  Runs the full U-Net instance evaluation and generates artifacts.
+
+  main() loads best.pt and the selected split.json partition. It predicts
+  probability maps or reuses validation_probabilities.npz. --refresh-cache
+  forces fresh inference. Use separate results directories for different
+  splits: the cache name is reused, and the code checks its length rather
+  than verifying image identities or checkpoint identity.
+
+  load_target_instances() reads native-resolution masks for scoring.
+  evaluate_parameters() runs watershed at model resolution, resizes integer
+  labels to native resolution using nearest-neighbor interpolation, and calls
+  the shared per-image metrics. This avoids shrinking the ground truth and
+  losing tiny nuclei before scoring.
+
+  tune_parameters() tests 45 combinations of foreground threshold, marker
+  distance, and minimum component size, selecting the highest aggregate F1.
+  With --tune, the evaluator writes watershed_parameters.json. Otherwise, it
+  reads saved parameters if present or uses WatershedParameters defaults.
+  Tune on validation, then evaluate test with frozen settings.
+
+  It also evaluates connected components, groups images by nucleus count,
+  and writes metrics, per-image rows, tuning tables, and presentation figures.
+  Density here means nucleus count per image, not count per physical area.
+
+  Useful arguments:
+    --output-dir: checkpoint and split directory.
+    --results-dir: optional separate destination for evaluation artifacts.
+    --eval-split: split.json key, such as val or test.
+    --parameters-file: JSON containing frozen watershed settings.
+
+4. YOLO FILES
+--------------
+
+src/yoloseg/data.py
+  Prepares raw nuclei data for YOLO and loads evaluation masks.
+
+  find_image_dirs() maps sample IDs to directories. create_shared_splits()
+  implements the shared split above, supports a legacy NumPy shuffle, and
+  can import a U-Net split. When importing, it divides the supplied val list
+  in half; it does not preserve a separate test list from that source file.
+
+  mask_to_yolo_polygon() finds each mask's largest external contour and
+  normalizes coordinates to 0 through 1. Label lines start with class 0,
+  the single nucleus class. Masks without at least three contour points
+  are skipped because they cannot form a valid polygon.
+
+  build_yolo_dataset() copies images, writes polygon labels, and creates
+  the Ultralytics dataset YAML. With clean=True, it removes and rebuilds
+  the selected generated dataset directory.
+  load_gt_instances() reads original individual binary masks for scoring.
+
+src/yoloseg/train.py
+  Prepares data and fine-tunes a pretrained YOLO segmentation model.
+
+  main() saves split.json and dsb2018.yaml, builds the converted dataset,
+  loads weights, and calls model.train(). Defaults include yolov8n-seg.pt,
+  100 epochs, input size 640, and batch size 32. Outputs go beneath
+  output-dir/train_run, including weights/best.pt.
+
+  The network and core training implementation come from ultralytics;
+  this repository does not define its own YOLO model.py.
+  --unet-split and --split-mode control how image partitions are chosen.
+
+src/yoloseg/metrics.py
+  Defines the common evaluation rules for BOTH pipelines.
+
+  compute_foreground_metrics() calculates pixel Dice/IoU.
+  compute_iou_matrix() compares each predicted nucleus with each true one.
+  match_instances() uses one-to-one Hungarian matching: a prediction cannot
+  count as several correct detections. Primary matching uses IoU >= 0.50.
+  evaluate_single_image() adds relaxed matching at 0.30, DSB-style mAP,
+  false negative rate, and merge/split errors.
+  aggregate_rows() combines per-image rows into dataset summaries.
+
+  DSB-style mAP here averages TP/(TP+FP+FN) across IoU thresholds from
+  0.50 to 0.95. It is not the same calculation as Ultralytics/COCO AP.
+
+src/yoloseg/evaluate.py
+  Runs YOLO inference and creates visualizations/comparison figures.
+
+  infer_and_evaluate_split() warms up the model, predicts one image at a
+  time, converts masks to native resolution, scores them, and records timing.
+  It applies confidence filtering/NMS and defaults to at most 1,000 detections.
+  It also retains images and masks for later plotting.
+
+  Plotting helpers draw instance colors, boundaries, pipeline panels,
+  examples, density plots, training curves, and the head-to-head comparison.
+
+  load_unet_reference() reads a supplied U-Net metrics JSON. Missing/legacy
+  fields retain historical UNET_REFERENCE defaults. A comparison figure can
+  therefore contain fallback values. Supply the matching measured JSON when
+  comparing a particular pair of experiments.
+
+5. ROOT ENTRY POINTS AND PACKAGE FILES
+--------------------------------------
+
+evaluate_unet.py
+  Short command-line entry point for src.unet.evaluate_watershed.main().
+  It does not implement a second evaluation algorithm.
+
+evaluate_watershed.py
+  Compatibility entry point for the older command name. After cleanup it
+  delegates to the same U-Net evaluator rather than an outdated duplicate.
+
+watershed.py
+  Compatibility imports for public watershed helpers. The implementation is
+  in src/unet/watershed.py; edit that package file to change the algorithm.
+
+evaluate_yoloseg.py
+  Reads arguments/splits, loads weights, calls the YOLO evaluator, aggregates
+  results, and saves JSON/CSV/figures. --unet-metrics selects the U-Net results
+  used in the comparison. --eval-split defaults to test; other choices are
+  val and unet_val_134. If output-dir/split.json is absent, it generates a
+  default shared seed-42 split. Use an experiment's saved split with its
+  checkpoint when reproducing results.
+
+src/__init__.py, src/unet/__init__.py, src/yoloseg/__init__.py
+  Mark directories as Python packages. src/unet/__init__.py also exposes
+  UNet as a convenient import. They do not start training or evaluation.
+
+6. UNDERSTANDING THE METRICS
+-----------------------------
+TP: a prediction matched to a true nucleus at the chosen IoU threshold.
+FP: an unmatched prediction. FN: an unmatched true nucleus.
+
+  Precision = TP / (TP + FP): how many predictions were correct?
+  Recall = TP / (TP + FN): how many true nuclei were found?
+  F1 = 2*TP / (2*TP + FP + FN): balances precision and recall.
+  FNR = FN / (TP + FN): fraction of true nuclei missed.
+  IoU = intersection / union: overlap between two masks.
+  Dice = 2*intersection / (predicted area + true area).
+
+Pixel metrics ignore object identity. Two touching nuclei can have a good
+combined foreground mask while still being incorrectly counted as one.
+
+Merge errors count predictions covering at least half of each of two or
+more true nuclei. Split errors count true nuclei overlapped by two or more
+predictions, each having at least half its own area inside that true nucleus.
+
+Global precision/recall/F1 pool counts across images. mean_image_* fields
+average image scores equally. They can differ because crowded images contain
+many more nuclei than sparse ones.
+
+Timing needs context. U-Net inference is timed across batches including data
+loading and averaged across images. Per-image postprocessing covers watershed
+and label resizing; watershed_seconds additionally includes evaluation work.
+YOLO times image loading, model.predict(), and mask postprocessing per image,
+excluding metric calculation. These are practical pipeline timings rather
+than identical isolated neural-network benchmarks.
+
+7. NOTEBOOKS, DOCUMENTATION, RESULTS, AND SUPPORT FILES
+------------------------------------------------------
+
+README.md
+  Main setup and command reference for both pipelines.
+
+requirements.txt / requirements-dev.txt
+  Runtime dependencies / runtime dependencies plus pytest. main.ipynb also
+  imports scikit-learn and seaborn, which are not in the runtime list; running
+  notebooks requires a suitable Python kernel and their additional imports.
+
+.gitignore
+  Excludes environments, datasets, checkpoints, caches, and generated output.
+  Ignore rules do not remove files that Git already tracks.
+
+main.ipynb
+  Small exploration notebook: reads the labels CSV and displays an example
+  image and one nucleus mask. It is not the U-Net training implementation.
+
+YoloSeg.ipynb
+  Interactive YOLO workflow with setup/Colab support, data conversion,
+  training, evaluation, and figures. It contains separate implementations
+  and historical U-Net reference values, and uses some different output paths.
+  The command-line modules are the current shared implementation.
+
+UNET_IMPLEMENTATION_NOTES.txt
+  Historical handoff describing integration, earlier checks, evaluation
+  corrections, and experiments. It is not an automatically updated work log.
+
+UNET_PRESENTATION_NOTES.md / PRESENTATION_NOTES.md
+  U-Net speaking notes / YOLO-and-comparison presentation notes. They include
+  older baseline numbers; match the experiment and split before quoting them.
+
+MODEL_COMPARISON_RESULTS.txt
+  Preliminary 134-image comparison. It explicitly says the final 67-image
+  comparison supersedes it.
+
+FINAL_TEST_COMPARISON_RESULTS.txt
+  Recorded final 67-image comparison, including the stated validation-only
+  selection/tuning protocol, artifact paths, and remaining limitations.
+  Editing code does not rerun experiments or update these recorded numbers.
+
+watershed_metrics.json
+  Checked-in historical U-Net aggregate results, not necessarily the newest run.
+watershed_per_image.csv
+  Historical per-image U-Net results.
+watershed_tuning.csv
+  Historical watershed parameter-search results.
+
+team10_proposal_final.pdf
+  Project proposal and research context; not executable code.
+
+results/
+  Reference figures, including comparison/ and final_test/ artifacts.
+outputs/
+  Local run artifacts: checkpoints, splits, caches, parameters, tables,
+  metrics, and figures. Choose the folder belonging to the intended run.
+datasets/
+  Generated YOLO images and polygon labels. Raw images belong under data/.
+yolov8n-seg.pt
+  Local pretrained checkpoint used as a starting point for YOLO training.
+.venv/ and __pycache__/
+  Local Python environment and generated bytecode caches, respectively.
+
+tests/test_unet_pipeline.py
+  Six test cases: three training split modes, watershed separation, common
+  U-Net evaluation metrics, and reading measured U-Net reference results.
+  Split tests check saved JSON and the datasets' actual IDs, keeping supplied
+  test IDs out of training/validation. They use zero training epochs, so they
+  verify setup behavior rather than learning quality or final result numbers.
+
+8. COMMANDS AND A SUGGESTED READING ORDER
+-----------------------------------------
+Run from the project root with the virtual environment activated.
+
+Install runtime and test dependencies:
+  python -m pip install -r requirements-dev.txt
+
+Run tests:
+  python -m pytest -q
+
+Small U-Net training check, requiring the raw dataset:
+  python -m src.unet.train --epochs 1 --limit 20 --base-channels 16 --batch-size 4
+
+Inspect available arguments:
+  python -m src.unet.train --help
+  python evaluate_unet.py --help
+  python -m src.yoloseg.train --help
+  python evaluate_yoloseg.py --help
+
+For a three-way U-Net experiment, train using --split-file, tune using
+--eval-split val --tune, and evaluate --eval-split test using the saved
+parameters and a separate --results-dir, without --tune. Match YOLO's IDs
+and the measured U-Net JSON when making a comparison.
+
+Suggested reading order:
+  1. README.md and the data/split explanation above.
+  2. src/unet/data.py, model.py, metrics.py, then train.py.
+  3. src/unet/watershed.py and evaluate_watershed.py.
+  4. src/yoloseg/data.py and train.py.
+  5. src/yoloseg/metrics.py, evaluate.py, then evaluate_yoloseg.py.
+  6. tests/test_unet_pipeline.py and FINAL_TEST_COMPARISON_RESULTS.txt.
+
+A concrete example: imagine two touching nuclei. U-Net's data loader combines
+their training masks into one foreground target. U-Net might predict a single
+connected blob. Connected components counts that as one object. Watershed
+tries to find two interior markers and split the blob into two labels. The
+shared instance matcher then checks those labels against the two original
+masks. YOLO takes the other path: it predicts instance masks directly and
+sends them to the same matching code.

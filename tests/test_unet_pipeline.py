@@ -1,10 +1,67 @@
 import json
+import sys
 
 import numpy as np
+import pytest
+from PIL import Image
 
+from src.unet import train
+from src.unet.data import create_split
 from src.unet.evaluate_watershed import WatershedParameters, evaluate_parameters
 from src.unet.watershed import watershed_instances
 from src.yoloseg.evaluate import load_unet_reference
+
+
+@pytest.mark.parametrize("split_mode", ["explicit", "limited", "default"])
+def test_training_preserves_requested_split(tmp_path, monkeypatch, split_mode) -> None:
+    data_dir = tmp_path / "data"
+    image_ids = [f"image_{i}" for i in range(10)]
+    for image_id in image_ids:
+        image_dir = data_dir / image_id / "images"
+        image_dir.mkdir(parents=True)
+        Image.new("RGB", (8, 8)).save(image_dir / f"{image_id}.png")
+
+    output_dir = tmp_path / "output"
+    argv = [
+        "train", "--data-dir", str(data_dir), "--output-dir", str(output_dir),
+        "--epochs", "0", "--base-channels", "2", "--device", "cpu",
+    ]
+    if split_mode == "explicit":
+        expected = {
+            "seed": 17,
+            "train": image_ids[:6],
+            "val": image_ids[6:8],
+            "test": image_ids[8:],
+        }
+        split_file = tmp_path / "requested.json"
+        split_file.write_text(json.dumps(expected), encoding="utf-8")
+        argv.extend(["--split-file", str(split_file)])
+    else:
+        selected_ids = image_ids
+        if split_mode == "limited":
+            selected_ids = image_ids[:4]
+            argv.extend(["--limit", "4"])
+        train_ids, val_ids = create_split(selected_ids)
+        expected = {"seed": 42, "train": train_ids, "val": val_ids}
+
+    datasets = []
+    original_dataset = train.NucleiDataset
+
+    def record_dataset(*args, **kwargs):
+        dataset = original_dataset(*args, **kwargs)
+        datasets.append(dataset)
+        return dataset
+
+    monkeypatch.setattr(sys, "argv", argv)
+    monkeypatch.setattr(train, "NucleiDataset", record_dataset)
+    train.main()
+
+    assert json.loads((output_dir / "split.json").read_text()) == expected
+    assert datasets[0].image_ids == expected["train"]
+    assert datasets[1].image_ids == expected["val"]
+    assert set(expected.get("test", [])).isdisjoint(
+        datasets[0].image_ids + datasets[1].image_ids
+    )
 
 
 def test_watershed_labels_disconnected_nuclei() -> None:

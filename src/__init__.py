@@ -1,1 +1,1 @@
-"""Nuclei segmentation package for YOLOv8n-Seg pipeline."""
+"""Nuclei segmentation package for the U-Net and YOLOv8n-Seg pipelines."""

@@ -6,8 +6,5 @@ __pycache__/
 *.py[cod]
 *.pt
 .pytest_cache/
-.ipynb_checkpoints/
-__pycache__/
-*.py[cod]
 outputs/
 models/
