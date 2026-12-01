@@ -123,6 +123,12 @@ def main() -> None:
     else:
         train_ids, val_ids = create_split(image_ids, args.val_fraction, args.seed)
         save_split(args.output_dir / "split.json", train_ids, val_ids, args.seed)
+    if args.limit is not None:
+        if args.limit < 2:
+            raise ValueError("--limit must be at least 2")
+        image_ids = image_ids[: args.limit]
+    train_ids, val_ids = create_split(image_ids, args.val_fraction, args.seed)
+    save_split(args.output_dir / "split.json", train_ids, val_ids, args.seed)
 
     train_dataset = NucleiDataset(args.data_dir, train_ids, args.image_size, augment=True)
     val_dataset = NucleiDataset(args.data_dir, val_ids, args.image_size, augment=False)
