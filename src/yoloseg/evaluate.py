@@ -151,7 +151,8 @@ def infer_and_evaluate_split(
     if image_ids:
         first_dir = id_to_path[image_ids[0]]
         first_img = str(first_dir / "images" / f"{image_ids[0]}.png")
-        _ = model.predict(first_img, imgsz=imgsz, device=device, verbose=False)
+        _ = model.predict(first_img, imgsz=imgsz, device=device, verbose=False,
+                          conf=conf, iou=nms_iou, max_det=max_det, retina_masks=True)
 
     rows: list[dict[str, float | int | str]] = []
     visual_cache: list[dict] = []

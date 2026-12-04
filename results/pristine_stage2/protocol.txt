@@ -1,0 +1,70 @@
+FROZEN-CHECKPOINT EVALUATION WITH AN UNTOUCHED FINAL TEST
+Specified 2026-12-04 before accessing stage-two labels or evaluating stage two.
+
+FINAL USER-APPROVED REVISION (2026-12-04): reuse the existing three-seed models.
+Training/validation data and selected recipes have not changed. Retraining is
+unnecessary and would not improve test independence. No retraining or further
+calibration will occur. Freeze the existing primary classic U-Net checkpoints,
+their saved validation-selected watershed parameters, and the existing YOLO
+checkpoints before decoding the stage-two masks. The training descriptions
+below identify those existing models; they are not instructions to retrain.
+
+Dataset remains the 2018 Data Science Bowl (BBBC038v1). Use all officially scored
+stage-two images (Usage Public or Private); exclude official Ignored rows.
+Stage-two images were previously downloaded in old-kim-project, but the old
+notebook only declares their path and uses stage-one training images. No
+stage-two ground-truth file or recorded evaluation has been found. Audit scored
+IDs against saved experiment image IDs and check exact RGB duplicates with all
+previously used stage-one images. Exclude overlaps/duplicates before any new
+model prediction and document every exclusion. Do not filter using performance.
+
+Broad's dataset description states that stage two includes experimental
+conditions absent from stage one. This is a held-out stage-two generalization
+evaluation, not a new random split of the already explored stage-one images.
+Source: https://bbbc.broadinstitute.org/BBBC038 (CC0).
+Labels: https://data.broadinstitute.org/bbbc/BBBC038/stage2_solution_final.csv
+
+Keep the existing 536 training / 67 validation IDs. Treat the original 67-image
+internal subset and 65-image stage-one test as prior development history, not
+the new final test. They are not added to training or used for selection in this
+rerun. Retraining or reshuffling them would not erase earlier exposure.
+
+Reuse both primary pipelines trained with seeds 42,43,44:
+- Classic U-Net: scratch initialization, four downsampling blocks, 20 base
+  channels, input 128x128, 40 epochs, batch 8, AdamW LR=0.001, weight_decay=0.01,
+  BCE/Dice loss with equal weights, horizontal/vertical flips at probability
+  0.5 each, existing plateau LR scheduler, no early stopping. Cache input arrays
+  for execution efficiency. Select best checkpoint by validation foreground
+  Dice at threshold 0.5. No new architecture or training search.
+- Existing watershed calibration used the 67 validation images ONLY: threshold
+  [0.35,0.45,0.50,0.55,0.65], marker distance [3,4,5], minimum component size
+  [4,6,10], fixed peak threshold=1.5, scikit-image watershed, maximize micro
+  instance F1 at IoU 0.50. The same 45-candidate procedure applies to each seed.
+- YOLOv8n-Seg: existing fine-tuning from the same pretrained yolov8n-seg.pt for
+  each seed, input sizing 640, 100 epochs, batch 32, workers 4, overlap_mask=True,
+  original Ultralytics defaults/augmentation and validation-fitness checkpoint
+  selection. Record resolved arguments and the actual optimizer.
+
+Freeze code/configuration/split identities now. All six original training runs
+and validation-only calibration are already complete. Seal their checkpoint
+and watershed-parameter hashes before decoding new test masks or computing test
+predictions. Do not select the best seed; report all three.
+
+Evaluate stage two once per pipeline/seed after the seal. The connected-component
+ablation reuses each U-Net probability map. Use identical native-resolution
+annotations, Hungarian instance matching at IoU>=0.50, foreground Dice/IoU, FNR,
+DSB-style mAP, merge/split errors and nuclei-count-stratified error analysis.
+Use batch-1 timing with warmup and CUDA synchronization on the RTX 3060,
+including image preprocessing/inference/postprocessing but excluding target
+loading and scoring. Report mean +/- SAMPLE std (ddof=1) across seeds.
+
+Do not use this final test for tuning, checkpoint selection, model selection,
+seed selection, or additional training decisions. A one-use evaluation ledger
+must prevent an accidental repeated run under this final-test claim. Report
+failures/interruptions explicitly rather than silently relabeling a repeat as
+first use. Preserve all previous results separately.
+
+Image-ID and exact-pixel disjointness establish no recorded project reuse;
+they do not prove patient/specimen independence or unknown human viewing history.
+Do not claim that they do. Different input sizes and pretraining remain part
+of the practical pipeline comparison and must be disclosed.

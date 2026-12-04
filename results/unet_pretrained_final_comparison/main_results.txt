@@ -1,0 +1,22 @@
+TEST HISTORY: Official test previously evaluated for the baseline; improvements selected on validation only.
+
+TEST RESULTS: mean +/- sample standard deviation over 3 seeds [42, 43, 44]
+Fixed split: 536 train / 67 val / 65 external_test images
+Official stage-one test images; excluded from recorded project training and selection.
+Timing: batch=1, image loading through postprocessing; hardware: NVIDIA GeForce RTX 3060
+
+Metric                            MobileNetV3-U-Net + CC  MobileNetV3-U-Net + watershed                    YOLOv8n-Seg
+Foreground Dice                        0.8029 +/- 0.0079              0.8029 +/- 0.0079              0.8286 +/- 0.0092
+Foreground IoU                         0.7009 +/- 0.0078              0.7009 +/- 0.0078              0.7244 +/- 0.0107
+Instance precision                     0.6272 +/- 0.0215              0.5122 +/- 0.0062              0.8350 +/- 0.0093
+Instance recall                        0.4455 +/- 0.0134              0.4754 +/- 0.0086              0.7588 +/- 0.0057
+Instance F1                            0.5210 +/- 0.0164              0.4931 +/- 0.0068              0.7950 +/- 0.0012
+False negative rate                    0.5545 +/- 0.0134              0.5246 +/- 0.0086              0.2412 +/- 0.0057
+DSB mAP                                0.3232 +/- 0.0095              0.2469 +/- 0.0146              0.4038 +/- 0.0052
+Merge errors/image                     7.5846 +/- 0.2328              5.2923 +/- 0.2154              2.2667 +/- 0.8449
+Split errors/image                     1.1333 +/- 0.0847              7.1795 +/- 0.3847              2.1128 +/- 0.5312
+Median ms/image                        8.9277 +/- 0.2895             13.4223 +/- 0.3186             19.4245 +/- 0.5139
+FPS from median                      112.0909 +/- 3.6939             74.5311 +/- 1.7933             51.5052 +/- 1.3538
+
+Std uses n-1 denominator across independent training seeds, not across images.
+Full density, training-time, and paired-difference results: seed_summary.csv and seed_summary.json.

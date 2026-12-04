@@ -1,0 +1,40 @@
+PAIRED ENCODER AND PRETRAINING FOLLOW-UP -- VALIDATION ONLY
+Chosen before viewing any candidate results, 2026-12-03.
+
+The original comparison gives YOLO pretrained initialization and leaves U-Net
+entirely random. To test that opportunity, compare three recipes at common
+256-pixel input, with the incumbent's training budget, batch, loss, optimizer,
+augmentation and 536/67 train/validation image IDs:
+1. Classic U-Net with 20 base channels, scratch initialization.
+2. U-Net decoder with MobileNetV3-small encoder, scratch initialization.
+3. The exact same MobileNetV3-U-Net with ImageNet-pretrained encoder weights.
+Use seeds 42, 43, 44 for every recipe. The MobileNet random/pretrained pair
+isolates initialization; both have identical architecture and normalization.
+The classic and MobileNet recipes are different encoder families, not the same
+architecture with a Boolean switch. Preserve those labels in all reports.
+
+Architecture: torchvision MobileNetV3-small feature blocks provide skip maps
+after blocks 0,1,3,8 and final features after block 12. A U-Net decoder uses
+128,64,32,16,16 channels and a separate full-resolution 16-channel skip path.
+All encoder layers remain trainable. Foreground BCE/Dice loss is unchanged.
+The MobileNet inputs use ImageNet RGB mean/std normalization inside the model;
+there is no classifier center crop. Label/image alignment is preserved.
+Weights: MobileNet_V3_Small_Weights.IMAGENET1K_V1 from torchvision.
+Source: https://docs.pytorch.org/vision/stable/models/generated/torchvision.models.mobilenet_v3_small.html
+Load checkpoints without downloading/reinitializing pretrained weights.
+
+First record each recipe's validation results using the same inherited,
+resolution-scaled watershed settings. Then calibrate only the foreground
+threshold over the same nine-value validation grid for all three recipes,
+recording fixed and calibrated results separately. Keep all model weights fixed
+during calibration. The original F1/Dice acceptance rule chooses the incumbent.
+Perform later marker/area refinement as separate frozen-weight experiments.
+Do not read either test subset in this study.
+
+The pretrained encoder weights contain no project-specific nucleus labels;
+pretraining source differs from YOLO's COCO weights and must be documented.
+This is a practical pipeline comparison; parameter counts and training cost
+are reported, not assumed identical.
+
+Run: .venv/bin/python run_unet_transfer_experiment.py
+Outputs: outputs/unet_encoder_study/ and results/unet_encoder_study/

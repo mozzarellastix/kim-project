@@ -68,6 +68,7 @@ def watershed_instances(
     min_distance: int = 3,
     min_size: int = 8,
     peak_threshold: float = 1.5,
+    backend: str = "python",
 ) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     """Convert a semantic probability map into labeled nucleus instances.
 
@@ -78,6 +79,8 @@ def watershed_instances(
         raise ValueError("probability must be a two-dimensional array")
     if min_distance < 1 or min_size < 1:
         raise ValueError("min_distance and min_size must be positive")
+    if backend not in ("python", "skimage"):
+        raise ValueError("Unknown watershed backend")
 
     mask = probability >= threshold
     mask = ndi.binary_fill_holes(mask)
@@ -89,7 +92,11 @@ def watershed_instances(
     peaks = local_maximum & mask & (distance >= peak_threshold)
     markers, _ = ndi.label(peaks)
     markers = _ensure_component_markers(markers, mask, distance)
-    instances = _priority_watershed(distance, markers, mask)
+    if backend == "skimage":
+        from skimage.segmentation import watershed
+        instances = watershed(-distance, markers, mask=mask, connectivity=np.ones((3, 3), dtype=bool))
+    else:
+        instances = _priority_watershed(distance, markers, mask)
     return instances, distance, markers
 
 

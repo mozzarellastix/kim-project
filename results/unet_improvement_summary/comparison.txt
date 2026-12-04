@@ -1,0 +1,19 @@
+COMPLETED U-NET IMPROVEMENT STUDY
+Official test: 65 images, 4,152 nuclei; mean +/- sample std over seeds 42,43,44.
+Configurations were frozen using validation results before this final round.
+The official test had previously been evaluated for the original baseline; this repeated analysis is disclosed.
+
+Method                                             Foreground Dice            Instance F1        Median ms/image
+Original compact U-Net + watershed               0.7608 +/- 0.0345      0.4238 +/- 0.0308     10.1274 +/- 0.5829
+Improved classic U-Net + watershed               0.8065 +/- 0.0104      0.5157 +/- 0.0100      7.2467 +/- 0.2208
+Pretrained MobileNetV3-U-Net + watershed         0.8029 +/- 0.0079      0.4931 +/- 0.0068     13.4223 +/- 0.3186
+YOLOv8n-Seg                                      0.8286 +/- 0.0092      0.7950 +/- 0.0012     19.2231 +/- 0.4108
+
+Classic U-Net improvement: F1 +0.0919; foreground Dice +0.0457 absolute.
+Primary model: scratch classic U-Net, base_channels=20, 3,034,141 parameters, input 128, 40 epochs, batch 8,
+AdamW LR=0.001, weight_decay=0.01, flips, validation-selected watershed with scikit-image backend.
+Alternative: MobileNetV3-small encoder with ImageNet initialization, 1,744,673 parameters, input 256, 40 epochs.
+YOLO retains pretrained initialization, input 640, and 100 epochs. This compares practical pipelines.
+YOLO still leads instance F1. Pretraining improved validation Dice but did not beat classic U-Net on this test.
+Watershed decreases merge errors but can increase split errors and reduce DSB mAP; retain the ablation results.
+No configuration was changed after these official-test results were observed.

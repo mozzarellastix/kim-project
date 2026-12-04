@@ -8,12 +8,12 @@ import matplotlib.pyplot as plt
 import numpy as np
 import torch
 
-from .model import UNet
+from .model import build_model
 
 
-def load_model(checkpoint_path: Path, device: str | torch.device = "cpu") -> tuple[UNet, dict]:
+def load_model(checkpoint_path: Path, device: str | torch.device = "cpu") -> tuple[torch.nn.Module, dict]:
     checkpoint = torch.load(checkpoint_path, map_location=device, weights_only=True)
-    model = UNet(base_channels=checkpoint["base_channels"])
+    model = build_model(checkpoint.get("architecture", "classic"), checkpoint["base_channels"])
     model.load_state_dict(checkpoint["model_state_dict"])
     model.to(device).eval()
     return model, checkpoint

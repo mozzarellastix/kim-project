@@ -1,0 +1,20 @@
+U-NET STEP 1 -- LONGER TRAINING ONLY
+Validation: 67 images; seeds [42, 43, 44]
+Mean +/- sample std across seeds. Watershed parameters held fixed per seed.
+Neither test subset was evaluated for this experiment.
+
+Metric                                   5 epochs               20 epochs           Paired change
+Foreground Dice                 0.7684 +/- 0.0124       0.8066 +/- 0.0120       0.0381 +/- 0.0194
+Foreground IoU                  0.6722 +/- 0.0180       0.7162 +/- 0.0082       0.0440 +/- 0.0221
+Instance F1                     0.5358 +/- 0.0155       0.5586 +/- 0.0072       0.0228 +/- 0.0147
+Instance precision              0.6224 +/- 0.0164       0.6191 +/- 0.0296      -0.0032 +/- 0.0169
+Instance recall                 0.4707 +/- 0.0211       0.5096 +/- 0.0100       0.0388 +/- 0.0154
+False negative rate             0.5293 +/- 0.0211       0.4904 +/- 0.0100      -0.0388 +/- 0.0154
+DSB mAP                         0.2522 +/- 0.0219       0.2748 +/- 0.0118       0.0225 +/- 0.0295
+Merge errors/image              3.3980 +/- 0.3339       3.6766 +/- 0.4075       0.2786 +/- 0.0736
+Split errors/image              4.1592 +/- 0.2709       4.9204 +/- 0.5645       0.7612 +/- 0.3018
+
+Dice/IoU here are native-resolution foreground metrics with the frozen watershed thresholds.
+Training curves use resized validation masks at threshold 0.5; these are different statistics.
+Checkpoint selection remains highest validation Dice at threshold 0.5 for both configurations.
+Validation guides development; these results are not an independent final-test estimate.

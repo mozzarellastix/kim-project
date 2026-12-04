@@ -1,0 +1,251 @@
+[
+  {
+    "seed": 42,
+    "baseline_metadata": {
+      "training_seed": 42,
+      "split_seed": 42,
+      "split_sha256": "10b89773c9e3cee18ceb94d20ff61108a18e7af85b23ee734574bccfaa500ee4",
+      "config": {
+        "data_dir": "/home/silvia/old-kim-project/data/stage1_train",
+        "output_dir": "/home/silvia/kim-project/outputs/three_seed/unet/seed_42",
+        "epochs": 5,
+        "batch_size": 8,
+        "image_size": 128,
+        "base_channels": 8,
+        "learning_rate": 0.001,
+        "val_fraction": 0.2,
+        "split_file": "/home/silvia/kim-project/experiments/shared_split.json",
+        "threshold": 0.5,
+        "seed": 42,
+        "workers": 0,
+        "limit": null,
+        "device": "cuda"
+      },
+      "python": "3.12.3",
+      "versions": {
+        "torch": "2.15.0",
+        "torchvision": "0.29.2",
+        "ultralytics": "8.4.216",
+        "numpy": "2.5.5",
+        "scipy": "1.18.1",
+        "Pillow": "13.0.0",
+        "matplotlib": "3.11.2"
+      },
+      "device": "cuda",
+      "gpu": "NVIDIA GeForce RTX 3060",
+      "training_complete": true,
+      "training_seconds": 93.84952178700769,
+      "parameter_count": 486553
+    },
+    "candidate_metadata": {
+      "training_seed": 42,
+      "split_seed": 42,
+      "split_sha256": "10b89773c9e3cee18ceb94d20ff61108a18e7af85b23ee734574bccfaa500ee4",
+      "config": {
+        "data_dir": "/home/silvia/kim-project/data/stage1_train",
+        "output_dir": "/home/silvia/kim-project/outputs/unet_step1_epochs20/seed_42",
+        "epochs": 20,
+        "batch_size": 8,
+        "image_size": 128,
+        "base_channels": 8,
+        "learning_rate": 0.001,
+        "val_fraction": 0.2,
+        "split_file": "/home/silvia/kim-project/experiments/shared_split.json",
+        "threshold": 0.5,
+        "seed": 42,
+        "workers": 0,
+        "limit": null,
+        "device": "cuda"
+      },
+      "python": "3.12.3",
+      "versions": {
+        "torch": "2.15.0",
+        "torchvision": "0.29.2",
+        "ultralytics": "8.4.216",
+        "numpy": "2.5.5",
+        "scipy": "1.18.1",
+        "Pillow": "13.0.0",
+        "matplotlib": "3.11.2"
+      },
+      "device": "cuda",
+      "gpu": "NVIDIA GeForce RTX 3060",
+      "training_complete": true,
+      "training_seconds": 267.412302858007,
+      "parameter_count": 486553
+    },
+    "baseline_checkpoint_sha256": "b466b07b90951fa3aca298a6992eb8eae7f4b4818b7b0dfb558512c343b98a02",
+    "candidate_checkpoint_sha256": "a306bba916c02d7c5b0c1056fd6d8f5b22b2e6f7e3e21359ea23e962ca35bced",
+    "fixed_watershed_parameters": {
+      "threshold": 0.65,
+      "min_distance": 3,
+      "min_size": 6,
+      "peak_threshold": 1.5
+    }
+  },
+  {
+    "seed": 43,
+    "baseline_metadata": {
+      "training_seed": 43,
+      "split_seed": 42,
+      "split_sha256": "10b89773c9e3cee18ceb94d20ff61108a18e7af85b23ee734574bccfaa500ee4",
+      "config": {
+        "data_dir": "/home/silvia/old-kim-project/data/stage1_train",
+        "output_dir": "/home/silvia/kim-project/outputs/three_seed/unet/seed_43",
+        "epochs": 5,
+        "batch_size": 8,
+        "image_size": 128,
+        "base_channels": 8,
+        "learning_rate": 0.001,
+        "val_fraction": 0.2,
+        "split_file": "/home/silvia/kim-project/experiments/shared_split.json",
+        "threshold": 0.5,
+        "seed": 43,
+        "workers": 0,
+        "limit": null,
+        "device": "cuda"
+      },
+      "python": "3.12.3",
+      "versions": {
+        "torch": "2.15.0",
+        "torchvision": "0.29.2",
+        "ultralytics": "8.4.216",
+        "numpy": "2.5.5",
+        "scipy": "1.18.1",
+        "Pillow": "13.0.0",
+        "matplotlib": "3.11.2"
+      },
+      "device": "cuda",
+      "gpu": "NVIDIA GeForce RTX 3060",
+      "training_complete": true,
+      "training_seconds": 66.84241950299474,
+      "parameter_count": 486553
+    },
+    "candidate_metadata": {
+      "training_seed": 43,
+      "split_seed": 42,
+      "split_sha256": "10b89773c9e3cee18ceb94d20ff61108a18e7af85b23ee734574bccfaa500ee4",
+      "config": {
+        "data_dir": "/home/silvia/kim-project/data/stage1_train",
+        "output_dir": "/home/silvia/kim-project/outputs/unet_step1_epochs20/seed_43",
+        "epochs": 20,
+        "batch_size": 8,
+        "image_size": 128,
+        "base_channels": 8,
+        "learning_rate": 0.001,
+        "val_fraction": 0.2,
+        "split_file": "/home/silvia/kim-project/experiments/shared_split.json",
+        "threshold": 0.5,
+        "seed": 43,
+        "workers": 0,
+        "limit": null,
+        "device": "cuda"
+      },
+      "python": "3.12.3",
+      "versions": {
+        "torch": "2.15.0",
+        "torchvision": "0.29.2",
+        "ultralytics": "8.4.216",
+        "numpy": "2.5.5",
+        "scipy": "1.18.1",
+        "Pillow": "13.0.0",
+        "matplotlib": "3.11.2"
+      },
+      "device": "cuda",
+      "gpu": "NVIDIA GeForce RTX 3060",
+      "training_complete": true,
+      "training_seconds": 267.61128006799845,
+      "parameter_count": 486553
+    },
+    "baseline_checkpoint_sha256": "c2983f0690fd64f94af050805cf57c0ce51433de216a16335b607a20f146aae8",
+    "candidate_checkpoint_sha256": "7615a34e5920a7da1754c3ac2cad333ff73b217de108dbbc881fd322aa752618",
+    "fixed_watershed_parameters": {
+      "threshold": 0.45,
+      "min_distance": 4,
+      "min_size": 6,
+      "peak_threshold": 1.5
+    }
+  },
+  {
+    "seed": 44,
+    "baseline_metadata": {
+      "training_seed": 44,
+      "split_seed": 42,
+      "split_sha256": "10b89773c9e3cee18ceb94d20ff61108a18e7af85b23ee734574bccfaa500ee4",
+      "config": {
+        "data_dir": "/home/silvia/old-kim-project/data/stage1_train",
+        "output_dir": "/home/silvia/kim-project/outputs/three_seed/unet/seed_44",
+        "epochs": 5,
+        "batch_size": 8,
+        "image_size": 128,
+        "base_channels": 8,
+        "learning_rate": 0.001,
+        "val_fraction": 0.2,
+        "split_file": "/home/silvia/kim-project/experiments/shared_split.json",
+        "threshold": 0.5,
+        "seed": 44,
+        "workers": 0,
+        "limit": null,
+        "device": "cuda"
+      },
+      "python": "3.12.3",
+      "versions": {
+        "torch": "2.15.0",
+        "torchvision": "0.29.2",
+        "ultralytics": "8.4.216",
+        "numpy": "2.5.5",
+        "scipy": "1.18.1",
+        "Pillow": "13.0.0",
+        "matplotlib": "3.11.2"
+      },
+      "device": "cuda",
+      "gpu": "NVIDIA GeForce RTX 3060",
+      "training_complete": true,
+      "training_seconds": 67.05994966700382,
+      "parameter_count": 486553
+    },
+    "candidate_metadata": {
+      "training_seed": 44,
+      "split_seed": 42,
+      "split_sha256": "10b89773c9e3cee18ceb94d20ff61108a18e7af85b23ee734574bccfaa500ee4",
+      "config": {
+        "data_dir": "/home/silvia/kim-project/data/stage1_train",
+        "output_dir": "/home/silvia/kim-project/outputs/unet_step1_epochs20/seed_44",
+        "epochs": 20,
+        "batch_size": 8,
+        "image_size": 128,
+        "base_channels": 8,
+        "learning_rate": 0.001,
+        "val_fraction": 0.2,
+        "split_file": "/home/silvia/kim-project/experiments/shared_split.json",
+        "threshold": 0.5,
+        "seed": 44,
+        "workers": 0,
+        "limit": null,
+        "device": "cuda"
+      },
+      "python": "3.12.3",
+      "versions": {
+        "torch": "2.15.0",
+        "torchvision": "0.29.2",
+        "ultralytics": "8.4.216",
+        "numpy": "2.5.5",
+        "scipy": "1.18.1",
+        "Pillow": "13.0.0",
+        "matplotlib": "3.11.2"
+      },
+      "device": "cuda",
+      "gpu": "NVIDIA GeForce RTX 3060",
+      "training_complete": true,
+      "training_seconds": 267.0250076049997,
+      "parameter_count": 486553
+    },
+    "baseline_checkpoint_sha256": "e1c9c054eafec46b6734ef219eae9513ab969b0800a4216199a37877bd8e1552",
+    "candidate_checkpoint_sha256": "39da5be3a34e911372c71842d118f80445cbaec4c2dd7f4528f40ba612845a93",
+    "fixed_watershed_parameters": {
+      "threshold": 0.45,
+      "min_distance": 3,
+      "min_size": 6,
+      "peak_threshold": 1.5
+    }
+  }
+]

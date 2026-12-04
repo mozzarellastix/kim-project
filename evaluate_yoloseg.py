@@ -8,8 +8,9 @@ import json
 from pathlib import Path
 
 from ultralytics import YOLO
+import torch
 
-from src.yoloseg.data import create_shared_splits, find_image_dirs
+from src.yoloseg.data import find_image_dirs
 from src.yoloseg.evaluate import (
     compute_and_save_density_figures,
     infer_and_evaluate_split,
@@ -20,6 +21,7 @@ from src.yoloseg.evaluate import (
     save_yolo_vs_unet_comparison,
 )
 from src.yoloseg.metrics import aggregate_rows
+from src.experiments import file_digest, split_digest, validate_split
 
 
 def parse_args() -> argparse.Namespace:
@@ -34,7 +36,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--output-dir", type=Path, default=Path("outputs/yolov8n_seg"))
     parser.add_argument(
         "--eval-split",
-        choices=("test", "val", "unet_val_134"),
+        choices=("test", "external_test", "val", "unet_val_134"),
         default="test",
         help="Subset to evaluate: 'test' (67 images, 80/10/10) or 'unet_val_134' (all 134 images from Silvia's validation split).",
     )
@@ -52,7 +54,7 @@ def parse_args() -> argparse.Namespace:
         "--unet-metrics",
         type=Path,
         default=Path("outputs/unet_baseline_128/watershed_metrics.json"),
-        help="Measured U-Net metrics JSON used for comparison (built-in baseline if absent)",
+        help="Required measured U-Net metrics JSON from the same evaluation subset",
     )
     return parser.parse_args()
 
@@ -68,11 +70,29 @@ def main() -> None:
     if split_path.exists():
         splits = json.loads(split_path.read_text(encoding="utf-8"))
     else:
-        splits = create_shared_splits(list(id_to_path.keys()), seed=42, mode="shared_unet")
-        split_path.write_text(json.dumps(splits, indent=2), encoding="utf-8")
+        raise ValueError("Evaluation requires the training split.json in --output-dir; no split is inferred")
+    validate_split(splits, require_test=True)
+    if set(splits[args.eval_split]) - set(id_to_path):
+        raise ValueError("Selected evaluation IDs are missing from --data-dir")
+    if not args.unet_metrics.is_file():
+        raise FileNotFoundError("Supply measured --unet-metrics for this seed; reference fallback is not allowed")
+    training_metadata_path = args.weights.parent.parent.parent / "run_metadata.json"
+    training_metadata = json.loads(training_metadata_path.read_text()) if training_metadata_path.exists() else {}
+    if training_metadata and training_metadata["split_sha256"] != split_digest(splits):
+        raise ValueError("Evaluation split differs from the recorded training split")
 
     eval_ids = list(splits[args.eval_split])
+    unet_metrics = json.loads(args.unet_metrics.read_text())
+    if unet_metrics.get("images", unet_metrics.get("validation_images")) != len(eval_ids):
+        raise ValueError("U-Net comparison metrics use a different evaluation subset size")
+    if unet_metrics.get("split_sha256", split_digest(splits)) != split_digest(splits):
+        raise ValueError("U-Net comparison metrics use a different data split")
+    if unet_metrics.get("evaluation_split", args.eval_split) != args.eval_split:
+        raise ValueError("U-Net comparison metrics use a different partition")
+    if training_metadata and unet_metrics.get("training_seed") != training_metadata["training_seed"]:
+        raise ValueError("U-Net comparison metrics must use the same training seed")
     model = YOLO(str(args.weights))
+    parameter_count = sum(parameter.numel() for parameter in model.model.parameters())
     unet_reference = load_unet_reference(args.unet_metrics)
 
     rows, visual_cache = infer_and_evaluate_split(
@@ -87,6 +107,15 @@ def main() -> None:
     )
 
     summary = aggregate_rows(rows)
+    inference_device = model.predictor.device
+    summary.update(
+        training_seed=training_metadata.get("training_seed"),
+        split_sha256=split_digest(splits), checkpoint_sha256=file_digest(args.weights),
+        evaluation_split=args.eval_split,
+        parameter_count=parameter_count,
+        timing_protocol="batch1_image_io_preprocess_inference_postprocess_v1",
+        timing_gpu=torch.cuda.get_device_name(inference_device) if inference_device.type == "cuda" else None,
+    )
     density_info = compute_and_save_density_figures(results_dir / "yoloseg_density_metrics.png", rows)
     summary["density_groups"] = density_info["tertiles_3way"]
     summary["density_groups_2way"] = density_info["median_2way"]

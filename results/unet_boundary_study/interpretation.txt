@@ -1,0 +1,50 @@
+BOUNDARY-LOSS FOLLOW-UP -- COMPLETE, VALIDATION ONLY
+
+Six independent trainings: strengths 5 and 10, seeds 42,43,44, 40 epochs each.
+Compared with the existing selected classic U-Net's matching three-seed runs.
+All use the same 536 training / 67 validation images, 3,034,141-parameter model,
+128-pixel input, augmentations, optimizer and schedule. Postprocessing uses the
+baseline's frozen parameters for each seed, with no retuning. Only the training
+BCE weighting changed; the Dice term and semantic union targets stayed fixed.
+
+                             Validation Dice        Validation instance F1
+Baseline                     0.8538 +/- 0.0041       0.6252 +/- 0.0034
+Boundary strength 5          0.8528 +/- 0.0054       0.6268 +/- 0.0016
+Boundary strength 10         0.8500 +/- 0.0033       0.6258 +/- 0.0022
+
+Numbers are mean +/- sample std over three training seeds, not test results.
+Paired mean F1 gains are +0.0015 and +0.0006. Both fall below the predeclared
+minimum gain of .005. Neither variant qualifies; retain the original baseline.
+This threshold is a practical selection rule, not a significance test.
+
+Mean merge errors/image decrease from 4.4478 to 4.0547 and 3.7761, respectively.
+Mean split errors/image increase from 4.4726 to 4.7114 and 4.9055. The network
+separates more foreground regions, but some separations fragment real nuclei.
+The tradeoff does not produce a qualifying overall instance-F1 improvement.
+Do not claim boundary supervision generally fails: this study only tests
+background-gap BCE weighting with unchanged semantic targets, fixed watershed
+settings, one distance scale and two strengths. Explicit boundary outputs,
+distance-map outputs and candidate-specific calibration were not tested.
+
+Safety and integrity verification:
+- Every candidate completed all 40 epochs and has a distinct checkpoint hash.
+- All six evaluation CSVs contain exactly the 67 validation IDs in order.
+- Evaluation IDs are disjoint from the internal test IDs.
+- No test partition was evaluated or used for candidate selection.
+- All 72 protected original model/report files, including previous final-test
+  artifacts, are byte-identical to their hashes saved before this study.
+- All training source hashes match the code frozen before the experiments.
+- The per-seed fixed watershed parameters are unchanged.
+- Aggregate means and sample standard deviations were independently recomputed.
+- All 40 automated tests passed; figure labels and layout were inspected.
+
+Implementation: optional --boundary-strength/--boundary-sigma training flags,
+instance-derived distance weight maps transformed with image/mask augmentation,
+and weighted BCE normalized by total weight. Defaults preserve existing behavior.
+This adapts the motivation in https://arxiv.org/pdf/1505.04597; it is not an
+exact reproduction of that paper's loss or modified training labels.
+
+Artifacts: comparison.txt/png, seed_summary.csv, study.json (paired changes and
+selection evidence), connected_components.json (ablation), protocol.txt and
+study_inputs.json (source, split and preserved-evidence hashes).
+This exploratory follow-up does not replace the completed final comparison.

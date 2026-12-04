@@ -1,0 +1,146 @@
+EXPERIMENT REQUIREMENT FIXES -- 2026-12-03
+
+BOUNDARY-LOSS FOLLOW-UP COMPLETE -- 2026-12-04
+Implemented opt-in instance-derived background-gap weighting for the BCE term,
+with aligned augmentation of image, target and weight map. Defaults preserve
+unweighted training. Added a fixed-protocol runner and focused regression tests.
+Ran strengths 5 and 10 with seeds 42,43,44: six new 40-epoch trainings, keeping
+the existing architecture, 128-pixel input, optimizer, augmentation and frozen
+per-seed watershed settings. Used 536 training / 67 validation images ONLY.
+No test images were loaded or scored by this follow-up.
+
+Validation F1: baseline 0.6252 +/- 0.0034; strength 5 0.6268 +/- 0.0016;
+strength 10 0.6258 +/- 0.0022. Neither reaches the predeclared .005 mean gain.
+Both reduce merges but increase splits. Retain the existing baseline; no final
+model or test result was replaced. Verified 72 previous evidence-file hashes,
+all six validation image-ID lists, distinct checkpoints, 40 epochs each, fixed
+watershed settings and mean/sample std. All 40 automated tests pass.
+Details: results/unet_boundary_study/comparison.txt and interpretation.txt.
+Protocol: experiments/UNET_BOUNDARY_PROTOCOL.txt.
+Runner: run_unet_boundary_experiment.py; completed compatible runs are reused.
+
+LATEST MODEL-IMPROVEMENT UPDATE
+The controlled improvement studies are complete. Current combined results:
+results/unet_improvement_summary/comparison.txt. The selected classic U-Net's
+official-test Dice is 0.8065 +/- 0.0104 and instance F1 is 0.5157 +/- 0.0100,
+versus the original 0.7608 +/- 0.0345 and 0.4238 +/- 0.0308 over three seeds.
+The selected model uses 20 base channels, input 128, 40 epochs and scikit-image
+watershed. Pretrained encoder comparisons and rejected changes are preserved.
+Reproduction: experiments/UNET_IMPROVEMENT_REPRODUCTION.txt.
+The remaining text records the earlier three-seed compliance repair.
+
+Final stage-two evaluation (2026-12-04; current final report results)
+- Reused the selected classic U-Net and existing YOLO models for seeds 42,43,44.
+  No retraining, calibration, checkpoint selection or augmentation changes.
+- Kept 536 training / 67 validation images. Used 106 scored Private stage-two
+  images with 3,716 released nucleus masks; excluded 2,913 Ignored images.
+  Images were already downloaded in old-kim-project. Stage two belongs to the
+  same benchmark but includes additional experimental conditions.
+- Audited IDs and exact RGB duplicates against all 735 previously used
+  stage-one images; found zero overlaps. Sealed the six existing checkpoints
+  and per-seed watershed settings before decoding masks and scoring.
+- Added prepare_pristine_stage2.py for source audit and official mask decoding,
+  and evaluate_pristine_stage2.py for one-pass evaluation with an exclusive
+  first-access ledger. Completed all six model/seed evaluations on the RTX3060.
+- Saved mean +/- sample std, per-seed values, density/error analysis, timings,
+  data counts, provenance and figures separately in results/pristine_stage2/.
+  Earlier result files and source models were preserved.
+- Independently checked all six checkpoint hashes, unchanged watershed settings,
+  identical 106 evaluation IDs, 3,716 targets per run, and sample mean/std.
+  The automated suite passes: 37 tests.
+
+                              Foreground Dice       Instance F1 (IoU >= 0.50)
+U-Net + connected components  0.8489 +/- 0.0076      0.6194 +/- 0.0093
+U-Net + watershed             0.8489 +/- 0.0076      0.5988 +/- 0.0141
+YOLOv8n-Seg                   0.8050 +/- 0.0109      0.4414 +/- 0.0544
+
+F1 pools TP/FP/FN across images within each seed, then summarizes three seeds.
+Dice and DSB mAP average images within each seed. YOLO retains higher DSB mAP
+(0.4788 +/- 0.0127 versus watershed 0.2960 +/- 0.0047) and recall, but produces
+many false detections in a few low-nuclei-count images. For example, seed 43
+predicts 981 instances on an image with 3 targets and no matched instance.
+This explains why pooled F1 and per-image average metrics tell different
+stories. No images were removed and no settings were changed in response.
+Watershed lowers overall F1 relative to connected components on this cohort;
+report the negative ablation result as well as reduced merge errors.
+
+Use results/pristine_stage2/main_results.txt and main_table.csv for the final
+table; seed_summary.csv/json for per-seed/density/paired evidence; and
+report_data_table.csv for sample counts. Regenerate from saved scores only:
+  .venv/bin/python evaluate_pristine_stage2.py --summarize-only
+The final test has now been evaluated. Keep it out of future model selection.
+Earlier stage-one results below describe a different cohort and are preserved
+as development history. They do not establish a numerical improvement on the
+same test population. The report DOCX remains an unfilled template.
+
+Earlier completed experiments
+- Trained U-Net and pretrained YOLOv8n-Seg independently with seeds 42, 43, 44.
+  U-Net: five epochs per seed. YOLO: 100 epochs per seed. All six runs completed
+  on the RTX 3060, with configuration, library versions, hardware and elapsed
+  training time saved for each run.
+- Used identical 536 training / 67 validation images for every run. Watershed
+  parameters were selected on validation only, separately for each U-Net seed.
+- Added a separate final test: the 65 official stage-one DSB test images and
+  4,152 released instance annotations, supplied by Broad BBBC038v1 (CC0).
+  No image IDs or exact RGB images overlap the original 670-image dataset.
+  These images were excluded from this project's training and model selection.
+- Kept the old 67-image internal test subset as historical material only. Those
+  images had appeared in earlier validation; they are not in the main results.
+- Evaluated connected components, U-Net + watershed and YOLO for all three seeds.
+  Generated mean +/- SAMPLE standard deviation across independent training runs,
+  individual seed values, paired differences, crowding/error results and figures
+  with error bars. The sample-std denominator is n-1, not n.
+
+Code changes
+- run_experiments.py reproduces training, validation selection, final evaluation
+  and report tables. It enforces at least three distinct seeds.
+- Fixed YOLO split reuse: an existing three-way split is preserved; validation
+  is no longer silently split again and substituted for the test partition.
+- Separated split seed from training seed and reject duplicate/overlapping IDs.
+- Saved run metadata and checkpoint identities; reject stale/reused checkpoint
+  evidence and incompatible splits or timing hardware during aggregation.
+- Blocked watershed tuning on test subsets and require frozen parameters.
+- Matched timing at batch=1 with warmup/synchronization, image loading through
+  prediction postprocessing, excluding ground-truth loading and metric scoring.
+- Added real connected-component postprocessing timings and checkpoint-aware
+  probability caching. YOLO comparison plots require measured matching results.
+- prepare_external_test.py downloads official images/labels, validates dimensions,
+  decodes one-based column-major RLE masks, and records source checksums.
+- Restored raw training images/masks into data/stage1_train. Data and weights
+  remain ignored by Git; source manifests and report results are separate files.
+- Corrected the historical claim that multiple seeds were optional, documented
+  earlier test exposure, updated README and the audit, and added regression tests.
+
+Main official-test results (mean +/- std over 3 seeds)
+                              Instance F1        Median ms/image
+U-Net + connected components   0.3675 +/- 0.0349    4.7277 +/- 0.2746
+U-Net + watershed              0.4238 +/- 0.0308   10.1274 +/- 0.5829
+YOLOv8n-Seg                    0.7950 +/- 0.0012   19.5375 +/- 0.5569
+
+The new benchmark shows a tradeoff: YOLO has higher accuracy and fewer missed
+nuclei; the compact U-Net + watershed is faster at batch=1 on this official
+test set. The old speed headline should not be reused. Different pretraining
+and input sizes (YOLO 640, U-Net 128) mean this compares practical pipelines.
+Watershed improves instance F1 over connected components but decreases DSB mAP
+(0.2417 to 0.2216 mean) and introduces additional split errors. Report this
+negative ablation result as well as the F1 improvement.
+
+Files to use for the report
+- results/three_seed/main_results.txt and main_table.csv: main mean +/- std table.
+- results/three_seed/seed_summary.csv/json: every seed value, density groups,
+  training times and paired differences.
+- results/three_seed/main_results.png and density_results.png: seed error bars.
+- results/three_seed/report_data_table.csv: training/validation/official-test counts.
+- results/three_seed/run_provenance.json: full training records and evidence hashes.
+- experiments/PROTOCOL.txt and external_test_source.json: methods and source/license.
+- REPORT_TEMPLATE_AUDIT.txt: updated status plus the original audit checklist.
+
+Reproduce all experiments:
+  .venv/bin/python run_experiments.py --data-dir data/stage1_train --device 1
+Regenerate the tables from completed local outputs:
+  .venv/bin/python run_experiments.py --phase summarize
+
+The Word template remains an unfilled template. The experiment results are now
+available for its required sections; writing the final report, inserting these
+tables, bolding the best column results, citations, contributions, AI-use
+statement and page-length checks remain report-authoring work.

@@ -1,0 +1,49 @@
+{
+  "directory": "outputs/unet_improvements/capacity20",
+  "configuration": {
+    "epochs": 20,
+    "image_size": 128,
+    "base_channels": 20,
+    "batch_size": 8,
+    "learning_rate": 0.001,
+    "weight_decay": 0.01,
+    "augmentation": "flips"
+  },
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "checkpoints": {
+    "42": {
+      "path": "outputs/unet_improvements/capacity20/seed_42/best.pt",
+      "sha256": "8670b9f72a95b36b4ea1180b2fd0f1bdf550fb43ce6386f3e59d91421f881d8e",
+      "watershed_parameters": {
+        "threshold": 0.65,
+        "min_distance": 3,
+        "min_size": 6,
+        "peak_threshold": 1.5
+      }
+    },
+    "43": {
+      "path": "outputs/unet_improvements/capacity20/seed_43/best.pt",
+      "sha256": "1d7619e79503090647dc975ed9bdb90068c4bb6e5e7e776f372f179532d22d91",
+      "watershed_parameters": {
+        "threshold": 0.45,
+        "min_distance": 4,
+        "min_size": 6,
+        "peak_threshold": 1.5
+      }
+    },
+    "44": {
+      "path": "outputs/unet_improvements/capacity20/seed_44/best.pt",
+      "sha256": "8fadb891cf60eeeeea2826df8121329a9320682ac604fd31424cb055483a3dcc",
+      "watershed_parameters": {
+        "threshold": 0.45,
+        "min_distance": 3,
+        "min_size": 6,
+        "peak_threshold": 1.5
+      }
+    }
+  }
+}

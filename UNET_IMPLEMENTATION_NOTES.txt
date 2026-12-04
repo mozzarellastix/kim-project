@@ -80,9 +80,11 @@ Final native-resolution YOLOv8n-Seg results:
 
 See MODEL_COMPARISON_RESULTS.txt for the complete comparison and limitations.
 
-A subsequent leakage-free final test retrained U-Net with the shared 536/67/67
+A subsequent final test rerun retrained U-Net with the shared 536/67/67
 train/validation/test protocol, tuned watershed only on validation, and scored
-both models once on the untouched 67-image test set. See
+both models once on the 67-image test set. These images had appeared in earlier
+U-Net validation; see REPORT_TEMPLATE_AUDIT.txt for the exposure qualification
+and the template's unmet requirement for at least three training seeds. See
 FINAL_TEST_COMPARISON_RESULTS.txt; final-test instance F1 was 0.610214 for
 U-Net + watershed and 0.842022 for YOLOv8n-Seg.
 

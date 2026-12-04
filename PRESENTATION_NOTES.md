@@ -1,5 +1,7 @@
 # YOLOv8n-Seg vs. Compact U-Net + Watershed — Presentation Notes (Team 10)
 
+These are historical single-seed presentation notes. Current three-seed comparisons and the improved U-Net are documented in `results/unet_improvement_summary/comparison.txt`. Do not mix these old 134-image figures with the 65-image official-test results.
+
 ## 1. Shared Experimental Protocol
 
 - **Dataset**: 2018 Data Science Bowl (`DSB2018`), 670 microscopy images (~29,442 annotated nuclei).

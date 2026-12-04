@@ -1,8 +1,13 @@
 PRELIMINARY SHARED-VALIDATION COMPARISON: UNET VS YOLOV8N-SEG
 Date: 2026-11-23
 
-This preliminary 134-image comparison has been superseded by the leakage-free
-67-image result in FINAL_TEST_COMPARISON_RESULTS.txt.
+HISTORICAL SINGLE-SEED RESULTS. Use results/three_seed/main_results.txt for
+the new three-seed comparison on the separate 65-image official test set.
+
+This preliminary 134-image comparison has been superseded by the 67-image
+rerun in FINAL_TEST_COMPARISON_RESULTS.txt. The rerun separates validation
+and test, but its test images were exposed in earlier U-Net validation.
+See REPORT_TEMPLATE_AUDIT.txt for qualifications and missing seed experiments.
 
 Protocol
 --------

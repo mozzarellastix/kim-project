@@ -1,0 +1,18 @@
+U-NET SEQUENTIAL IMPROVEMENT STUDY -- VALIDATION ONLY
+Same 536 train / 67 validation images; seeds 42, 43, 44; sample standard deviation.
+No test subset is evaluated. Failed or rejected trials are retained.
+
+Trial                    Accepted             Foreground Dice             Instance F1
+20epoch_baseline         True               0.8066 +/- 0.0120       0.5586 +/- 0.0072
+resolution256            False              0.8319 +/- 0.0054       0.5636 +/- 0.0067
+capacity20               True               0.8340 +/- 0.0114       0.5934 +/- 0.0185
+rotations                False              0.8239 +/- 0.0145       0.5860 +/- 0.0135
+decay001                 False              0.8335 +/- 0.0170       0.5902 +/- 0.0089
+resolution512            False              0.8305 +/- 0.0189       0.5386 +/- 0.0203
+epochs40                 True               0.8318 +/- 0.0101       0.6007 +/- 0.0053
+postprocessing           True               0.8538 +/- 0.0041       0.6240 +/- 0.0024
+
+Selected model directory: outputs/unet_improvements/postprocessing
+Selected training configuration: {"augmentation": "flips", "base_channels": 20, "batch_size": 8, "epochs": 40, "image_size": 128, "learning_rate": 0.001, "weight_decay": 0.01}
+Selection uses the validation set; these development results are not an independent final-test estimate.
+Pixel-length watershed settings are rescaled with input size; minimum areas scale quadratically.

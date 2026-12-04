@@ -1,5 +1,7 @@
 # U-Net + watershed presentation notes
 
+These are historical single-seed validation notes. Use `results/unet_improvement_summary/comparison.txt` for the completed three-seed model-improvement and official-test results; the experiments below use different splits and configurations.
+
 ## Semantic U-Net result
 
 - Compact U-Net with 486,553 trainable parameters

@@ -1,0 +1,17 @@
+recipe,postprocessing,metric,mean,sample_std
+classic,connected_components,f1,0.5121464518662995,0.0193387705470881
+classic,connected_components,mean_average_precision,0.29400954943618673,0.008186858330228376
+classic,connected_components,mean_merge_errors,8.37948717948718,0.3357701853306839
+classic,connected_components,mean_split_errors,0.37948717948717947,0.11750194089630357
+classic,watershed,f1,0.5156827580784799,0.010031519561264987
+classic,watershed,mean_average_precision,0.241088767209446,0.012447155218217505
+classic,watershed,mean_merge_errors,5.36923076923077,0.10769230769230782
+classic,watershed,mean_split_errors,5.9230769230769225,0.3733741876772799
+pretrained,connected_components,f1,0.5209527640394804,0.016429268337102183
+pretrained,connected_components,mean_average_precision,0.3232219732117036,0.009543828155220218
+pretrained,connected_components,mean_merge_errors,7.584615384615384,0.2328114761603313
+pretrained,connected_components,mean_split_errors,1.1333333333333333,0.08473185457363226
+pretrained,watershed,f1,0.4930951591227177,0.006832577708154188
+pretrained,watershed,mean_average_precision,0.24694213534600026,0.014641156135245836
+pretrained,watershed,mean_merge_errors,5.292307692307692,0.2153846153846155
+pretrained,watershed,mean_split_errors,7.17948717948718,0.3847179350463805

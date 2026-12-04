@@ -1,0 +1,248 @@
+FINAL REPORT TEMPLATE AUDIT -- ORIGINAL SNAPSHOT BEFORE REMEDIATION
+Date: 2026-12-03
+Sources: CSCI6379_Final_Report_Template.docx; team10_proposal_final.pdf;
+training/evaluation source code; notebooks; saved splits, metrics, and histories.
+
+FINAL EVALUATION UPDATE (2026-12-04; supersedes earlier final-test pointers)
+The frozen existing classic U-Net and YOLO models for seeds 42,43,44 have now
+been evaluated once each on 106 scored stage-two images (3,716 nuclei), with
+no retraining, tuning or seed selection. Training/validation remain 536/67.
+Current final artifacts: results/pristine_stage2/.
+Protocol and first-access ledger: experiments/PRISTINE_STAGE2_PROTOCOL.txt and
+experiments/pristine_stage2_test_access.json. All six evaluations completed.
+All reported methods, including the connected-component ablation, have three
+training seeds and mean +/- sample standard deviation (ddof=1).
+
+The 65 stage-one images discussed below were subsequently evaluated for
+multiple developed candidates. Preserve those findings as earlier exploratory
+results; do not describe them as this final untouched evaluation. Stage two
+has additional experimental conditions and is a separate generalization test.
+The first stage-two round is complete: it is now previously evaluated and
+must not guide tuning while retaining an untouched-test claim. The audit
+establishes no recorded project reuse or exact stage-one duplicate, not
+patient/specimen independence or unknown human viewing history.
+
+REMEDIATION UPDATE (2026-12-03)
+Later U-Net improvement studies are also complete; their current combined
+results are in results/unet_improvement_summary/. The original compliance rerun
+remains in results/three_seed/. See experiments/UNET_IMPROVEMENT_REPRODUCTION.txt
+for all development/final-evaluation commands and repeated-test disclosures.
+The audit below describes the original single-seed project, before changes.
+Six fresh training runs are now complete: U-Net and YOLO for seeds 42, 43, 44.
+The data was restored, and all runs use the fixed 536 training / 67 validation
+images. Split reuse, disjointness validation, per-run provenance, validation-only
+watershed selection, checkpoint-aware caching, and comparable batch-1 timing
+have been implemented. The report generator calculates mean and sample std
+across training seeds and produces main tables and seed-error-bar figures.
+
+The earlier test-exposure problem is addressed by a separate final evaluation:
+65 official stage-one test images and 4,152 released instance masks from Broad
+BBBC038v1. These have no image-ID or exact RGB-pixel overlap with the original
+670 images, and are excluded from project training and model selection.
+The original exposed 67-image internal subset remains historical evidence and
+is not used for the main three-seed table. The official dataset source/license
+(CC0), image IDs, downloads and hashes are documented in experiments/.
+
+Current protocol: experiments/PROTOCOL.txt.
+Current tables, figures, per-seed values, data counts and provenance:
+results/three_seed/. Main table: results/three_seed/main_results.txt.
+Reproduce: .venv/bin/python run_experiments.py --data-dir data/stage1_train --device 1
+Regenerate completed-run tables: .venv/bin/python run_experiments.py --phase summarize
+
+The original DOCX is still an unfilled template. Transfer the new evidence into
+the final report and finish the writing, citation, attribution and formatting
+items in Section 7 below. No completed report document has been supplied.
+
+ORIGINAL AUDIT FOLLOWS (historical findings, not the current experiment status)
+
+VERDICT
+The existing experiments do NOT yet satisfy the template. The most definite
+gap is independent training seeds: only seed 42 is evidenced, and there is no
+mean +/- standard deviation across seeds. The supplied DOCX is an unfilled
+template, not a completed report. Report-format compliance cannot be confirmed
+without the completed report. No new model training was performed in this audit.
+
+1. REQUIRED: EVERY METHOD WITH AT LEAST THREE RANDOM SEEDS -- NOT MET
+
+Exact template instruction (Section V):
+"Seeds: run every method with at least three random seeds and report the mean
+and standard deviation."
+Section VI also requires mean +/- standard deviation in the main table, the
+seed count in its caption, and spread across seeds in research-question figures.
+The abstract must include a numerical main result; use the seed summary there.
+
+Evidence:
+- Every saved outputs/**/split.json records seed 42.
+- outputs/yolov8n_seg/train_run/args.yaml explicitly records training seed 42.
+- YoloSeg.ipynb uses SEED = 42. Both training CLIs default to seed 42.
+- Only one final U-Net checkpoint/history and one YOLO training run are present.
+- U-Net checkpoints do not store a training seed, full configuration, or total
+  training duration. Split seed alone is not definitive training provenance.
+  There is no evidence of three independent training runs for either model.
+- src/yoloseg/metrics.py::aggregate_rows aggregates IMAGES within one run.
+  mean_fg_dice and mean_image_f1 are not means across training seeds.
+  std_time_ms is latency variation across images, not across training seeds.
+
+Required remedy:
+- Use at least three distinct training seeds, for example 42, 43, 44, for both
+  U-Net and YOLO. Each must train independently; re-evaluating a checkpoint,
+  using three data subsets, or bootstrapping test images does not fulfill this.
+- Keep the same fixed train/validation/test IDs for all methods and training
+  seeds; distinguish the data-split seed from the training seed. The template
+  does not require changing the split for each run.
+- Fix configurations before test evaluation. Select checkpoints and watershed
+  parameters using validation only for each run under the same search protocol.
+- Save runs separately, with actual training seed, split IDs, configuration,
+  versions, hardware, elapsed training time, and checkpoint provenance.
+- For each seed, evaluate the whole fixed test set once. Then average the
+  resulting per-run metrics with equal weight. For three values x1,x2,x3,
+  report mean=sum(x)/3 and sample std=sqrt(sum((x-mean)^2)/(3-1)). State the
+  sample-std convention; the template itself does not specify its denominator.
+- Include every reported method: compact U-Net with connected components,
+  U-Net plus watershed, and YOLO. The first two can reuse each seed's U-Net
+  checkpoint because the ablation changes only postprocessing.
+- Summarize all RQs across seeds, including density-group results and timing,
+  and draw error bars/bands from seed variability. Label seed count and units.
+- Reuse seed-42 results only if their training configuration and provenance
+  match the new protocol. Otherwise run three fresh, consistently logged runs.
+
+Implementation traps before running:
+- U-Net --seed changes the split unless --split-file is supplied. Supply the
+  explicit fixed 536/67/67 JSON for every seed.
+- YOLO --seed also changes its generated split. Its --unet-split path currently
+  treats the supplied val list as the entire held-out set and halves it again,
+  even when that JSON already has a test partition. Passing the final 67-val /
+  67-test JSON would therefore produce the wrong split. Add proper explicit
+  three-way split reuse, or use a verified 536-train/134-held-out source and
+  check the generated IDs against the fixed final split before training.
+- evaluate_yoloseg.py regenerates a seed-42 split if no split.json exists in
+  its output directory. Copy/use the intended explicit split; never infer it
+  from a checkpoint filename.
+- Use fresh evaluation directories and --refresh-cache for new checkpoints;
+  U-Net caches are checked for length, not checkpoint/split identity.
+- Never use the YOLO plot's hard-coded U-Net fallback as a new measured run.
+
+2. REQUIRED: VALIDATION-ONLY SELECTION AND FINAL TEST -- PARTLY MET
+
+Verified from saved artifacts:
+- Both final pipelines have the exact same 536 train, 67 val, and 67 test IDs.
+- IDs within each partition are unique; all three partitions are disjoint.
+- Both per-image test CSVs have the same 67 IDs in the same order and matching
+  target counts: 3,270 total native-resolution nuclei.
+- Final U-Net validation tuning artifacts and frozen watershed parameters exist;
+  the final test JSON records evaluation_split=test. YOLO's training split
+  matches the final split. Histories show 5 U-Net and 100 YOLO epochs.
+
+Qualification:
+All 67 final test IDs also belong to the EARLIER U-Net 134-image validation set.
+The final rerun avoids directly tuning on its test set, but this does not erase
+earlier exposure during project development. Report this honestly. Do not call
+the set globally untouched or assert that no earlier model selection used it.
+For a genuinely unexposed final evaluation, a separate unexamined holdout or
+external data is needed. Simply reshuffling these explored images does not
+guarantee independence. For the existing data, freeze the protocol now and
+describe earlier exposure as a limitation; strict compliance remains unresolved.
+Image-level disjointness is verified; patient/specimen-level separation is not
+established by the available records and must not be claimed.
+
+3. REQUIRED: METRICS AND ALL PROPOSED RESEARCH QUESTIONS -- MOSTLY MET
+
+RQ1 accuracy: native-resolution foreground Dice/IoU and instance F1 are saved.
+RQ2 accuracy/speed: Dice, median ms/image, and FPS are saved, with qualifications
+below. RQ3 crowding: two-way density groups and tertiles include FNR, merge
+errors, and other instance metrics. Qualitative examples and density figures
+exist. The final report needs one subsection and an explicit answer per RQ,
+followed by seed-aggregated evidence. A single-seed chart cannot fulfill that.
+Define the density measure precisely: code groups by nuclei COUNT per image,
+not nuclei per unit image area; varied image sizes make that distinction matter.
+Define global instance F1 versus mean-image F1 and keep the choice consistent.
+Define DSB-style mAP separately from Ultralytics' mask mAP; they are different
+metrics and must not be compared as if identical.
+
+4. REQUIRED: COMPUTE AND TRAINING TIME PER RUN -- PARTLY MET
+
+Existing notes identify an RTX 3060; the present environment has no CUDA device.
+YOLO results.csv records 100 epochs and final cumulative time 837.829 seconds
+(about 14 minutes); identify exactly what that timer includes in the report.
+U-Net prints elapsed time but does not persist it; no saved per-run duration was
+found. Record wall-clock training time and hardware for every new run.
+
+The promised median end-to-end per-image speed comparison needs improvement:
+U-Net times a DataLoader/inference batch loop, divides total time by image
+count, and gives that same inference time to every image. YOLO times individual
+images after warmup. U-Net's preprocess_ms=0 is not a measured zero: image and
+mask loading are inside its batch loop, which includes target-mask I/O. YOLO
+loads targets outside its timer. These are different workloads and statistics.
+Rebenchmark with the same hardware, batch policy, warmup, synchronization, and
+timer boundaries, excluding ground-truth loading and scoring for both models.
+Measure real per-image latency if claiming its median. Report differing input
+resolutions and pretraining as properties of the practical pipelines.
+
+5. REQUIRED: SIMPLE BASELINE, ABLATION, ERROR ANALYSIS -- MOSTLY MET
+
+The compact U-Net is a small neural baseline against YOLO; explicitly describe
+that role. The template does not specifically mandate a classical baseline.
+Connected components versus watershed supplies a one-component ablation using
+the same U-Net probabilities. Final-test aggregate instance F1 is 0.5892 versus
+0.6102, but DSB mAP decreases from 0.3727 to 0.2894. Report both findings and
+the increase in split errors, rather than claiming watershed helps uniformly.
+Use the SAME seeds/test protocol for the baseline and ablation. Saved failure
+examples, FNR, and merge/split metrics support error analysis; explain actual
+failures in the report. Connected-component timing values of zero in the JSON
+are placeholders, not evidence of instantaneous inference.
+
+6. REQUIRED: DATA AND TRAINING DOCUMENTATION -- PARTLY MET
+
+Data source and access link, 670 images, split counts, mask semantics, and
+preprocessing code exist. Still document the license/access conditions, verified
+usable image/nucleus counts and foreground balance per split, acquisition
+provenance, and a dataset-summary table. Do not invent a patient-level split.
+Describe resizing, scaling, RGB conversion, mask interpolation, augmentations,
+and YOLO polygon conversion (including discarded degenerate contours).
+Describe architecture/parameter counts, loss/objective, reused weights/code,
+optimizer, LR/schedule, batch, epochs, early stopping, augmentation, regularization,
+selection criterion, and search ranges. U-Net code uses AdamW and a plateau
+scheduler; YOLO args.yaml records optimizer=auto, so establish the actual selected
+optimizer from a run log rather than assuming it was Adam or SGD.
+Watershed code searches 5 thresholds x 3 distances x 3 sizes = 45 candidates,
+with peak_threshold fixed at 1.5. Distinguish actual experiments from suggested
+README configurations. Current U-Net checkpoints omit most training settings.
+
+7. REPORT AND REPRODUCIBILITY REQUIREMENTS -- NOT YET VERIFIABLE
+
+No completed final-report document was found. Before submission, check:
+- Title under 15 words; team/authors/course/contact details; 3-5 keywords.
+- Abstract: one paragraph, 150-250 words, no citations, problem/method/numeric
+  result/meaning and limitation in the requested order.
+- Introduction: tested RQs, checkable contributions, one-sentence RQ answers.
+- Related work: 5-10 papers grouped by theme with differences, bracket citations
+  in first-use order, authors/venue/year, and a concluding position paragraph.
+  The proposal contains six references but is not a completed final report.
+- Data table; formal input/output/objective; numbered displayed equations;
+  architecture/pipeline figure; baseline definitions; complete experimental setup.
+- Results by RQ, mean +/- std over >=3 seeds, best column values bold, seed
+  counts in captions, error bars/bands, units/legible labels, ablation/errors.
+- Discussion of exposure, pretraining/resolution, compute and single-dataset
+  limitations; one-paragraph conclusion with no new results.
+- Main text ends on page 4 or later; team contributions; explicit AI-use
+  statement including this Codex audit; code/data availability; references.
+- Repository URL is available from git remote:
+  https://github.com/mozzarellastix/kim-project
+- Give exact commands reproducing the main SEED-AGGREGATED table, list actual
+  training seeds, and record versions of the libraries used for those runs.
+  requirements.txt currently gives minimum versions, not a historical lockfile.
+  Installed versions today do not establish the versions used for older runs.
+- Data/checkpoints/outputs are ignored by Git. Preserve or publish the necessary
+  seed results, split manifests, configs and aggregate table so the report's
+  evidence does not depend only on an unshared local outputs directory.
+
+PRIORITY ORDER
+1. Restore raw images and individual masks (data/stage1_train is absent here).
+2. Freeze/document the evaluation protocol and earlier test-image exposure.
+3. Ensure split reuse and run metadata are correct; train >=3 seeds per model.
+4. Evaluate baseline/ablation and density metrics per seed; fix speed benchmarking.
+5. Aggregate test results across seeds, generate error bars, write the report,
+   and check every report/reproducibility item above.
+
+This audit corrects the earlier statement that multiple seeds were optional.
+No missing seed results, standard deviations, or training times were fabricated.

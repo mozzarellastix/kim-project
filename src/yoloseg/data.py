@@ -10,6 +10,7 @@ from typing import Sequence
 
 import cv2
 import numpy as np
+from ..experiments import validate_split
 
 
 def find_image_dirs(raw_dir: Path) -> dict[str, Path]:
@@ -38,13 +39,16 @@ def create_shared_splits(
     """
     sorted_ids = sorted(image_ids)
 
-    if unet_split_path is not None and Path(unet_split_path).exists():
+    if unet_split_path is not None:
         unet_split = json.loads(Path(unet_split_path).read_text(encoding="utf-8"))
+        validate_split(unet_split, sorted_ids)
+        if "test" in unet_split:
+            return unet_split
         train_ids = list(unet_split["train"])
         heldout_ids = list(unet_split["val"])
         half = len(heldout_ids) // 2
         return {
-            "seed": seed,
+            "seed": unet_split.get("seed", seed),
             "mode": "from_unet_split_json",
             "train": train_ids,
             "val": heldout_ids[:half],

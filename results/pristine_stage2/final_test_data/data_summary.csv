@@ -1,0 +1,2 @@
+split,images,mask_files,nonempty_instances,foreground_pixels,total_pixels,foreground_pixel_fraction
+external_test,106,3716,3716,2730317,25331842,0.10778201600973195

@@ -1,0 +1,11 @@
+[
+  {
+    "split": "external_test",
+    "images": 106,
+    "mask_files": 3716,
+    "nonempty_instances": 3716,
+    "foreground_pixels": 2730317,
+    "total_pixels": 25331842,
+    "foreground_pixel_fraction": 0.10778201600973195
+  }
+]

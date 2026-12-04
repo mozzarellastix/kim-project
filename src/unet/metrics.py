@@ -21,8 +21,16 @@ class BCEDiceLoss(nn.Module):
         self.bce_weight = bce_weight
         self.bce = nn.BCEWithLogitsLoss()
 
-    def forward(self, logits: torch.Tensor, targets: torch.Tensor) -> torch.Tensor:
-        return self.bce_weight * self.bce(logits, targets) + (1 - self.bce_weight) * soft_dice_loss(
+    def forward(self, logits: torch.Tensor, targets: torch.Tensor,
+                weights: torch.Tensor | None = None) -> torch.Tensor:
+        if weights is None:
+            bce = self.bce(logits, targets)
+        else:
+            if weights.shape != targets.shape or torch.any(weights <= 0):
+                raise ValueError("BCE weights must match targets and be positive")
+            pixels = nn.functional.binary_cross_entropy_with_logits(logits, targets, reduction="none")
+            bce = (pixels * weights).sum() / weights.sum()
+        return self.bce_weight * bce + (1 - self.bce_weight) * soft_dice_loss(
             logits, targets
         )
 

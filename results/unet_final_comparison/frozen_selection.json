@@ -1,0 +1,59 @@
+{
+  "selection_manifest_sha256": "a01026f0b10bb2f79fe92cb99da430026548688cfc6e2cf9ed52a8a2834707d5",
+  "evaluation_manifest_sha256": "2163367677eeb20feffced75d16ee9a388d98b54669f195d6dec9ff00d34401b",
+  "split_sha256": "10b89773c9e3cee18ceb94d20ff61108a18e7af85b23ee734574bccfaa500ee4",
+  "configuration": {
+    "epochs": 40,
+    "image_size": 128,
+    "base_channels": 20,
+    "batch_size": 8,
+    "learning_rate": 0.001,
+    "weight_decay": 0.01,
+    "augmentation": "flips",
+    "architecture": "classic",
+    "pretrained_encoder": false
+  },
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "test_history": "Official test previously evaluated for the baseline; improvements selected on validation only.",
+  "unet": {
+    "42": {
+      "checkpoint_sha256": "60cf57118c7ab1fdbeee46616d38ea1c13703915ada5f68e500c98dcdff60299",
+      "parameters": {
+        "threshold": 0.65,
+        "min_distance": 4,
+        "min_size": 4,
+        "peak_threshold": 1.5,
+        "backend": "skimage"
+      }
+    },
+    "43": {
+      "checkpoint_sha256": "431b1e14ed798201287cc6c3ce3aa75c747b2dca4de00ba28177607d0f51c52b",
+      "parameters": {
+        "threshold": 0.45,
+        "min_distance": 4,
+        "min_size": 4,
+        "peak_threshold": 1.5,
+        "backend": "skimage"
+      }
+    },
+    "44": {
+      "checkpoint_sha256": "a003daa44b0053fb7c6d03de79b7e64087b4c39314210c98a3d8994e6ef7cfa3",
+      "parameters": {
+        "threshold": 0.55,
+        "min_distance": 4,
+        "min_size": 4,
+        "peak_threshold": 1.5,
+        "backend": "skimage"
+      }
+    }
+  },
+  "yolo": {
+    "42": "6b67d0dcea2ae6b717d75eef002375156c778b924c7b874922ea5f3b80cfcc21",
+    "43": "97961f4c6b26d686b2b51efa7f0cf8455e90f0f16e2ff2b18c9af5739f3aa724",
+    "44": "e04d63d5ee53a45411fcbdae7cbc676f47a50b90ef31bceed91949cb6d3a9723"
+  }
+}

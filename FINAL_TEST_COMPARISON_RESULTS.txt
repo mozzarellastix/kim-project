@@ -1,5 +1,9 @@
-FINAL UNTOUCHED-TEST COMPARISON: U-NET VS YOLOV8N-SEG
+FINAL 67-IMAGE TEST COMPARISON: U-NET VS YOLOV8N-SEG
 Date: 2026-11-23
+
+HISTORICAL SINGLE-SEED RESULTS. The new three-seed comparison on the separate
+65-image official test set is in results/three_seed/main_results.txt. See
+experiments/PROTOCOL.txt for the current experimental protocol.
 
 Protocol
 --------
@@ -11,6 +15,10 @@ Protocol
 - YOLO was trained on train only; checkpoint selection used validation only.
 - The 67 final test images were not used for model selection or watershed
   tuning in this rerun.
+- These images were part of the earlier 134-image U-Net validation set.
+  The rerun separates training, validation, and test, but the test images
+  were exposed during earlier exploration; do not describe them as globally
+  untouched. See REPORT_TEMPLATE_AUDIT.txt.
 - Both final evaluations used the same 3,270 native-resolution test nuclei.
 - Timing for both pipelines used the same NVIDIA GeForce RTX 3060.
 
@@ -58,12 +66,16 @@ Artifacts
 
 Remaining limitations
 ---------------------
-- This is one seeded training run. Multiple seeds or bootstrap confidence
-  intervals would quantify result variability but are not required to compare
-  the two completed pipelines.
+- This is one seeded training run (seed 42) per model. The final report
+  template REQUIRES every method to use at least three random seeds and
+  report mean and standard deviation across seeds. These results do not yet
+  satisfy that requirement. Bootstrap intervals or repeated evaluation of
+  the same checkpoint do not replace independent seeded training runs.
 - YOLO starts from pretrained weights and uses 640 x 640 input; U-Net starts
   from scratch and uses 128 x 128 input. The result compares the practical
   pipelines, not architecture alone under equal pretraining/resolution.
 - Timing is practical end-to-end latency; preprocessing and batching differ
-  between pipelines.
+  between pipelines. U-Net assigns batch-average inference time to each image;
+  YOLO measures individual-image latency. Rebenchmark with a common timing
+  protocol before making a controlled per-image speed comparison.
 - Nothing has been committed or pushed.

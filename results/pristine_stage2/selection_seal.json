@@ -1,0 +1,108 @@
+{
+  "sealed_at_utc": "2026-12-04T00:38:37.449369+00:00",
+  "models_complete": true,
+  "retraining": false,
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "configuration": {
+    "epochs": 40,
+    "image_size": 128,
+    "base_channels": 20,
+    "batch_size": 8,
+    "learning_rate": 0.001,
+    "weight_decay": 0.01,
+    "augmentation": "flips",
+    "architecture": "classic",
+    "pretrained_encoder": false
+  },
+  "selected_manifest_sha256": "a01026f0b10bb2f79fe92cb99da430026548688cfc6e2cf9ed52a8a2834707d5",
+  "source_audit_sha256": "6a635ce37f2eb1b71cfaf704655eedba8ba311d9aed596de5bdd502d2c60af83",
+  "evaluation_split_sha256": "c109ffe8609f9905b9b873dbe4cd389375b0de5e0ab84bc9b41d5c09701d7bc6",
+  "code_sha256": {
+    "src/__init__.py": "0f0eccb86b5b24ec0518b66c94a8604e9416bd46bf6ed7b5d86ba355e218b658",
+    "src/experiments.py": "03049013255cd94fda93a972845b5effc1e3fa0781e1719f8f9fa85de8fc8890",
+    "src/report_results.py": "21ad8cdd3237ca81e40e73053bf9b1666f528d6fb750a9d7f6a1b6254069146f",
+    "src/unet/__init__.py": "c60997510d1d8bb3dc6a537ce6da529ac3c877130dbfc412b3589a3862d0f1e3",
+    "src/unet/data.py": "09c3a4d35b44c5e0434ad7ea93760da3ca35339d27234a2b975731b7fb3770e2",
+    "src/unet/evaluate_watershed.py": "c0e9555887c5556d5a92f7e4c944b6b3aa8be1b5a69f1be7497845e64c15469b",
+    "src/unet/metrics.py": "fdaf5550996127be1d93f9d655651a4d9e629790b2912a804351353d702f1a43",
+    "src/unet/model.py": "d2ffecc51d3a4522659829e9432439e98df4efdabbd7038fa8cf0514a414faa5",
+    "src/unet/predict.py": "3a3d06dde81674a3a0cf5c87e68cf05b2b23c69f20ef431e3d8b418be003a253",
+    "src/unet/train.py": "2fcf22398fd4f27d64718b57b7c2c11235cb9727f0c138f5599d12d598974133",
+    "src/unet/watershed.py": "ad0148dc26e1f5380ef2bdec4e82e787339dbda2d7a2a52ec98d7133c681bd02",
+    "src/yoloseg/__init__.py": "8a5e6b116efee94a400a85262dc7744e25572dfa6ef4e976d06dad5db20ac216",
+    "src/yoloseg/data.py": "0b6df839a9207103f0ac909a58c3622e889abce2cd7e78dc0ea1799fe9cedeec",
+    "src/yoloseg/evaluate.py": "529a3d69f2d490317b8b6ce7e9f5891f5d56bd98db7d449438b0882c1b26e89a",
+    "src/yoloseg/metrics.py": "d543aa50ce2285993f54dc12871a418a8a28458106fa109ef823aabc3831994d",
+    "src/yoloseg/train.py": "32730f36e757a5db027c6076180f8f73f2065aa0202696b7a08409851ad1e5fc",
+    "evaluate_unet.py": "a3201f1d6da1b7c9f0770bf074c9de157f776a04d40b4fa461027072f7f542cb",
+    "evaluate_yoloseg.py": "7fc72adb965e943482ec2ab3f3b78b7ec31d3e974e0447b12c793c04f09ee6d4",
+    "prepare_pristine_stage2.py": "5931cfb122e5a207552dd699cedc239d19e700ba70deb2948b2bff5a74b8d171",
+    "/home/silvia/kim-project/evaluate_pristine_stage2.py": "7d77f9b44384a30856e2d8cccf2282c497d9c296506455c4e4cea5df46223101",
+    "experiments/PRISTINE_STAGE2_PROTOCOL.txt": "c215a37335d20a0ccd758112ed1ca3932f65cc856232a747fdd531fbafe1ce12"
+  },
+  "evaluation_versions": {
+    "torch": "2.15.0",
+    "torchvision": "0.29.2",
+    "ultralytics": "8.4.216",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "scikit-image": "0.26.0",
+    "Pillow": "13.0.0"
+  },
+  "unet": {
+    "42": {
+      "checkpoint": "outputs/unet_backend_standard/standard_watershed/seed_42/best.pt",
+      "checkpoint_sha256": "60cf57118c7ab1fdbeee46616d38ea1c13703915ada5f68e500c98dcdff60299",
+      "parameters_file": "outputs/unet_backend_standard/standard_watershed/seed_42/watershed_parameters.json",
+      "parameters": {
+        "threshold": 0.65,
+        "min_distance": 4,
+        "min_size": 4,
+        "peak_threshold": 1.5,
+        "backend": "skimage"
+      }
+    },
+    "43": {
+      "checkpoint": "outputs/unet_backend_standard/standard_watershed/seed_43/best.pt",
+      "checkpoint_sha256": "431b1e14ed798201287cc6c3ce3aa75c747b2dca4de00ba28177607d0f51c52b",
+      "parameters_file": "outputs/unet_backend_standard/standard_watershed/seed_43/watershed_parameters.json",
+      "parameters": {
+        "threshold": 0.45,
+        "min_distance": 4,
+        "min_size": 4,
+        "peak_threshold": 1.5,
+        "backend": "skimage"
+      }
+    },
+    "44": {
+      "checkpoint": "outputs/unet_backend_standard/standard_watershed/seed_44/best.pt",
+      "checkpoint_sha256": "a003daa44b0053fb7c6d03de79b7e64087b4c39314210c98a3d8994e6ef7cfa3",
+      "parameters_file": "outputs/unet_backend_standard/standard_watershed/seed_44/watershed_parameters.json",
+      "parameters": {
+        "threshold": 0.55,
+        "min_distance": 4,
+        "min_size": 4,
+        "peak_threshold": 1.5,
+        "backend": "skimage"
+      }
+    }
+  },
+  "yolo": {
+    "42": {
+      "checkpoint": "outputs/three_seed/yolo/seed_42/train_run/weights/best.pt",
+      "checkpoint_sha256": "6b67d0dcea2ae6b717d75eef002375156c778b924c7b874922ea5f3b80cfcc21"
+    },
+    "43": {
+      "checkpoint": "outputs/three_seed/yolo/seed_43/train_run/weights/best.pt",
+      "checkpoint_sha256": "97961f4c6b26d686b2b51efa7f0cf8455e90f0f16e2ff2b18c9af5739f3aa724"
+    },
+    "44": {
+      "checkpoint": "outputs/three_seed/yolo/seed_44/train_run/weights/best.pt",
+      "checkpoint_sha256": "e04d63d5ee53a45411fcbdae7cbc676f47a50b90ef31bceed91949cb6d3a9723"
+    }
+  }
+}

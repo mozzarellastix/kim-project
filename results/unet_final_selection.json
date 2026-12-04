@@ -1,0 +1,9 @@
+{
+  "frozen_at_utc": "2026-12-03T04:29:18.130064+00:00",
+  "primary_instance_model": "results/unet_postprocessing/selected_model.json",
+  "primary_manifest_sha256": "a01026f0b10bb2f79fe92cb99da430026548688cfc6e2cf9ed52a8a2834707d5",
+  "dice_alternative": "results/unet_dice_selected/selected_model.json",
+  "alternative_manifest_sha256": "d65a76b330f7c43425f2d3a34948260a3017e15053b9e8b2e7dd3fc0d8c48a3a",
+  "selection_basis": "67-image validation only; no choice will be revised using the final test scores",
+  "test_history": "Official set was evaluated for the original baseline; final analysis is a disclosed repeat."
+}

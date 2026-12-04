@@ -1,0 +1,26 @@
+FINAL COMPARISON AFTER THE U-NET IMPROVEMENT STUDIES
+Chosen before viewing any improved-model official-test results, 2026-12-03.
+
+After the bounded training and frozen-weight postprocessing studies finish,
+freeze their selected three checkpoints and all postprocessing settings in a
+manifest with hashes. Make no further model or parameter choices from test data.
+
+Evaluate those three frozen models once each on the separate 65-image official
+stage-one test set, and rebenchmark the three existing YOLO checkpoints on the
+same images and RTX 3060 using the same batch-1 timing conventions. Preserve
+the earlier single-stage baseline results separately. Do not evaluate the old
+67-image internal subset again.
+
+This official set has already been evaluated for the original baseline. Disclose
+the repeated final analysis. All subsequent improvements were selected using
+the 67-image validation set; the improved-model test results are not used for
+additional tuning, seed selection, checkpoint selection or stopping decisions.
+A pristine final estimate after all exploratory history would require another
+untouched dataset. Do not claim this is the first project exposure to the test set.
+
+Report mean +/- sample std over all three seeds for foreground Dice/IoU, instance
+precision/recall/F1, FNR, DSB mAP, merge/split errors and timing, with density
+analysis and seed error bars. Record the selected U-Net architecture, input size,
+training budget and scratch initialization, alongside YOLO's pretrained 640-pixel
+pipeline. This remains a comparison of practical pipelines, not an isolated
+architecture comparison under identical pretraining or input resolution.
