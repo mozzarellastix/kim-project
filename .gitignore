@@ -8,3 +8,9 @@ __pycache__/
 .pytest_cache/
 outputs/
 models/
+reports/kim-study-artifacts.zip
+reports/project_report.original_study.pdf
+reports/project_report.revised.pdf
+reports/project_report.final_revised.pdf
+reports/project_report.submission.pdf
+reports/project_report.with_supplement.pdf
