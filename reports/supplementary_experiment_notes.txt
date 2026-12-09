@@ -1,0 +1,76 @@
+COMPLETED SUPPLEMENTARY EXPERIMENT — 2026-12-07
+
+Read reports/project_report.with_supplement.docx or .pdf for the integrated paper.
+The original reports/project_report.docx and .pdf remain unchanged.
+Original title, all three research questions, heading structure, four original tables,
+three original figures, author names and contribution statements are preserved.
+
+SCOPE
+Supplementary evidence within the original study, not a replacement comparison.
+Six new models: U-Net and YOLO, seeds 42/43/44, each 100 epochs at 256 x 256.
+Both scratch initialized; identical PIL RGB/bilinear square input policy, batch 8,
+AdamW/schedule/flips, fixed final checkpoint policy, and 45 validation calibration
+candidates each. Native objectives, mask representations and decoder resolutions differ.
+These controls change several factors together and cannot isolate resolution alone.
+A shared recipe is not a best-achievable tuning comparison.
+
+NEW EXTERNAL EVALUATION
+All 79 paired images / 7,764 annotated instances from BioStudies S-BSST265.
+The new cohort was absent from model development. All twelve original/controlled
+checkpoints and settings were sealed before annotation rasters were decoded.
+All twelve were evaluated once with consistent native-resolution metrics and
+visualization-free timing on the RTX 3060. The external test is now consumed.
+No checkpoints, durations, thresholds or configurations were selected from these scores.
+Image-level overlap checks do not establish specimen independence.
+
+RESULTS: mean +/- sample standard deviation, three seeds
+Recipe / method | Dice | pooled F1 | count MAE | median ms/image
+original_connected_components | 0.8622 +/- 0.0130 | 0.4869 +/- 0.0106 | 40.7046 +/- 1.6209 | 31.5971 +/- 0.4446
+original_watershed | 0.8622 +/- 0.0130 | 0.5030 +/- 0.0142 | 38.9916 +/- 2.3825 | 37.4820 +/- 1.7290
+original_yolo | 0.9094 +/- 0.0059 | 0.8206 +/- 0.0031 | 10.2025 +/- 1.1207 | 68.3270 +/- 0.7680
+controlled_connected_components | 0.8952 +/- 0.0085 | 0.4710 +/- 0.0120 | 46.7215 +/- 1.1359 | 35.1297 +/- 0.8811
+controlled_watershed | 0.8952 +/- 0.0085 | 0.5235 +/- 0.0157 | 41.7553 +/- 0.9468 | 43.4683 +/- 0.9362
+controlled_yolo | 0.8367 +/- 0.0041 | 0.4905 +/- 0.0067 | 36.9156 +/- 2.6037 | 48.9805 +/- 0.8015
+
+INTERPRETATION
+Frozen pretrained YOLO performed best on this fluorescence cohort. The original
+stage-two pooled-F1 ranking did not transfer to this cohort. Among controlled
+scratch-trained models, watershed U-Net had higher pooled F1 and Dice, while YOLO
+had higher mean-image F1 and lower count MAE. Report both weightings and error types.
+Watershed raised external pooled F1 over CC for both recipes, while the original
+stage-two negative ablation remains unchanged. Do not replace the primary pipeline.
+Timing includes input I/O and native instance output conversion; absolute latencies
+and ratios depend on the cohort and implemented pipeline.
+
+TRAINING / CONVERGENCE
+All six prescribed 100-epoch runs and validation calibrations are complete.
+YOLO native mask AP largely plateaued while validation loss rose late; U-Net retained
+modest late Dice gains. Equal exposure is not equal convergence. Further training
+is not necessary for this supplementary study and no additional tuning is planned.
+
+AUDIT AND PRESERVATION
+Audit: reports/project_audit_2026-12-07.txt (written before this supplementary run).
+The audit originally suggested renaming crowding terminology. The later explicit
+author instruction preserves the original title/RQ3; the paper instead clarifies
+that the operational grouping measures nucleus count, not spatial crowding.
+Protocol: experiments/MATCHED_RESOLUTION_PROTOCOL.txt.
+All 67 protected original artifacts passed hash verification; all 47 tests passed.
+Training and external verification records: results/*/independent_checks.json.
+Paper preservation checks: reports/supplement_integration_check.json.
+
+ARTIFACTS
+reports/supplementary_figures.pdf: original and controlled all-seed curves, external
+comparison chart, and identical-image qualitative comparison.
+Qualitative selection: three deterministic count quantiles and two explicitly
+labeled error diagnostics, all seed42. Colors denote instance IDs independently
+within each panel and do not encode cross-panel matches. Overlaps are overlaid
+for illustration; scoring uses the full saved instance masks.
+results/supplementary_external/: complete metric tables, count groups, source audit,
+selection seal, annotation/evaluation access ledgers, and qualitative selection.
+outputs/supplementary_external/: all per-image CSVs and compressed prediction masks.
+outputs/matched_resolution_256/: training logs, histories, checkpoints and calibration.
+results/matched_resolution_256/: validation-only tables and curve summaries.
+
+Do not rerun sealed external inference to seek different results. Saved tables may
+be regenerated with evaluate_supplementary_external.py --phase summarize.
+Any further model development would require a new independently held-out test.

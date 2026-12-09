@@ -1,0 +1,728 @@
+{
+  "audited_at_utc": "2026-12-07T03:49:34.525507+00:00",
+  "dataset": "BioStudies S-BSST265; Kromp et al. 2020",
+  "license": "CC0 (archive readme)",
+  "source": "https://www.ebi.ac.uk/biostudies/studies/S-BSST265",
+  "download_url": "http://ftp.ebi.ac.uk/biostudies/fire/S-BSST/265/S-BSST265/Files/dataset.zip",
+  "archive_sha256": "8285987ed4d57c46a46a55a33c1c085875ea41f429b59cde31d249741aa07ad1",
+  "raw_members": 79,
+  "images": [
+    {
+      "image_id": "kromp_Ganglioneuroblastoma_0",
+      "source_image": "rawimages/Ganglioneuroblastoma_0.tif",
+      "source_mask": "groundtruth/Ganglioneuroblastoma_0.tif",
+      "height": 914,
+      "width": 1225,
+      "rgb_sha256": "42dcd0242cc6bcbfc17cb456efc8a6726f8356da9e6a7f3a599acf083aa70110",
+      "image_file_sha256": "67d151202bd7f16b2c0fd3f5661f9aa0d0110f0f5bcd94709130652206531769"
+    },
+    {
+      "image_id": "kromp_Ganglioneuroblastoma_1",
+      "source_image": "rawimages/Ganglioneuroblastoma_1.tif",
+      "source_mask": "groundtruth/Ganglioneuroblastoma_1.tif",
+      "height": 914,
+      "width": 1225,
+      "rgb_sha256": "8756cf9b5f222e5b7e9483c88d59d85b4113614a0910c2c1d353b2d2eb62307f",
+      "image_file_sha256": "f3e10e1f24aee433b0a13456d4304aeba37310c013617238f7385c28c0557626"
+    },
+    {
+      "image_id": "kromp_Ganglioneuroblastoma_10",
+      "source_image": "rawimages/Ganglioneuroblastoma_10.tif",
+      "source_mask": "groundtruth/Ganglioneuroblastoma_10.tif",
+      "height": 1024,
+      "width": 1360,
+      "rgb_sha256": "909bbf76f67500b41b3553b1db843d0f260be68d5a0fa4db208875c35bf6930c",
+      "image_file_sha256": "b86325672e5b0cc8e89154daa636b54c69bce01f9219c1c40be16ff14db69663"
+    },
+    {
+      "image_id": "kromp_Ganglioneuroblastoma_2",
+      "source_image": "rawimages/Ganglioneuroblastoma_2.tif",
+      "source_mask": "groundtruth/Ganglioneuroblastoma_2.tif",
+      "height": 914,
+      "width": 1225,
+      "rgb_sha256": "54c5e329bc1e7a8e1d5394628b9eecfe50b763a48656067271d52ed73397e1b5",
+      "image_file_sha256": "8f2dcb1a731697a33adc38c926b4f0a6ecd17fb399f737a604b3b580fbd59735"
+    },
+    {
+      "image_id": "kromp_Ganglioneuroblastoma_3",
+      "source_image": "rawimages/Ganglioneuroblastoma_3.tif",
+      "source_mask": "groundtruth/Ganglioneuroblastoma_3.tif",
+      "height": 914,
+      "width": 1225,
+      "rgb_sha256": "9e4dda98ae4d0e0ac97c7eb41bff6552aec79a87297e2563c36a5ac7a248013b",
+      "image_file_sha256": "5b92e843e68b601615d08252dec08c33d0f6986ddda579f5e9a8347eb39cfd7b"
+    },
+    {
+      "image_id": "kromp_Ganglioneuroblastoma_4",
+      "source_image": "rawimages/Ganglioneuroblastoma_4.tif",
+      "source_mask": "groundtruth/Ganglioneuroblastoma_4.tif",
+      "height": 914,
+      "width": 1225,
+      "rgb_sha256": "0baae827be5ca95c63f62685d1a69e1bd06a1f055db01b33b77d471b7b0b9474",
+      "image_file_sha256": "192f8ca21e011b3095e380f62cd5c649532696dda18d78910454f14d5ba19c6f"
+    },
+    {
+      "image_id": "kromp_Ganglioneuroblastoma_6",
+      "source_image": "rawimages/Ganglioneuroblastoma_6.tif",
+      "source_mask": "groundtruth/Ganglioneuroblastoma_6.tif",
+      "height": 1024,
+      "width": 1360,
+      "rgb_sha256": "e1c4eec5ee181b0885c1decbb6d08332221924b79caaca29e2ed162a1d930f50",
+      "image_file_sha256": "fee21f6733d2e68adb2f684ef2bde2a00c7174fc718e565105dd6003df94ddbe"
+    },
+    {
+      "image_id": "kromp_Ganglioneuroblastoma_7",
+      "source_image": "rawimages/Ganglioneuroblastoma_7.tif",
+      "source_mask": "groundtruth/Ganglioneuroblastoma_7.tif",
+      "height": 914,
+      "width": 1225,
+      "rgb_sha256": "28077a30c020e34c902c85690e70e92301f9966a199b1d0cc03636ed0a88b19f",
+      "image_file_sha256": "90902b642771288c4065530cd1babda1183762276860a3533296b92241c01fc3"
+    },
+    {
+      "image_id": "kromp_Ganglioneuroblastoma_8",
+      "source_image": "rawimages/Ganglioneuroblastoma_8.tif",
+      "source_mask": "groundtruth/Ganglioneuroblastoma_8.tif",
+      "height": 914,
+      "width": 1225,
+      "rgb_sha256": "a70d86defa7a280850be446c3369fc4f0487ee1d78b22897697c747f9077c488",
+      "image_file_sha256": "b3992bceb362833eadf9ebd758eb952c4f9595f78b9590ddf34ebcae744fa8a9"
+    },
+    {
+      "image_id": "kromp_Ganglioneuroblastoma_9",
+      "source_image": "rawimages/Ganglioneuroblastoma_9.tif",
+      "source_mask": "groundtruth/Ganglioneuroblastoma_9.tif",
+      "height": 430,
+      "width": 550,
+      "rgb_sha256": "d1fe7b43497e0f3692edfa76555ee69ff7dfbdc438e846c0dfe34a1ad6f08e41",
+      "image_file_sha256": "5507e60851bdd10aa35a6d13ea480e08ab98d72dfafdac261e7ed097ae3f7023"
+    },
+    {
+      "image_id": "kromp_Neuroblastoma_0",
+      "source_image": "rawimages/Neuroblastoma_0.tif",
+      "source_mask": "groundtruth/Neuroblastoma_0.tif",
+      "height": 1024,
+      "width": 1280,
+      "rgb_sha256": "fb8475ac3fcbd7894591077477ad77f6ac13f5a9a5bfae961c8648e852854fae",
+      "image_file_sha256": "c495e0ad385ad8d4d3545408b6334e86b8bd89822fcc1a01319c88562d24b401"
+    },
+    {
+      "image_id": "kromp_Neuroblastoma_1",
+      "source_image": "rawimages/Neuroblastoma_1.tif",
+      "source_mask": "groundtruth/Neuroblastoma_1.tif",
+      "height": 1024,
+      "width": 1280,
+      "rgb_sha256": "daa2101045bc4cd4a001e2bba535e546d0dc95d491c1f6309f665c0097e729f2",
+      "image_file_sha256": "f5d3df5ba810dced7553091746a88d1b6abffcfc247141bd9c7951a6c2577f9e"
+    },
+    {
+      "image_id": "kromp_Neuroblastoma_10",
+      "source_image": "rawimages/Neuroblastoma_10.tif",
+      "source_mask": "groundtruth/Neuroblastoma_10.tif",
+      "height": 1024,
+      "width": 1280,
+      "rgb_sha256": "716dfd908c2d38f64491c46cd6dcd3d0629caff18cc270bc590e6d584e6db7aa",
+      "image_file_sha256": "75b80a4a4b7fbad81fc9fc403cf2703b55217a1f3ab3f982c801a923a4ab3c41"
+    },
+    {
+      "image_id": "kromp_Neuroblastoma_11",
+      "source_image": "rawimages/Neuroblastoma_11.tif",
+      "source_mask": "groundtruth/Neuroblastoma_11.tif",
+      "height": 1024,
+      "width": 1280,
+      "rgb_sha256": "7fecab8fa01d4e3d4ec6215316061243c984e62846cfb26c3dd4ed6ff19654d2",
+      "image_file_sha256": "3d04e44044dde4647d26f1d0c719017539f06976e288efea5d05b9bc6e2fd118"
+    },
+    {
+      "image_id": "kromp_Neuroblastoma_12",
+      "source_image": "rawimages/Neuroblastoma_12.tif",
+      "source_mask": "groundtruth/Neuroblastoma_12.tif",
+      "height": 1024,
+      "width": 1280,
+      "rgb_sha256": "48641c2cae863fffed8df862c32fee6cb574d07c1c602d0dc4f2cfe0460cb69f",
+      "image_file_sha256": "08ad349c3306085518fd2f23a09bd2b4d109beceeda4f23ff0c2e46d604c9c12"
+    },
+    {
+      "image_id": "kromp_Neuroblastoma_13",
+      "source_image": "rawimages/Neuroblastoma_13.tif",
+      "source_mask": "groundtruth/Neuroblastoma_13.tif",
+      "height": 1024,
+      "width": 1280,
+      "rgb_sha256": "5069ba58b45920e0bdf9bedd098e1919407872a3045072b1198e3683f491cacd",
+      "image_file_sha256": "e2a9b297232759fe8542c975c56802518ccfbf96f562ff05fcb922b523dbcf19"
+    },
+    {
+      "image_id": "kromp_Neuroblastoma_14",
+      "source_image": "rawimages/Neuroblastoma_14.tif",
+      "source_mask": "groundtruth/Neuroblastoma_14.tif",
+      "height": 1024,
+      "width": 1280,
+      "rgb_sha256": "3290151a841b75e5daae7dff74e638d7b78986c6773f824c7b48b04e1a0b3625",
+      "image_file_sha256": "b907af178d33d543daaab92a21d757111d79c594d0d6554223b1ec22375653eb"
+    },
+    {
+      "image_id": "kromp_Neuroblastoma_15",
+      "source_image": "rawimages/Neuroblastoma_15.tif",
+      "source_mask": "groundtruth/Neuroblastoma_15.tif",
+      "height": 1024,
+      "width": 1280,
+      "rgb_sha256": "9b07589d9aee9c8bb169e11f7764747f82efb1d2fd508c6e60c358750040f576",
+      "image_file_sha256": "c74369d5ce6a851ce7309fd12059f238f8c6cab736aa0ac662b85723e02ba1b8"
+    },
+    {
+      "image_id": "kromp_Neuroblastoma_16",
+      "source_image": "rawimages/Neuroblastoma_16.tif",
+      "source_mask": "groundtruth/Neuroblastoma_16.tif",
+      "height": 1024,
+      "width": 1280,
+      "rgb_sha256": "8a499589bd400c58ee90b5cd60618fa8bcae045441c1616a3bf9dd5c7e5ed9f6",
+      "image_file_sha256": "e96695da0b6c2bc1238987a338194bfa816236344e55c508bed5ba48b799c75f"
+    },
+    {
+      "image_id": "kromp_Neuroblastoma_17",
+      "source_image": "rawimages/Neuroblastoma_17.tif",
+      "source_mask": "groundtruth/Neuroblastoma_17.tif",
+      "height": 1024,
+      "width": 1280,
+      "rgb_sha256": "2b44d28622ee622061c28fd78701c0d21f8e3f107cae82f1fdc301e45abf9a96",
+      "image_file_sha256": "15854cfe0a19d284dd5cbd9e24faf9aa50a33ce4ed6d7dd1ee7376ed1a87410c"
+    },
+    {
+      "image_id": "kromp_Neuroblastoma_2",
+      "source_image": "rawimages/Neuroblastoma_2.tif",
+      "source_mask": "groundtruth/Neuroblastoma_2.tif",
+      "height": 1024,
+      "width": 1280,
+      "rgb_sha256": "459b809c9ad2d65a3715a1d5f4964d46f92a79fbc9caf4955e5e9ecf866adecf",
+      "image_file_sha256": "93e2311da5b36f71bfad7ac93abe46015e15cfc79f2ca357044ffc3299a019b6"
+    },
+    {
+      "image_id": "kromp_Neuroblastoma_3",
+      "source_image": "rawimages/Neuroblastoma_3.tif",
+      "source_mask": "groundtruth/Neuroblastoma_3.tif",
+      "height": 1024,
+      "width": 1280,
+      "rgb_sha256": "d14b985592cbb63677f134715d0623aad820419a8be19bcaa61bc7958cbf6c0f",
+      "image_file_sha256": "58980ca3164017a2944a86c98630a2cb4f3dbb4dd3247fcb564ecdc54435b90b"
+    },
+    {
+      "image_id": "kromp_Neuroblastoma_4",
+      "source_image": "rawimages/Neuroblastoma_4.tif",
+      "source_mask": "groundtruth/Neuroblastoma_4.tif",
+      "height": 1024,
+      "width": 1280,
+      "rgb_sha256": "756a24cd972c84075a14e6cc313d7fdc664b08ab348866c36853f8b6d5ccfdce",
+      "image_file_sha256": "e01a2e280c493cb3926861265204f07b8f23cb8558f4fada747724aedf26076e"
+    },
+    {
+      "image_id": "kromp_Neuroblastoma_5",
+      "source_image": "rawimages/Neuroblastoma_5.tif",
+      "source_mask": "groundtruth/Neuroblastoma_5.tif",
+      "height": 1024,
+      "width": 1280,
+      "rgb_sha256": "30503a36060569bb7d34f10f5e3b9cfe2a4997d9b16b4351b0f3778526cf9a18",
+      "image_file_sha256": "fa29ca368659aff902225666fcd8722ab23b7cdf7ff15691b14c37ca1ba3eb15"
+    },
+    {
+      "image_id": "kromp_Neuroblastoma_6",
+      "source_image": "rawimages/Neuroblastoma_6.tif",
+      "source_mask": "groundtruth/Neuroblastoma_6.tif",
+      "height": 1024,
+      "width": 1280,
+      "rgb_sha256": "c1dcbc129a28ab2f4c80681d2354b53a3745f7ebe4aace4e97e6ba948825eb01",
+      "image_file_sha256": "3bf6d8175f579d0964414951cf8302ea48aee2f1e07857252f700b29568c0c68"
+    },
+    {
+      "image_id": "kromp_Neuroblastoma_7",
+      "source_image": "rawimages/Neuroblastoma_7.tif",
+      "source_mask": "groundtruth/Neuroblastoma_7.tif",
+      "height": 1024,
+      "width": 1280,
+      "rgb_sha256": "5b7700dba0be4127a41bbfeb792e162cd674d21f8658d5b262b90fe0b79d1f06",
+      "image_file_sha256": "8c4534daeff20ed1c136dae3b522a0c6a975e987c5d0515671c6d24a9647f2d6"
+    },
+    {
+      "image_id": "kromp_Neuroblastoma_8",
+      "source_image": "rawimages/Neuroblastoma_8.tif",
+      "source_mask": "groundtruth/Neuroblastoma_8.tif",
+      "height": 1024,
+      "width": 1280,
+      "rgb_sha256": "d3c7e13e5935b9079fa20a324ddbc29004bd28f87eaceb51211717cb63445fc9",
+      "image_file_sha256": "a26e5b784e0298d41cc7f36acadc50fcaaf88fcdc47cd1aef43d4a0cdb3762a0"
+    },
+    {
+      "image_id": "kromp_Neuroblastoma_9",
+      "source_image": "rawimages/Neuroblastoma_9.tif",
+      "source_mask": "groundtruth/Neuroblastoma_9.tif",
+      "height": 1024,
+      "width": 1280,
+      "rgb_sha256": "4d0934ca2ee2af51ea061ccc4de449318a218d8db6219b799877fba820db7f8f",
+      "image_file_sha256": "c572bd6ec2b7d47e13daba7dc21cd602b23e31ba6440856d19704ac5e3364bd0"
+    },
+    {
+      "image_id": "kromp_normal_0",
+      "source_image": "rawimages/normal_0.tif",
+      "source_mask": "groundtruth/normal_0.tif",
+      "height": 1024,
+      "width": 1280,
+      "rgb_sha256": "cbb388f97f390266d741e295a4b7bc1f57f0c1fd2e241653ce2057294a109fa1",
+      "image_file_sha256": "bb6915c40581a726673da41ac6f79ce047e5c3baaf5f736cbe984ed777a47140"
+    },
+    {
+      "image_id": "kromp_normal_1",
+      "source_image": "rawimages/normal_1.tif",
+      "source_mask": "groundtruth/normal_1.tif",
+      "height": 1024,
+      "width": 1280,
+      "rgb_sha256": "2ba51bb37373bc35f4c42f857f5a371db51b70b55ae82203e1c314c26f319849",
+      "image_file_sha256": "69827ce9287dc8b5eb281a6a0adf5347e59aab80449f16e5332344a17e82ca4a"
+    },
+    {
+      "image_id": "kromp_normal_10",
+      "source_image": "rawimages/normal_10.tif",
+      "source_mask": "groundtruth/normal_10.tif",
+      "height": 1024,
+      "width": 1280,
+      "rgb_sha256": "f4f1d614bf19bb262f1e86e84f19e7d8aa323f7bbc3ba3b88b7dba406e97e4cf",
+      "image_file_sha256": "f889b24c88bce7c4b3fc4ddeba6619bb78199664d504fe0d98987675b9a97b16"
+    },
+    {
+      "image_id": "kromp_normal_11",
+      "source_image": "rawimages/normal_11.tif",
+      "source_mask": "groundtruth/normal_11.tif",
+      "height": 1024,
+      "width": 1280,
+      "rgb_sha256": "d9b358e49ac837fb69cf2ec2b73361f941f953d97412fcb206ae01987c074bab",
+      "image_file_sha256": "4fec520ec3c4733a7287e05eebd85d49ec5932c880516467901e70c95346e3c6"
+    },
+    {
+      "image_id": "kromp_normal_12",
+      "source_image": "rawimages/normal_12.tif",
+      "source_mask": "groundtruth/normal_12.tif",
+      "height": 1024,
+      "width": 1280,
+      "rgb_sha256": "18f90f931a6ef01e8f57f3be8f67cf550cdd7e2adc2f135ad3b0c655912c07b3",
+      "image_file_sha256": "420d56d4aec26a62059bd073fd7bcc92a3ae97b89f2057e017934a1b2c96df32"
+    },
+    {
+      "image_id": "kromp_normal_13",
+      "source_image": "rawimages/normal_13.tif",
+      "source_mask": "groundtruth/normal_13.tif",
+      "height": 1024,
+      "width": 1280,
+      "rgb_sha256": "98bb356eec7da83a3364b8345c29af5f077068bacf46c19b5ff6f78ebb4bc7f7",
+      "image_file_sha256": "8c5b1c852ebe945aaa2310abbda0dc28b5d9144279a058b6cac2601296b58b96"
+    },
+    {
+      "image_id": "kromp_normal_14",
+      "source_image": "rawimages/normal_14.tif",
+      "source_mask": "groundtruth/normal_14.tif",
+      "height": 1024,
+      "width": 1280,
+      "rgb_sha256": "daad3368c34439fac913df3e3f36df8bc6516230911e10b539a4ebc3ecba6793",
+      "image_file_sha256": "d6270d691bfdf60716c4d8b391e62d566b216861a84ed112343862afea1c33e5"
+    },
+    {
+      "image_id": "kromp_normal_15",
+      "source_image": "rawimages/normal_15.tif",
+      "source_mask": "groundtruth/normal_15.tif",
+      "height": 1024,
+      "width": 1280,
+      "rgb_sha256": "63cb17dba3a82e71b287f4979e4f9f7b1c27e0312513d9f5f14852c13789bf3e",
+      "image_file_sha256": "78f050704116cf5930c313711c66f2747c22a80e2d2d4321bc0270f0d8c3aadd"
+    },
+    {
+      "image_id": "kromp_normal_16",
+      "source_image": "rawimages/normal_16.tif",
+      "source_mask": "groundtruth/normal_16.tif",
+      "height": 1024,
+      "width": 1280,
+      "rgb_sha256": "fac982b42cabec044fcc1fe047c4e49be9ec1e93502abbb2e0738b0d1ebf0aee",
+      "image_file_sha256": "d4b00088e2fca2ae37c27bbb9e685c668cb8253ec391bf7bbb96cfdcc0a8d4a7"
+    },
+    {
+      "image_id": "kromp_normal_17",
+      "source_image": "rawimages/normal_17.tif",
+      "source_mask": "groundtruth/normal_17.tif",
+      "height": 1024,
+      "width": 1280,
+      "rgb_sha256": "b51960fd918a3d6f32b2aa47b0e69421fcca56952494385d25204c771119902f",
+      "image_file_sha256": "28bfd12731d7f1410870284608a66316e6687a2ffcbf12e7c5976948b852fe63"
+    },
+    {
+      "image_id": "kromp_normal_18",
+      "source_image": "rawimages/normal_18.tif",
+      "source_mask": "groundtruth/normal_18.tif",
+      "height": 1024,
+      "width": 1280,
+      "rgb_sha256": "54c8dfbfdb5394b3a386c79360929377a87511ef1dbc2769c0eb0eb61d3278e4",
+      "image_file_sha256": "c07991b2959fb6ec19f727f218bdf4a293006759a911a5159247d6e9babfbd3f"
+    },
+    {
+      "image_id": "kromp_normal_19",
+      "source_image": "rawimages/normal_19.tif",
+      "source_mask": "groundtruth/normal_19.tif",
+      "height": 1024,
+      "width": 1280,
+      "rgb_sha256": "182a494352d99d9ee96e958c780aaa7f710dc6a37ea90f3eb0bffedd202e87ea",
+      "image_file_sha256": "5e56564a8080ed3e3f6064a56b4a18d22c9dd9b6b44ea7649b2de81a6d9132cf"
+    },
+    {
+      "image_id": "kromp_normal_2",
+      "source_image": "rawimages/normal_2.tif",
+      "source_mask": "groundtruth/normal_2.tif",
+      "height": 1024,
+      "width": 1280,
+      "rgb_sha256": "57cf26a46f44b71f748f899225db8abb164914bffb0b5284d64c7fd7c7bda4db",
+      "image_file_sha256": "6046b70df801bd7778fb9522adb3870f5f81db992e603764594bdb028ca3321d"
+    },
+    {
+      "image_id": "kromp_normal_20",
+      "source_image": "rawimages/normal_20.tif",
+      "source_mask": "groundtruth/normal_20.tif",
+      "height": 1024,
+      "width": 1280,
+      "rgb_sha256": "22b5f7fadfd555be7eadd6fc94e3735c65a763162005cb47c60c16afb531c5ef",
+      "image_file_sha256": "95441cce7321e78447dc830a18693f802bbc7f00f6aa8dccd5b8b62931bcd13a"
+    },
+    {
+      "image_id": "kromp_normal_21",
+      "source_image": "rawimages/normal_21.tif",
+      "source_mask": "groundtruth/normal_21.tif",
+      "height": 1024,
+      "width": 1280,
+      "rgb_sha256": "61f2f1983829c6843b6bdff1e8507ac5b5c8ebfdc4d06ec70fb958e0bc7637e1",
+      "image_file_sha256": "0f58f8f7e1f0c8601cfcbd497e3f317f726498602ee387a4e1c104cc98faa0fc"
+    },
+    {
+      "image_id": "kromp_normal_22",
+      "source_image": "rawimages/normal_22.tif",
+      "source_mask": "groundtruth/normal_22.tif",
+      "height": 1024,
+      "width": 1280,
+      "rgb_sha256": "a5f7fee378a8b4cc0e16465dead824463e7e119f8ff2b5004258e32efe498895",
+      "image_file_sha256": "1e149036172a01879cb805ecb2aeb1f0bbd0646f9fb55b30234643dab0fe15c5"
+    },
+    {
+      "image_id": "kromp_normal_23",
+      "source_image": "rawimages/normal_23.tif",
+      "source_mask": "groundtruth/normal_23.tif",
+      "height": 1024,
+      "width": 1280,
+      "rgb_sha256": "d641d66d9768efc93bacc1b01c22c30edec0e529e1e240a003edaa53bcc780ce",
+      "image_file_sha256": "fadb53b8d27a7c8efa46bf75f4634de15422e56ad2496b465e568221ccee976b"
+    },
+    {
+      "image_id": "kromp_normal_24",
+      "source_image": "rawimages/normal_24.tif",
+      "source_mask": "groundtruth/normal_24.tif",
+      "height": 1024,
+      "width": 1280,
+      "rgb_sha256": "158d571b210cfedf3ff4602caccfa6544e5528e37ffd4f96e7a9b818134d98ed",
+      "image_file_sha256": "6ed8f7057e9678e5f00f91d191107dd9fa7a53a9ed46f1a48e23ca62ddc20161"
+    },
+    {
+      "image_id": "kromp_normal_25",
+      "source_image": "rawimages/normal_25.tif",
+      "source_mask": "groundtruth/normal_25.tif",
+      "height": 1024,
+      "width": 1280,
+      "rgb_sha256": "2f85c61e9ad801a2825c08d7286a006ec03b7b056f17a176b3a5b764f7a61d15",
+      "image_file_sha256": "614a1810200282b2d819da1670ba7898981dfde45faa01857f182b2704f57cfd"
+    },
+    {
+      "image_id": "kromp_normal_26",
+      "source_image": "rawimages/normal_26.tif",
+      "source_mask": "groundtruth/normal_26.tif",
+      "height": 1024,
+      "width": 1280,
+      "rgb_sha256": "ce5925156d55e2493edc625d113d38f8c76d33df29e5e63a420a23acfacababf",
+      "image_file_sha256": "d13e784300123460d73a8547a2d6eff9bcfb3da6381f457e8ecb8bc230346859"
+    },
+    {
+      "image_id": "kromp_normal_27",
+      "source_image": "rawimages/normal_27.tif",
+      "source_mask": "groundtruth/normal_27.tif",
+      "height": 1024,
+      "width": 1280,
+      "rgb_sha256": "bf2b6a621df5fe6f0ee5702433a7445f050c80b237dd7730f071cbc5faaa51c0",
+      "image_file_sha256": "44783b5690f432bb67eef74c0a5c38189afc76f115ccf15b39c0c0a12c6000d3"
+    },
+    {
+      "image_id": "kromp_normal_28",
+      "source_image": "rawimages/normal_28.tif",
+      "source_mask": "groundtruth/normal_28.tif",
+      "height": 1024,
+      "width": 1280,
+      "rgb_sha256": "59f3437f03cf76294815e73de07e8e5a524b5b70f1b8501f6b91ae09c41b9a25",
+      "image_file_sha256": "28eff3c2d748234a05e3b8e3aa50c2d7d753a44ff6fcdf7ba381e32172650ac0"
+    },
+    {
+      "image_id": "kromp_normal_29",
+      "source_image": "rawimages/normal_29.tif",
+      "source_mask": "groundtruth/normal_29.tif",
+      "height": 1024,
+      "width": 1280,
+      "rgb_sha256": "1f9f8c0acc03c89a8673de888f903b1d90aa6e11ae23582abd8e3cb3206735e5",
+      "image_file_sha256": "bce6eecff53951cad6b6f35078ab3632e6cb18dcd37505d897610b321f9f819b"
+    },
+    {
+      "image_id": "kromp_normal_3",
+      "source_image": "rawimages/normal_3.tif",
+      "source_mask": "groundtruth/normal_3.tif",
+      "height": 1024,
+      "width": 1280,
+      "rgb_sha256": "8b2ed935d2146aad2fa7df629fef8c100f1d3a7fa0d17537a4a7f1fee6242b3e",
+      "image_file_sha256": "682ee0ab9ff516df09068ae61a12529026c9336592d10247b63eeee02c793378"
+    },
+    {
+      "image_id": "kromp_normal_30",
+      "source_image": "rawimages/normal_30.tif",
+      "source_mask": "groundtruth/normal_30.tif",
+      "height": 1024,
+      "width": 1280,
+      "rgb_sha256": "7c8183550cdbe09e6f84b2d091821ec9b43552d7b5d3cd17f9661da25d26ab46",
+      "image_file_sha256": "905521221fbee0a39b6ebcc5ec0690a20e0013062a6f77ce050c6de4edccf495"
+    },
+    {
+      "image_id": "kromp_normal_31",
+      "source_image": "rawimages/normal_31.tif",
+      "source_mask": "groundtruth/normal_31.tif",
+      "height": 1024,
+      "width": 1280,
+      "rgb_sha256": "c9b941918355d757877ed89816eae4dd04e25943cea77bc07d3d293f7f0b675e",
+      "image_file_sha256": "5f05c222589e2b37ac75342c3081a0e9b8755575e5592ca29ae4a6ccc61c1ac5"
+    },
+    {
+      "image_id": "kromp_normal_32",
+      "source_image": "rawimages/normal_32.tif",
+      "source_mask": "groundtruth/normal_32.tif",
+      "height": 1024,
+      "width": 1280,
+      "rgb_sha256": "330775f74734b281dc94edbd1bac8f3d61a45dd48a98e7c1e8498e8ff5fd31b7",
+      "image_file_sha256": "4a1c0cfe74191033da0c97a22e394ca2d0d6637f8e9eb32826c816342b297a26"
+    },
+    {
+      "image_id": "kromp_normal_33",
+      "source_image": "rawimages/normal_33.tif",
+      "source_mask": "groundtruth/normal_33.tif",
+      "height": 1024,
+      "width": 1280,
+      "rgb_sha256": "accb5bee38b390ba9f3db1fa014938d3821d936c18715eee7e8ef57d43bd6753",
+      "image_file_sha256": "73d4a638830f2bb1bce9c6536bf96a3b1225f320e74e1426099545a18d82b173"
+    },
+    {
+      "image_id": "kromp_normal_34",
+      "source_image": "rawimages/normal_34.tif",
+      "source_mask": "groundtruth/normal_34.tif",
+      "height": 1024,
+      "width": 1360,
+      "rgb_sha256": "b3c3399c980112cd6ef241e40223ae235a426e5e58175375b84d87e821dcf2d6",
+      "image_file_sha256": "0e4adb50891dad1c8aec0ea7468690ab808b70e29d28f7e743d7a09e00cd2394"
+    },
+    {
+      "image_id": "kromp_normal_35",
+      "source_image": "rawimages/normal_35.tif",
+      "source_mask": "groundtruth/normal_35.tif",
+      "height": 1024,
+      "width": 1360,
+      "rgb_sha256": "9100adfe0b42fbc720baacb18ee8f7adfa3502def66df1e22cc386eeb9b54964",
+      "image_file_sha256": "b93238f448d861c17cce407896073cf64de9649581710cf40d965f91cd1efda7"
+    },
+    {
+      "image_id": "kromp_normal_36",
+      "source_image": "rawimages/normal_36.tif",
+      "source_mask": "groundtruth/normal_36.tif",
+      "height": 1024,
+      "width": 1360,
+      "rgb_sha256": "5b4bd7beb57436c082acf68f4c68764639e0f263c73172965849c83c3cb3b2da",
+      "image_file_sha256": "b9b9406066dc31d376180e3a3c59bb159afad36a8a8801d069d9919e62d6afcc"
+    },
+    {
+      "image_id": "kromp_normal_37",
+      "source_image": "rawimages/normal_37.tif",
+      "source_mask": "groundtruth/normal_37.tif",
+      "height": 1024,
+      "width": 1360,
+      "rgb_sha256": "24050bdf5463f33300e9b4261f822321ba9948296e942af2cef91dd78f560cc8",
+      "image_file_sha256": "124dc4a7b0a64a7fe2288c44d4e4652bb11ecbbe2960d956cde30646c2e63ac4"
+    },
+    {
+      "image_id": "kromp_normal_38",
+      "source_image": "rawimages/normal_38.tif",
+      "source_mask": "groundtruth/normal_38.tif",
+      "height": 1024,
+      "width": 1360,
+      "rgb_sha256": "623b43680bf7f3d8d818c3869f6b9a05947ac682b74a19e06f970cd0f998b3d3",
+      "image_file_sha256": "5cb36b00cadcbd4a90c8cdb12b44ba49eeb6421234591b3cd87b9690bd557e93"
+    },
+    {
+      "image_id": "kromp_normal_39",
+      "source_image": "rawimages/normal_39.tif",
+      "source_mask": "groundtruth/normal_39.tif",
+      "height": 1024,
+      "width": 1360,
+      "rgb_sha256": "cccb446a3e416d1b756e8d8bf1e9e99477a93173252522ad57551db550b186d4",
+      "image_file_sha256": "16d8a94b13746fa144f23519f726dd8eabe49a75a2a3323aa2a83f9fa8aaa01f"
+    },
+    {
+      "image_id": "kromp_normal_4",
+      "source_image": "rawimages/normal_4.tif",
+      "source_mask": "groundtruth/normal_4.tif",
+      "height": 1024,
+      "width": 1280,
+      "rgb_sha256": "f9fee224c240f3efff1199e8e0b763ee1192881de9d7e6fff424fbe4c2882797",
+      "image_file_sha256": "582fc1d21369aca2aef636d182141cda638ce564f2688881faf7aab0596d605c"
+    },
+    {
+      "image_id": "kromp_normal_40",
+      "source_image": "rawimages/normal_40.tif",
+      "source_mask": "groundtruth/normal_40.tif",
+      "height": 1024,
+      "width": 1360,
+      "rgb_sha256": "8bf0c7da4457fe5405b863323e306080cdbb0bf282261b63855869cec26d105f",
+      "image_file_sha256": "1514fcf8bf3bdc0267abc4fd9815155aee815091d1b72a9a0067df19d0a33461"
+    },
+    {
+      "image_id": "kromp_normal_5",
+      "source_image": "rawimages/normal_5.tif",
+      "source_mask": "groundtruth/normal_5.tif",
+      "height": 1024,
+      "width": 1280,
+      "rgb_sha256": "518564486dcfd06812c571c3ce8feb447ed498984742ddc4c842d46f9df8d54b",
+      "image_file_sha256": "1e3084b26f6bc671d4dac70e7a32f1be5e5bcc1fd91a4f65ac10d9bbabf2c7f2"
+    },
+    {
+      "image_id": "kromp_normal_6",
+      "source_image": "rawimages/normal_6.tif",
+      "source_mask": "groundtruth/normal_6.tif",
+      "height": 1024,
+      "width": 1280,
+      "rgb_sha256": "363ba58e5c89596423d7ed385137b4f963d7519a0acfdf536dd3b111ab16e5f2",
+      "image_file_sha256": "832e195a4cbe2968fe04d772eb88397f2c614553a1462a0c3c82bb9f44c1871d"
+    },
+    {
+      "image_id": "kromp_normal_7",
+      "source_image": "rawimages/normal_7.tif",
+      "source_mask": "groundtruth/normal_7.tif",
+      "height": 1024,
+      "width": 1280,
+      "rgb_sha256": "fa2d04fca9fe2f86ffa2aa11055d53a3aae63d15908882c04b2b7ed4e6329b37",
+      "image_file_sha256": "ebe69aefc46a3d6bd2aadf07e1173e89bc87157a19fe3ab640abcd3ca110fcaf"
+    },
+    {
+      "image_id": "kromp_normal_8",
+      "source_image": "rawimages/normal_8.tif",
+      "source_mask": "groundtruth/normal_8.tif",
+      "height": 1024,
+      "width": 1280,
+      "rgb_sha256": "fe0330429d4c383835e71e9073d25bf8d0cf8d15d690075dbb57bcb8593f1ee9",
+      "image_file_sha256": "ccbd65933cea137c9d1b3692f78b062e9890106eb73e5680b0fa8217b4186d79"
+    },
+    {
+      "image_id": "kromp_normal_9",
+      "source_image": "rawimages/normal_9.tif",
+      "source_mask": "groundtruth/normal_9.tif",
+      "height": 1024,
+      "width": 1280,
+      "rgb_sha256": "73b38cff557a31aad0bad0b6671b5ac8a13286b1a36feb1c341c97c576a96bc9",
+      "image_file_sha256": "e2064d3df55498a11dc00b93e77091971a925164d6b47ebd6bb99c8f0ee5546f"
+    },
+    {
+      "image_id": "kromp_otherspecimen_0",
+      "source_image": "rawimages/otherspecimen_0.tif",
+      "source_mask": "groundtruth/otherspecimen_0.tif",
+      "height": 1024,
+      "width": 1280,
+      "rgb_sha256": "ad25db3fff601f147dcf5e596c17fec4fe4d0dd0b04bcfdae0d815a23f098b63",
+      "image_file_sha256": "3305b4a01460ce4bf1a128b0e9e9d49f209943fea2c05d39ad10ebbf6f730eb7"
+    },
+    {
+      "image_id": "kromp_otherspecimen_1",
+      "source_image": "rawimages/otherspecimen_1.tif",
+      "source_mask": "groundtruth/otherspecimen_1.tif",
+      "height": 1024,
+      "width": 1280,
+      "rgb_sha256": "3eb3027af910b658c8d7b5715cb49227068ba375a639ec926ebd027a7b77fda6",
+      "image_file_sha256": "f3c1254671ef74e6fc6a73119267b38fe3c12c3bcc4cf610cc067057c5333d4a"
+    },
+    {
+      "image_id": "kromp_otherspecimen_2",
+      "source_image": "rawimages/otherspecimen_2.tif",
+      "source_mask": "groundtruth/otherspecimen_2.tif",
+      "height": 1024,
+      "width": 1280,
+      "rgb_sha256": "50835e368cc15659876e0a64dcf1e3bb6ec2e21805673324d65146c7b961b2d0",
+      "image_file_sha256": "be5f230af80cbbaef57780d22fc73f8a7dd8fc78dcb2a3a2f919a52c1ec20670"
+    },
+    {
+      "image_id": "kromp_otherspecimen_3",
+      "source_image": "rawimages/otherspecimen_3.tif",
+      "source_mask": "groundtruth/otherspecimen_3.tif",
+      "height": 763,
+      "width": 1014,
+      "rgb_sha256": "e659c1022b2a67a329eb95edd472a50a7266ea03232d978b2f8c7e88d239273d",
+      "image_file_sha256": "ec445e8dcdc84efd65b87c7763d4b848df2d4d08510c9a890894a86544055ab3"
+    },
+    {
+      "image_id": "kromp_otherspecimen_4",
+      "source_image": "rawimages/otherspecimen_4.tif",
+      "source_mask": "groundtruth/otherspecimen_4.tif",
+      "height": 1024,
+      "width": 1024,
+      "rgb_sha256": "f26d5c417a3d833487b2c1f91b32bf2e448f78bb055a5713a30a53abcc0316f2",
+      "image_file_sha256": "d695952dd6f3b9da1f5949d1d6aa0595b2d0638e60c6c40394577175825c18d0"
+    },
+    {
+      "image_id": "kromp_otherspecimen_5",
+      "source_image": "rawimages/otherspecimen_5.tif",
+      "source_mask": "groundtruth/otherspecimen_5.tif",
+      "height": 1024,
+      "width": 1024,
+      "rgb_sha256": "64f4a0137f721a38ff0b39d20702c692e21e69f03b07980b358e61424a67d1da",
+      "image_file_sha256": "b5555e061f2b39e16bb0ba2aa4f8a473706189b6a0dcfd07b578dd82379c65f2"
+    },
+    {
+      "image_id": "kromp_otherspecimen_6",
+      "source_image": "rawimages/otherspecimen_6.tif",
+      "source_mask": "groundtruth/otherspecimen_6.tif",
+      "height": 1024,
+      "width": 1024,
+      "rgb_sha256": "b59818863c66ec674908b8ee444c26a569d85352ca720d64bd319da6e837980b",
+      "image_file_sha256": "64d641d94ab925c51e72ef36160cbc8bf25b1d3c82432a9b42d681fa38d58ac4"
+    },
+    {
+      "image_id": "kromp_otherspecimen_7",
+      "source_image": "rawimages/otherspecimen_7.tif",
+      "source_mask": "groundtruth/otherspecimen_7.tif",
+      "height": 1024,
+      "width": 1024,
+      "rgb_sha256": "f8ef45bdeabcc33963194c688563dfda99e7fd32f61832ede60af67e47fd29eb",
+      "image_file_sha256": "cabafdf381ed91e2fbaf5b04618fc338869f9782d99a1d345c9367dd99cdd273"
+    },
+    {
+      "image_id": "kromp_otherspecimen_8",
+      "source_image": "rawimages/otherspecimen_8.tif",
+      "source_mask": "groundtruth/otherspecimen_8.tif",
+      "height": 1024,
+      "width": 1024,
+      "rgb_sha256": "4c538b139798c2c4653a328e05c51f3c323eade8722ef81957a9263b6181ec0f",
+      "image_file_sha256": "67e90413b71989663663068030c60c5434b108a286fcccabaa5f092565a6ae3d"
+    },
+    {
+      "image_id": "kromp_otherspecimen_9",
+      "source_image": "rawimages/otherspecimen_9.tif",
+      "source_mask": "groundtruth/otherspecimen_9.tif",
+      "height": 1024,
+      "width": 1024,
+      "rgb_sha256": "3cd1c365dd2b0286e1837ffd80126f2b9a66a296b8f5e2dd28001eb7d009e4c8",
+      "image_file_sha256": "b14da53aca6729c3ea337e85d330dc0e362100517137267a9a9be3b3deac2f42"
+    }
+  ],
+  "excluded": [],
+  "prior_images_checked": 841,
+  "near_duplicate_candidates": [],
+  "mask_rasters_decoded": false,
+  "selection": "All paired raw images; exact duplicates excluded without model predictions.",
+  "limitations": "External cohort; specimen-level independence is not proven by image hashes."
+}

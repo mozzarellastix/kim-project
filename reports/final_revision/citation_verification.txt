@@ -1,0 +1,66 @@
+LITERATURE / SOURCE CHECKS — 2026-12-08
+Existing six research papers retained; no new research claim of architectural novelty.
+
+[1] Ronneberger, Fischer, Brox. MICCAI2015, pp234–241.
+https://doi.org/10.1007/978-3-319-24574-4_28
+https://arxiv.org/abs/1505.04597
+Verified architecture/skip-connections/augmentation motivation and bibliography.
+
+[2] Caicedo et al. Nature Methods16,1247–1253(2019).
+https://www.nature.com/articles/s41592-019-0612-7
+Verified cross-experiment evaluation, 670 training-source images and 106 stage-two
+images. Local counts describe the actually released nonempty masks used in scoring;
+the paper's aggregate annotation totals are not substituted for archived counts.
+
+[3] Caicedo et al. Cytometry Part A95(9),952–965(2019).
+https://doi.org/10.1002/cyto.a.23863
+https://carpenter-singh-lab.broadinstitute.org/files/anne/files/125_Caicedo_CytometryA_2019.pdf
+Verified accuracy/error/compute framework and claim that some biologically relevant
+errors could be reduced by half. This is their finding, not a new result here.
+
+[4] Kang, Ting, Ting, Phan. Image and Vision Computing147,105057(2024).
+https://doi.org/10.1016/j.imavis.2024.105057
+https://www.sciencedirect.com/science/article/pii/S0262885624001616
+Table1 identifies 0.887 as mask mAP50, not mask AP50–95; FPS47.3. Architectural
+scale/attention fusion distinguished from our standard YOLOv8n-Seg evaluation.
+
+[5] Zhang et al. Bioengineering12(8),843(2025).
+https://www.mdpi.com/2306-5354/12/8/843
+https://doi.org/10.3390/bioengineering12080843
+Abstract and Table2 support mask mAP50=0.95 and FPS38, adaptive kernels/BiFPN/Soft-NMS.
+The article's conclusion swaps box/mask wording, so abstract/Table2 were used.
+These values are not compared directly against our different dataset/protocol.
+
+[6] Sankaranarayanan, Khachaturov, Smythe, Mittal. Communications Biology8,836(2025).
+https://doi.org/10.1038/s42003-025-08184-8
+https://pubmed.ncbi.nlm.nih.gov/40447729/
+Verified seven tissue types, approximately20,000 nuclei, overall Mesmer accuracy
+advantage and faster StarDist with limitations in dense nuclear regions.
+
+[7] BBBC038v1 (CC0).
+https://bbbc.broadinstitute.org/BBBC038
+Verified image/annotation download links, instance-mask representation, official
+Ignored images, and additional stage-two conditions. Local archive checks document
+the reported partitions and nonempty targets.
+
+[8] Kromp et al. Scientific Data7,262(2020).
+https://doi.org/10.1038/s41597-020-00608-w
+https://www.nature.com/articles/s41597-020-00608-w.pdf
+https://www.ebi.ac.uk/biostudies/studies/S-BSST265
+Data Records reports79 fluorescence images /7,813 nuclei and labeled TIFF/SVG files.
+CC0 verified in the downloaded source archive's readme (article license is distinct).
+The total matches same-label 8-connected regions in the actual released TIFFs;
+positive values alone incorrectly yield7,764 because two masks reuse IDs.
+
+[9] scikit-image watershed documentation; implementation version0.26.0 archived.
+https://scikit-image.org/docs/stable/auto_examples/segmentation/plot_watershed.html
+[10] Ultralytics YOLOv8 architecture / pretrained implementation source.
+https://docs.ultralytics.com/models/yolov8/
+Software-specific settings and versions were checked against project source and
+run metadata rather than inferred from the latest web documentation.
+
+Publisher access was intermittent for some pages; original PDFs, publisher-indexed
+abstracts/tables, and bibliographic records were used where available. No inaccessible
+full text was represented as read. No remaining unverified numerical literature
+claim was introduced. Reference numbering and all first-use citations were checked
+in the final document.

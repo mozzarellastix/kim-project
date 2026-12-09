@@ -1,0 +1,12 @@
+[
+  {
+    "source": "reports/project_report.docx",
+    "preserved_copy": "reports/project_report.original_study.docx",
+    "sha256": "76e32c6dce769da5b209b99cb8184926ef5ce1cb936b94c9549198f3acbd3554"
+  },
+  {
+    "source": "reports/project_report.pdf",
+    "preserved_copy": "reports/project_report.original_study.pdf",
+    "sha256": "cdb0d93998044754f2113a9b70d663d3e84a927c4eb563d2539287ebe7f75095"
+  }
+]

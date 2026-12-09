@@ -1,0 +1,20 @@
+{
+  "started_at_utc": "2026-12-07T04:34:51.197855+00:00",
+  "seal_sha256": "5ee35d1362b9b337ba63af8200fb88486f6902e2b3eba8b4e24a1024105700c6",
+  "completed": [
+    "original/unet/seed_42",
+    "original/yolo/seed_42",
+    "original/unet/seed_43",
+    "original/yolo/seed_43",
+    "original/unet/seed_44",
+    "original/yolo/seed_44",
+    "controlled/unet/seed_42",
+    "controlled/yolo/seed_42",
+    "controlled/unet/seed_43",
+    "controlled/yolo/seed_43",
+    "controlled/unet/seed_44",
+    "controlled/yolo/seed_44"
+  ],
+  "status": "completed",
+  "completed_at_utc": "2026-12-07T04:49:10.095122+00:00"
+}

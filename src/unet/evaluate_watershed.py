@@ -49,6 +49,8 @@ def scale_parameters(parameters: WatershedParameters, scale: float) -> Watershed
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Evaluate U-Net plus marker-controlled watershed")
     parser.add_argument("--output-dir", type=Path, default=Path("outputs/unet_baseline_128"))
+    parser.add_argument("--checkpoint-file", type=Path, default=None,
+                        help="Explicit checkpoint for a separately prespecified selection rule")
     parser.add_argument(
         "--results-dir",
         type=Path,
@@ -502,7 +504,7 @@ def main() -> None:
         device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     else:
         device = torch.device(args.device)
-    checkpoint_path = args.output_dir / "best.pt"
+    checkpoint_path = args.checkpoint_file or args.output_dir / "best.pt"
     model, checkpoint = load_model(checkpoint_path, device)
     split = json.loads((args.split_file or args.output_dir / "split.json").read_text(encoding="utf-8"))
     validate_split(split)

@@ -1,0 +1,479 @@
+{
+  "rasters_decoded": false,
+  "headers": [
+    {
+      "image_id": "kromp_Ganglioneuroblastoma_0",
+      "mode": "I;16",
+      "width": 1225,
+      "height": 914
+    },
+    {
+      "image_id": "kromp_Ganglioneuroblastoma_1",
+      "mode": "I;16",
+      "width": 1225,
+      "height": 914
+    },
+    {
+      "image_id": "kromp_Ganglioneuroblastoma_10",
+      "mode": "I;16",
+      "width": 1360,
+      "height": 1024
+    },
+    {
+      "image_id": "kromp_Ganglioneuroblastoma_2",
+      "mode": "I;16",
+      "width": 1225,
+      "height": 914
+    },
+    {
+      "image_id": "kromp_Ganglioneuroblastoma_3",
+      "mode": "I;16",
+      "width": 1225,
+      "height": 914
+    },
+    {
+      "image_id": "kromp_Ganglioneuroblastoma_4",
+      "mode": "I;16",
+      "width": 1225,
+      "height": 914
+    },
+    {
+      "image_id": "kromp_Ganglioneuroblastoma_6",
+      "mode": "I;16",
+      "width": 1360,
+      "height": 1024
+    },
+    {
+      "image_id": "kromp_Ganglioneuroblastoma_7",
+      "mode": "I;16",
+      "width": 1225,
+      "height": 914
+    },
+    {
+      "image_id": "kromp_Ganglioneuroblastoma_8",
+      "mode": "I;16",
+      "width": 1225,
+      "height": 914
+    },
+    {
+      "image_id": "kromp_Ganglioneuroblastoma_9",
+      "mode": "I;16",
+      "width": 550,
+      "height": 430
+    },
+    {
+      "image_id": "kromp_Neuroblastoma_0",
+      "mode": "I;16",
+      "width": 1280,
+      "height": 1024
+    },
+    {
+      "image_id": "kromp_Neuroblastoma_1",
+      "mode": "I;16",
+      "width": 1280,
+      "height": 1024
+    },
+    {
+      "image_id": "kromp_Neuroblastoma_10",
+      "mode": "I;16",
+      "width": 1280,
+      "height": 1024
+    },
+    {
+      "image_id": "kromp_Neuroblastoma_11",
+      "mode": "I;16",
+      "width": 1280,
+      "height": 1024
+    },
+    {
+      "image_id": "kromp_Neuroblastoma_12",
+      "mode": "I;16",
+      "width": 1280,
+      "height": 1024
+    },
+    {
+      "image_id": "kromp_Neuroblastoma_13",
+      "mode": "I;16",
+      "width": 1280,
+      "height": 1024
+    },
+    {
+      "image_id": "kromp_Neuroblastoma_14",
+      "mode": "I;16",
+      "width": 1280,
+      "height": 1024
+    },
+    {
+      "image_id": "kromp_Neuroblastoma_15",
+      "mode": "I;16",
+      "width": 1280,
+      "height": 1024
+    },
+    {
+      "image_id": "kromp_Neuroblastoma_16",
+      "mode": "I;16",
+      "width": 1280,
+      "height": 1024
+    },
+    {
+      "image_id": "kromp_Neuroblastoma_17",
+      "mode": "I;16",
+      "width": 1280,
+      "height": 1024
+    },
+    {
+      "image_id": "kromp_Neuroblastoma_2",
+      "mode": "I;16",
+      "width": 1280,
+      "height": 1024
+    },
+    {
+      "image_id": "kromp_Neuroblastoma_3",
+      "mode": "I;16",
+      "width": 1280,
+      "height": 1024
+    },
+    {
+      "image_id": "kromp_Neuroblastoma_4",
+      "mode": "I;16",
+      "width": 1280,
+      "height": 1024
+    },
+    {
+      "image_id": "kromp_Neuroblastoma_5",
+      "mode": "I;16",
+      "width": 1280,
+      "height": 1024
+    },
+    {
+      "image_id": "kromp_Neuroblastoma_6",
+      "mode": "I;16",
+      "width": 1280,
+      "height": 1024
+    },
+    {
+      "image_id": "kromp_Neuroblastoma_7",
+      "mode": "I;16",
+      "width": 1280,
+      "height": 1024
+    },
+    {
+      "image_id": "kromp_Neuroblastoma_8",
+      "mode": "I;16",
+      "width": 1280,
+      "height": 1024
+    },
+    {
+      "image_id": "kromp_Neuroblastoma_9",
+      "mode": "I;16",
+      "width": 1280,
+      "height": 1024
+    },
+    {
+      "image_id": "kromp_normal_0",
+      "mode": "I;16",
+      "width": 1280,
+      "height": 1024
+    },
+    {
+      "image_id": "kromp_normal_1",
+      "mode": "I;16",
+      "width": 1280,
+      "height": 1024
+    },
+    {
+      "image_id": "kromp_normal_10",
+      "mode": "I;16",
+      "width": 1280,
+      "height": 1024
+    },
+    {
+      "image_id": "kromp_normal_11",
+      "mode": "I;16",
+      "width": 1280,
+      "height": 1024
+    },
+    {
+      "image_id": "kromp_normal_12",
+      "mode": "I;16",
+      "width": 1280,
+      "height": 1024
+    },
+    {
+      "image_id": "kromp_normal_13",
+      "mode": "I;16",
+      "width": 1280,
+      "height": 1024
+    },
+    {
+      "image_id": "kromp_normal_14",
+      "mode": "I;16",
+      "width": 1280,
+      "height": 1024
+    },
+    {
+      "image_id": "kromp_normal_15",
+      "mode": "I;16",
+      "width": 1280,
+      "height": 1024
+    },
+    {
+      "image_id": "kromp_normal_16",
+      "mode": "I;16",
+      "width": 1280,
+      "height": 1024
+    },
+    {
+      "image_id": "kromp_normal_17",
+      "mode": "I;16",
+      "width": 1280,
+      "height": 1024
+    },
+    {
+      "image_id": "kromp_normal_18",
+      "mode": "I;16",
+      "width": 1280,
+      "height": 1024
+    },
+    {
+      "image_id": "kromp_normal_19",
+      "mode": "I;16",
+      "width": 1280,
+      "height": 1024
+    },
+    {
+      "image_id": "kromp_normal_2",
+      "mode": "I;16",
+      "width": 1280,
+      "height": 1024
+    },
+    {
+      "image_id": "kromp_normal_20",
+      "mode": "I;16",
+      "width": 1280,
+      "height": 1024
+    },
+    {
+      "image_id": "kromp_normal_21",
+      "mode": "I;16",
+      "width": 1280,
+      "height": 1024
+    },
+    {
+      "image_id": "kromp_normal_22",
+      "mode": "I;16",
+      "width": 1280,
+      "height": 1024
+    },
+    {
+      "image_id": "kromp_normal_23",
+      "mode": "I;16",
+      "width": 1280,
+      "height": 1024
+    },
+    {
+      "image_id": "kromp_normal_24",
+      "mode": "I;16",
+      "width": 1280,
+      "height": 1024
+    },
+    {
+      "image_id": "kromp_normal_25",
+      "mode": "I;16",
+      "width": 1280,
+      "height": 1024
+    },
+    {
+      "image_id": "kromp_normal_26",
+      "mode": "I;16",
+      "width": 1280,
+      "height": 1024
+    },
+    {
+      "image_id": "kromp_normal_27",
+      "mode": "I;16",
+      "width": 1280,
+      "height": 1024
+    },
+    {
+      "image_id": "kromp_normal_28",
+      "mode": "I;16",
+      "width": 1280,
+      "height": 1024
+    },
+    {
+      "image_id": "kromp_normal_29",
+      "mode": "I;16",
+      "width": 1280,
+      "height": 1024
+    },
+    {
+      "image_id": "kromp_normal_3",
+      "mode": "I;16",
+      "width": 1280,
+      "height": 1024
+    },
+    {
+      "image_id": "kromp_normal_30",
+      "mode": "I;16",
+      "width": 1280,
+      "height": 1024
+    },
+    {
+      "image_id": "kromp_normal_31",
+      "mode": "I;16",
+      "width": 1280,
+      "height": 1024
+    },
+    {
+      "image_id": "kromp_normal_32",
+      "mode": "I;16",
+      "width": 1280,
+      "height": 1024
+    },
+    {
+      "image_id": "kromp_normal_33",
+      "mode": "I;16",
+      "width": 1280,
+      "height": 1024
+    },
+    {
+      "image_id": "kromp_normal_34",
+      "mode": "I;16",
+      "width": 1360,
+      "height": 1024
+    },
+    {
+      "image_id": "kromp_normal_35",
+      "mode": "I;16",
+      "width": 1360,
+      "height": 1024
+    },
+    {
+      "image_id": "kromp_normal_36",
+      "mode": "I;16",
+      "width": 1360,
+      "height": 1024
+    },
+    {
+      "image_id": "kromp_normal_37",
+      "mode": "I;16",
+      "width": 1360,
+      "height": 1024
+    },
+    {
+      "image_id": "kromp_normal_38",
+      "mode": "I;16",
+      "width": 1360,
+      "height": 1024
+    },
+    {
+      "image_id": "kromp_normal_39",
+      "mode": "I;16",
+      "width": 1360,
+      "height": 1024
+    },
+    {
+      "image_id": "kromp_normal_4",
+      "mode": "I;16",
+      "width": 1280,
+      "height": 1024
+    },
+    {
+      "image_id": "kromp_normal_40",
+      "mode": "I;16",
+      "width": 1360,
+      "height": 1024
+    },
+    {
+      "image_id": "kromp_normal_5",
+      "mode": "I;16",
+      "width": 1280,
+      "height": 1024
+    },
+    {
+      "image_id": "kromp_normal_6",
+      "mode": "I;16",
+      "width": 1280,
+      "height": 1024
+    },
+    {
+      "image_id": "kromp_normal_7",
+      "mode": "I;16",
+      "width": 1280,
+      "height": 1024
+    },
+    {
+      "image_id": "kromp_normal_8",
+      "mode": "I;16",
+      "width": 1280,
+      "height": 1024
+    },
+    {
+      "image_id": "kromp_normal_9",
+      "mode": "I;16",
+      "width": 1280,
+      "height": 1024
+    },
+    {
+      "image_id": "kromp_otherspecimen_0",
+      "mode": "I;16",
+      "width": 1280,
+      "height": 1024
+    },
+    {
+      "image_id": "kromp_otherspecimen_1",
+      "mode": "I;16",
+      "width": 1280,
+      "height": 1024
+    },
+    {
+      "image_id": "kromp_otherspecimen_2",
+      "mode": "I;16",
+      "width": 1280,
+      "height": 1024
+    },
+    {
+      "image_id": "kromp_otherspecimen_3",
+      "mode": "I;16",
+      "width": 1014,
+      "height": 763
+    },
+    {
+      "image_id": "kromp_otherspecimen_4",
+      "mode": "I;16",
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "image_id": "kromp_otherspecimen_5",
+      "mode": "I;16",
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "image_id": "kromp_otherspecimen_6",
+      "mode": "I;16",
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "image_id": "kromp_otherspecimen_7",
+      "mode": "I;16",
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "image_id": "kromp_otherspecimen_8",
+      "mode": "I;16",
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "image_id": "kromp_otherspecimen_9",
+      "mode": "I;16",
+      "width": 1024,
+      "height": 1024
+    }
+  ]
+}

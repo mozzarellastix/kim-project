@@ -1,0 +1,172 @@
+[
+  {
+    "paragraph": 6,
+    "before": "Abstract. Nucleus segmentation supports cell counting, but pixel overlap alone does not describe missed, merged, or split nuclei. We compared compact U-Net with marker-controlled watershed and pretrained YOLOv8n-Seg, then added a controlled comparison using scratch initialization, 256 × 256 inputs, and common training settings. Both experiments used 536 training images, 67 validation images, and three seeds. On 106 Data Science Bowl stage-two images, U-Net had higher pooled instance F1 (0.599 versus 0.441). On 79 external fluorescence images, the original pretrained YOLO instead achieved the highest pooled F1 (0.821 versus 0.503 for original U-Net) and lowest count MAE (10.20 nuclei/image). Under controlled conditions, U-Net had slightly higher mean pooled F1 (0.523 ± 0.016 versus 0.491 ± 0.007), while YOLO had higher mean-image F1 and lower count MAE. Visualization-free external timing showed U-Net remained faster, with latency ratios of 1.82× under original configurations and 1.13× under controlled conditions. Higher nucleus counts were associated with higher false-negative rates and more merges. Watershed improved pooled F1 externally but reduced it on stage two. Pipeline suitability therefore depends on configuration, cohort, metric, and application-specific errors; changing several factors together does not isolate architecture or resolution.",
+    "after": "Abstract. Accurate nucleus segmentation supports cell counting, but strong pixel overlap can conceal missed or merged nuclei. Using the 2018 Data Science Bowl dataset, we compared compact U-Net with marker-controlled watershed and pretrained YOLOv8n-Seg. Both used 536 training images, 67 validation images, and three seeds. A supplementary comparison trained both architectures from scratch with common 256 × 256 inputs and training settings. We evaluated the original models on 106 stage-two images and both configurations on 79 external fluorescence images. U-Net had higher stage-two pooled instance F1 (0.599 versus 0.441). Externally, original pretrained YOLO achieved the highest pooled F1 (0.825 versus 0.506) and lowest count MAE (9.59 nuclei/image). Controlled U-Net had slightly higher mean pooled F1 (0.526 ± 0.016 versus 0.496 ± 0.006), while controlled YOLO had higher mean-image F1 and lower count MAE. Comparable external latency favored U-Net by 1.82× under original configurations and 1.13× under controlled conditions. Higher nucleus counts were associated with higher false-negative rates and more merges. Watershed improved pooled F1 externally but reduced it on stage two. The preferred pipeline depends on the dataset, configuration, metric, and application errors; the combined controls do not isolate individual architectural or training factors."
+  },
+  {
+    "paragraph": 11,
+    "before": "We compare two practical approaches: compact U-Net with marker-controlled watershed and pretrained YOLOv8n-Seg. U-Net predicts a foreground mask that needs instance separation; YOLO predicts instance masks directly. Because the original pipelines differed in resolution, initialization, and training settings, we added controlled training and evaluated both sets of models on the same external images. This tests whether the original accuracy, speed, and error findings persist under common conditions. The comparison asks:",
+    "after": "We compare compact U-Net with marker-controlled watershed and pretrained YOLOv8n-Seg. U-Net predicts foreground probabilities that require instance separation; YOLO predicts instance masks directly. The supplementary controlled comparison and shared external evaluation examine whether the original findings persist under common conditions. We ask:"
+  },
+  {
+    "paragraph": 14,
+    "before": "RQ3: How does nucleus crowding affect missed and merged nuclei in each pipeline?",
+    "after": "RQ3: How do missed and merged nuclei vary with nucleus count in each segmentation pipeline?"
+  },
+  {
+    "paragraph": 15,
+    "before": "Our contributions are shared image partitions and native-resolution scoring (Sections III–V), a three-seed accuracy and timing comparison (Section VI), and a connected-components ablation using the same U-Net predictions (Section VI-D).",
+    "after": "Our contributions are:"
+  },
+  {
+    "paragraph": 18,
+    "before": "Biomedical encoder–decoder models provide our starting point. Ronneberger, Fischer, and Brox [1] introduced U-Net, combining contextual features with precise localization through skip connections and showing that augmentation supports training with limited annotations. We use a smaller implementation and evaluate its instance-separation step explicitly. Caicedo et al. [2] showed that Data Science Bowl methods could generalize across diverse imaging experiments. Their separate evaluation study [3] measured accuracy, biologically relevant errors, and computational efficiency, finding that deep learning could halve relevant errors. These studies motivate our combination of overlap, instance, and error metrics rather than a pixel-only comparison.",
+    "after": "Biomedical encoder–decoder architectures provide our starting point. Ronneberger, Fischer, and Brox [1] introduced U-Net, using skip connections to combine contextual features with precise localization. They showed that augmentation supports training with limited annotations. We retain this design in a smaller network and evaluate its instance-separation step explicitly."
+  },
+  {
+    "paragraph": 19,
+    "before": "YOLO-based cell segmentation studies examine architectural improvements. Kang et al. [4] introduced attentional scale-sequence fusion in ASF-YOLO, reporting mask mAP of 0.887 and 47.3 FPS on Data Science Bowl images. Zhang et al. [5] combined multiscale fusion, adaptive kernels, and Soft-NMS in AKB-YOLO, reporting mask mAP50 of 95.0% and 38 FPS on glioma stem-cell images. We instead evaluate standard YOLOv8n-Seg. Their datasets, metrics, hardware, and timing boundaries differ, so those numbers are context rather than direct baselines.",
+    "after": "YOLO-based studies seek both accuracy and computational efficiency. Kang et al. [4] introduced attentional scale-sequence fusion in ASF-YOLO, reporting mask mAP50 of 0.887 and 47.3 FPS on Data Science Bowl images. Zhang et al. [5] combined multiscale fusion, adaptive kernels, and Soft-NMS in AKB-YOLO, reporting mask mAP50 of 95.0% and 38 FPS on glioma stem-cell images. We evaluate standard YOLOv8n-Seg rather than these architectural modifications. Their datasets, metrics, hardware, and timing procedures differ, so published numbers are context rather than direct baselines."
+  },
+  {
+    "paragraph": 20,
+    "before": "Crowding also changes the usefulness of a model. Sankaranarayanan et al. [6] compared tools across seven tissue types and approximately 20,000 nuclei. Mesmer had the best overall accuracy, while StarDist was faster but struggled in dense regions. We examine the same accuracy–speed concern in a smaller two-pipeline study, grouping images by nucleus count. Our contribution is a comparison of established implementations using shared partitions and metrics, including postprocessing and error analysis, rather than a new segmentation architecture.",
+    "after": "Crowding motivates analysis of missed and merged nuclei. Sankaranarayanan et al. [6] compared tools across seven tissue types and approximately 20,000 nuclei. Mesmer had the highest overall accuracy, while StarDist was faster but struggled in dense regions. Our images are grouped by nucleus count, although a higher count does not necessarily mean that nuclei are more closely packed together."
+  },
+  {
+    "paragraph": 22,
+    "before": "We used BBBC038v1, the 2018 Data Science Bowl dataset, available from the Broad Bioimage Benchmark Collection under CC0 [7]. It contains microscopy images with varied organisms, stains, magnifications, and illumination. Each target mask identifies one nucleus. Table I gives verified image, instance, and foreground counts.",
+    "after": "We used BBBC038v1, the 2018 Data Science Bowl dataset, available from the Broad Bioimage Benchmark Collection under CC0 [7]. Its stage1_train.zip and stage2_test_final.zip archives contain varied organisms, stains, magnifications, and illumination. Released stage2_solution_final.csv answers provide the final test annotations. Each instance mask identifies one nucleus. Dataset access: https://bbbc.broadinstitute.org/BBBC038."
+  },
+  {
+    "paragraph": 23,
+    "before": "TABLE I. Final partitions. Foreground is the percentage of native-resolution pixels occupied by annotated nuclei.",
+    "after": "TABLE I. Evaluation data. Foreground is the percentage of all native-resolution pixels covered by annotated nuclei. Counts describe the released masks used here."
+  },
+  {
+    "paragraph": 25,
+    "before": "Both models used the fixed seed-42 image split in experiments/shared_split.json. Training seeds changed initialization and stochastic training, not partition membership. The original comparison uses the same 106 stage-two test images for every pipeline and seed.",
+    "after": "Both models used the fixed seed-42 split in experiments/shared_split.json. Sorted IDs from 670 stage-one training images were shuffled with Python random.Random(42); 536 formed training and the remaining 134 were sorted and divided into 67 validation and 67 earlier internal-test images. Training seeds changed initialization and training randomness without changing these sets. Validation supplied checkpoint selection and calibration. The earlier internal test was used during development and is not the final test reported here. Every original pipeline and seed was evaluated on the same 106 stage-two images."
+  },
+  {
+    "paragraph": 26,
+    "before": "We decoded released stage-two RLE answers for the 106 scored Private images and excluded 2,913 Ignored images. Checkpoints and watershed settings were fixed before decoding these labels and scoring. No image-ID or exact RGB duplicate was found between the stage-two test images and the stage-one images. Stage two includes experimental conditions absent from stage one [7]. Image-level checks do not establish specimen or patient independence.",
+    "after": "We decoded the released stage-two RLE answers for the 106 scored Private images, excluding the 2,913 officially Ignored images rather than filtering by performance. Checkpoint and postprocessing choices were fixed before annotation decoding and scoring. No image-ID or exact RGB duplicate was found against stage-one images. Stage two includes imaging conditions absent from stage one [7]; image-level checks do not establish patient or specimen independence."
+  },
+  {
+    "paragraph": 28,
+    "before": "The external cohort comprised all 79 paired raw images and 7,764 annotated nuclei from BioStudies S-BSST265 [8], a fluorescence microscopy collection. None entered training, validation, or calibration. All model settings were fixed before its annotation rasters were decoded. Image checks found no exact or flagged near-duplicate overlap with previously used DSB images. Both original and controlled models were evaluated on this same cohort; these scores remain separate from stage two.",
+    "after": "The external cohort used all 79 paired raw images from Kromp et al. [8], downloaded as dataset.zip from BioStudies S-BSST265 (https://www.ebi.ac.uk/biostudies/studies/S-BSST265; CC0 in the archive readme). The released TIFF masks contain 7,813 instance regions; their pooled foreground percentage was calculated directly from existing annotations (Table I). Two images reuse label values across separate nuclei, so targets are distinct eight-connected regions within each label value. None of these images entered training, validation, or calibration. Original and controlled settings were fixed before external annotations were decoded. No exact or flagged near-duplicate images matched previously used DSB data. Both final cohorts have now been evaluated and are unavailable for further model selection."
+  },
+  {
+    "paragraph": 31,
+    "before": "Given an RGB image x, the task is to return individual binary nucleus masks and their foreground union. Our U-Net predicts a foreground probability pᵢ for each pixel i. Its target y is the union of all nucleus annotations. We implemented the PyTorch data loader, model, training loop, and postprocessing, following U-Net [1].",
+    "after": "Given an RGB microscopy image x, the task is to return binary masks {Mₖ} for individual nuclei at the original H × W dimensions and their foreground union. Our U-Net predicts a foreground probability pᵢ for each pixel i, with the union of all annotations as target y. The team’s implementation includes the PyTorch data loader, compact model, training loop, and postprocessing, following U-Net [1]."
+  },
+  {
+    "paragraph": 38,
+    "before": "We threshold probabilities, fill holes, remove small components, and calculate a distance transform. Local maxima define markers, with at least one marker per foreground component. Scikit-image watershed [9] operates on the negative distance map with eight-neighbor connectivity. The simpler U-Net baseline labels connected foreground components directly. Both alternatives use the same probabilities, thresholds, and minimum areas.",
+    "after": "We threshold probabilities, fill holes, remove small components, and calculate a distance transform. Local maxima define markers, with at least one per foreground component. Scikit-image watershed [9] partitions the negative distance map with eight-neighbor connectivity. The simpler U-Net + connected-components baseline labels connected foreground regions directly. Both methods use the same probability maps, thresholds, and minimum areas, isolating watershed’s contribution. This remains a deep-learning pipeline; it does not isolate the benefit of deep learning over a separate classical segmentation method."
+  },
+  {
+    "paragraph": 39,
+    "before": "Validation-selected thresholds for seeds 42, 43, and 44 were 0.65, 0.45, and 0.55. All used minimum marker distance 4 pixels, minimum component area 4 pixels, and peak threshold 1.5 on the 128 × 128 grid. Figure 1 shows both pipelines.",
+    "after": "Original validation-selected thresholds for seeds 42, 43, and 44 were 0.65, 0.45, and 0.55. All used minimum marker distance 4 pixels, component area 4 pixels, and peak threshold 1.5 on the 128 × 128 grid. Figure 1 shows both architectures and common evaluation."
+  },
+  {
+    "paragraph": 41,
+    "before": "Fig. 1. Compact U-Net pipeline and its connected-component alternative. Both outputs are scored at the original image dimensions.",
+    "after": "Fig. 1. Complete experimental pipeline. U-Net + connected components is the simpler instance-separation baseline. Input settings differ by configuration (Table II); all outputs are restored to original dimensions for common scoring."
+  },
+  {
+    "paragraph": 48,
+    "before": "Table II summarizes the original and controlled configurations. Original U-Net used AdamW with learning rate 0.001 and weight decay 0.01. ReduceLROnPlateau halved the learning rate after two non-improving validation epochs. Watershed calibration maximized validation pooled instance F1 over 45 combinations: thresholds {0.35, 0.45, 0.50, 0.55, 0.65}, marker distances {3, 4, 5}, and minimum areas {4, 6, 10}; peak threshold stayed 1.5.",
+    "after": "Table II summarizes the original and controlled configurations. Original U-Net used AdamW with learning rate 0.001 and weight decay 0.01. ReduceLROnPlateau halved the learning rate after two non-improving validation epochs. Watershed calibration maximized validation pooled instance F1 over 45 combinations: thresholds {0.35, 0.45, 0.50, 0.55, 0.65}, marker distances {3, 4, 5}, and minimum areas {4, 6, 10}; peak threshold stayed 1.5. Original U-Net had no early stopping. Original YOLO used patience 100 and completed 100 epochs; controlled early stopping was disabled."
+  },
+  {
+    "paragraph": 51,
+    "before": "Foreground Dice and IoU are averaged across images. Hungarian matching assigns instances one-to-one at IoU ≥ 0.50. Primary pooled instance F1 combines TP, FP, and FN across all images within each seed; mean-image F1 instead averages the individual image scores:",
+    "after": "Dice and IoU measure foreground overlap; instance F1 measures individual nucleus identification. FNR, merges, and splits identify specific failures. Count MAE measures counting accuracy, and latency measures computational efficiency. Hungarian matching assigns instances one-to-one at IoU ≥ 0.50. Primary pooled F1 combines TP, FP, and FN over all images in each seed; mean-image F1 averages each image’s score:"
+  },
+  {
+    "paragraph": 55,
+    "before": "TABLE II. (a) Configuration overview. Original models were also evaluated externally. (b) Training wall time (s) for seeds 42–44, including epoch validation and excluding postprocessing calibration; YOLO also includes trainer setup.",
+    "after": "TABLE II. (a) Original and controlled configurations. (b) Per-seed training wall time (seconds), including epoch validation and excluding postprocessing calibration; YOLO also includes trainer setup."
+  },
+  {
+    "paragraph": 57,
+    "before": "Controlled training used AdamW (learning rate 0.001, weight decay 0.01 on ordinary weights), a linear schedule, and independent horizontal/vertical flips at probability 0.5. Both used FP32, gradient clipping at 10, no EMA averaging, and epoch-100 checkpoints selected before training. Each pipeline calibrated 45 validation settings for pooled F1. YOLO tested confidence {0.05, 0.10, 0.15, 0.20, 0.25, 0.30, 0.40, 0.50, 0.65} and NMS IoU {0.30, 0.40, 0.50, 0.60, 0.70}. Watershed used the original grid with distances doubled and areas quadrupled for 256-pixel inputs. Full settings and all-seed curves accompany the report.",
+    "after": "Controlled training used AdamW (learning rate 0.001, weight decay 0.01 on ordinary weights and zero on biases/normalization weights), a linear schedule, and independent horizontal/vertical flips at probability 0.5. Both used FP32, gradient clipping at 10, no EMA averaging, and epoch-100 checkpoints selected before training. Controlled horizontal/vertical flips were the only augmentations. Each pipeline calibrated 45 validation settings for pooled F1. YOLO tested confidence {0.05, 0.10, 0.15, 0.20, 0.25, 0.30, 0.40, 0.50, 0.65} and NMS IoU {0.30, 0.40, 0.50, 0.60, 0.70}. Watershed used the original grid with distances doubled and areas quadrupled for 256-pixel inputs. Full settings and all-seed curves accompany the report."
+  },
+  {
+    "paragraph": 60,
+    "before": "The answer depends on the cohort and metric. On stage two, U-Net plus watershed had higher Dice (0.849 ± 0.008 versus 0.805 ± 0.011) and pooled F1 (0.599 ± 0.014 versus 0.441 ± 0.054). YOLO had higher recall (0.742 ± 0.010 versus 0.592 ± 0.022) and DSB mAP. Table III includes connected components.",
+    "after": "Neither pipeline consistently achieved the highest segmentation accuracy across datasets and evaluation metrics. On stage two, U-Net plus watershed had higher Dice (0.849 ± 0.008 versus 0.805 ± 0.011) and pooled F1 (0.599 ± 0.014 versus 0.441 ± 0.054). YOLO had higher recall (0.742 ± 0.010 versus 0.592 ± 0.022) and DSB mAP. Table III includes connected components."
+  },
+  {
+    "paragraph": 65,
+    "before": "Fig. 2. Original stage-two accuracy; error bars show sample SD across three seeds. Fig. 3 gives comparable timing; the original timing values are retained separately in RQ2.",
+    "after": "Fig. 2. Original stage-two accuracy; error bars show sample SD across three seeds. Fig. 3 gives comparable timing; original timing values are retained separately in RQ2."
+  },
+  {
+    "paragraph": 66,
+    "before": "On the external cohort, original pretrained YOLO instead led pooled F1 (0.821 ± 0.003 versus 0.503 ± 0.014 for original watershed U-Net) and had the lowest count MAE of all pipelines (10.20 ± 1.12 nuclei/image; Table V). With controlled training, U-Net had slightly higher mean pooled F1 (0.523 ± 0.016 versus 0.491 ± 0.007). Controlled YOLO had higher mean-image F1 (0.765 ± 0.004 versus 0.695 ± 0.031) and lower count MAE (36.92 ± 2.60 versus 41.76 ± 0.95). These differences show why overlap, instance recovery, and counting accuracy should be assessed separately.",
+    "after": "On the external cohort, original pretrained YOLO instead led pooled F1 (0.825 ± 0.003 versus 0.506 ± 0.014 for original watershed U-Net) and had the lowest count MAE of all pipelines (9.59 ± 1.11 nuclei/image; Table V). With controlled training, U-Net had slightly higher mean pooled F1 (0.526 ± 0.016 versus 0.496 ± 0.006). Controlled YOLO had higher mean-image F1 (0.770 ± 0.004 versus 0.698 ± 0.031) and lower count MAE (36.38 ± 2.55 versus 41.41 ± 0.97). These differences show why overlap, instance recovery, and counting accuracy should be assessed separately."
+  },
+  {
+    "paragraph": 74,
+    "before": "TABLE IV. Errors by nucleus-count group (53 images each), mean ± sample std across three seeds. FNR is unitless; merges are errors/image. Lower is better.",
+    "after": "TABLE IV. Stage-two errors by nucleus-count group (53 images each), mean ± sample SD across three seeds. FNR is unitless; merges are errors/image. Lower is better; bold means are best within each count group."
+  },
+  {
+    "paragraph": 78,
+    "before": "The external median was 38 nuclei (41 low-count and 38 high-count images). Controlled U-Net FNR rose from 0.154 ± 0.035 to 0.608 ± 0.007, and controlled YOLO from 0.124 ± 0.007 to 0.661 ± 0.010. Merges/image rose from 0.463 ± 0.049 to 24.553 ± 0.913 for U-Net and from 0.545 ± 0.075 to 18.877 ± 1.584 for YOLO. The same direction held for the original models on this cohort. These are associations with count, not evidence of a causal crowding effect.",
+    "after": "The external median was 38 nuclei (41 low-count and 38 high-count images). Controlled U-Net FNR rose from 0.154 ± 0.035 to 0.607 ± 0.007, and controlled YOLO from 0.124 ± 0.007 to 0.657 ± 0.010. Merges/image rose from 0.463 ± 0.049 to 24.947 ± 0.923 for U-Net and from 0.545 ± 0.075 to 19.079 ± 1.618 for YOLO. The same direction held for original models. These are count associations, not causal crowding effects. More nuclei also provide more opportunities for merges, so merges/image is not a per-nucleus risk estimate."
+  },
+  {
+    "paragraph": 80,
+    "before": "On stage two, watershed reduced merges but lowered pooled F1 relative to connected components: 0.599 versus 0.619. Merges fell from 4.000 ± 0.134 to 2.541 ± 0.153 per image, while splits rose from 0.252 ± 0.054 to 3.899 ± 0.113. Recall increased, but precision fell from 0.744 ± 0.007 to 0.606 ± 0.006. Dice was unchanged because both methods used the same foreground masks. Watershed remains the primary U-Net method selected before test evaluation.",
+    "after": "On stage two, watershed reduced merges but lowered pooled F1 relative to connected components: 0.599 versus 0.619. Merges fell from 4.000 ± 0.134 to 2.541 ± 0.153 per image, while splits rose from 0.252 ± 0.054 to 3.899 ± 0.113. Recall increased, but precision fell from 0.744 ± 0.007 to 0.606 ± 0.006. Dice was unchanged because both methods used the same foreground masks. Watershed remains the primary U-Net method selected before test evaluation. Watershed can create multiple markers inside one irregular nucleus, reducing merges while introducing splits and false-positive instances. A recall gain therefore need not outweigh the precision loss."
+  },
+  {
+    "paragraph": 81,
+    "before": "On the external cohort, watershed increased pooled F1 over connected components for both configurations while still reducing merges and increasing splits (Table V). Thus, the benefit of separating touching regions depended on the cohort. Fig. 5 shows saved controlled-model predictions; the accompanying supplementary figure includes both configurations, connected components, and labeled error diagnostics.",
+    "after": "On the external cohort, watershed increased pooled F1 over connected components for both configurations while still reducing merges and increasing splits (Table V). The balance between separating touching nuclei and subdividing single nuclei therefore differed by cohort. Figure 5 gives the existing controlled-model examples. Figure 6 shows a labeled split diagnostic from saved original-model predictions; the supplementary figure retains all configurations and failure cases."
+  },
+  {
+    "paragraph": 82,
+    "before": "TABLE V. External cohort: 79 images, mean ± sample SD over three seeds. Original and controlled models use the same images. CC = connected components; WS = watershed. Count MAE is nuclei/image; latency is visualization-free. Higher Dice/F1 and lower MAE/latency are better.",
+    "after": "TABLE V. Shared external cohort, 79 images: mean ± sample SD over three seeds. CC = connected components; WS = watershed. Count MAE: nuclei/image. Latency: visualization-free ms/image. Bold indicates best means within each configuration (higher Dice/F1; lower MAE/latency), including ties."
+  },
+  {
+    "paragraph": 84,
+    "before": "Fig. 5. External images and saved predictions, controlled models, seed 42. Rows: (a) Neuroblastoma_12 (22 nuclei), (b) Ganglioneuroblastoma_9 (83). Selected at existing count quantiles 0.2 and 0.8 without model scores. Colors identify instances independently within each panel; they do not indicate matches.",
+    "after": "Fig. 5. External images and saved predictions, controlled models, seed 42. Rows: (a) Neuroblastoma_12 (22 nuclei), (b) Ganglioneuroblastoma_9 (83). Examples were selected by the original count-quantile rule without model scores and retained after annotation correction. Colors identify instances independently, not cross-panel matches."
+  },
+  {
+    "paragraph": 91,
+    "before": "The three research questions support application-specific pipeline choices. For RQ1, watershed U-Net led pooled F1 on stage two, but original pretrained YOLO led external pooled F1 (0.821 versus 0.503) and counting accuracy (MAE 10.20 nuclei/image). Controlled U-Net had slightly higher mean pooled F1 (0.523 versus 0.491), while controlled YOLO had higher mean-image F1 and lower count MAE. For RQ2, U-Net remained faster on the external cohort with comparable timing, but its latency advantage narrowed from 1.82× under original configurations to 1.13× under controlled conditions. For RQ3, higher counts were associated with higher FNR and more merges/image in both cohorts. Watershed reduced merges and increased splits, improving pooled F1 externally but reducing it on stage two. The preferred pipeline therefore depends on the cohort, configuration, metric, and errors that matter for the application.",
+    "after": "Accurate nucleus segmentation requires identifying individual nuclei while maintaining reasonable processing times. For RQ1, watershed U-Net led pooled F1 on stage two, but original pretrained YOLO led external pooled F1 (0.825 versus 0.506) and counting accuracy (MAE 9.59 nuclei/image). Controlled U-Net had slightly higher mean pooled F1 (0.526 versus 0.496), while controlled YOLO had higher mean-image F1 and lower count MAE. For RQ2, U-Net remained faster on the external cohort with comparable timing, but its latency advantage narrowed from 1.82× under original configurations to 1.13× under controlled conditions. For RQ3, higher counts were associated with higher FNR and more merges/image in both cohorts. Watershed reduced merges and increased splits, improving pooled F1 externally but reducing it on stage two. The preferred pipeline therefore depends on the cohort, configuration, metric, and errors that matter for the application."
+  },
+  {
+    "paragraph": 95,
+    "before": "Codex assisted with code, debugging, experiment audits, evidence checks, literature verification, and drafting and editing this report. Codex implemented and executed the supplementary training and evaluation workflow and prepared the final report revisions. ChatGPT assisted with code and writing. The authors are responsible for the report, its results, and all AI-assisted work.",
+    "after": "Codex assisted with code, debugging, experiment audits, evidence checks, literature verification, and drafting and editing this report. Codex implemented and executed the supplementary training and evaluation workflow and prepared the report revisions, template-compliance checks, and final document layout. ChatGPT assisted with code and writing. The authors are responsible for the report, its results, and all AI-assisted work."
+  },
+  {
+    "paragraph": 97,
+    "before": "Code, split manifests, protocols, and result summaries: https://github.com/mozzarellastix/kim-project. Data and released annotations: BBBC038v1 [7] and BioStudies S-BSST265 [8]. Raw data and checkpoints are excluded from GitHub and must be retained separately for inference reproduction.",
+    "after": "Project repository: https://github.com/mozzarellastix/kim-project (the configured Git remote). Data access is given in Section III and [7], [8]. The local project archive contains split manifests, configurations, checkpoints, predictions, and result summaries. Raw data and checkpoints are excluded from GitHub and must be supplied separately; supplementary changes also require repository synchronization before public reproduction."
+  },
+  {
+    "paragraph": 98,
+    "before": "With archived outputs available, regenerate the main tables and figures without retraining or test inference:",
+    "after": "To regenerate tables from archived results without training or test inference:"
+  },
+  {
+    "paragraph": 101,
+    "before": "Regenerate external tables without inference: python evaluate_supplementary_external.py --phase summarize. Protocol: experiments/MATCHED_RESOLUTION_PROTOCOL.txt. Curves, full metrics, calibration, and prediction records accompany results/matched_resolution_256/, results/supplementary_external/, and the corresponding outputs/ directories. All-seed curves and the full qualitative comparison: reports/supplementary_figures.pdf.",
+    "after": "Corrected external tables: python reports/final_revision/regenerate_tables.py --output-dir /tmp/kim-final-tables. Original training/selection commands are recorded in experiments/UNET_IMPROVEMENT_REPRODUCTION.txt; controlled training is documented in experiments/MATCHED_RESOLUTION_PROTOCOL.txt with run_matched_resolution.py. These training/evaluation workflows are distinct from table regeneration and require the archived data and weights. Original results and calibration records remain in results/ and outputs/. Corrected external metrics and annotation-correction provenance are in reports/final_revision/corrected_external_results/. Only existing predictions were rescored; models, thresholds, and recorded timings were unchanged. Full curves and corrected qualitative comparisons: reports/supplementary_figures.final_revised.pdf."
+  }
+]

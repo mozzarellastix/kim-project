@@ -1,0 +1,59 @@
+{
+  "runs": [
+    {
+      "model": "unet",
+      "seed": 42,
+      "epochs": 100,
+      "topology_matches_original": true,
+      "precision": "float32",
+      "lr_schedule_verified": true,
+      "calibration_candidates": 45
+    },
+    {
+      "model": "yolo",
+      "seed": 42,
+      "epochs": 100,
+      "topology_matches_original": true,
+      "precision": "float32",
+      "lr_schedule_verified": true,
+      "calibration_candidates": 45
+    },
+    {
+      "model": "unet",
+      "seed": 43,
+      "epochs": 100,
+      "topology_matches_original": true,
+      "precision": "float32",
+      "lr_schedule_verified": true,
+      "calibration_candidates": 45
+    },
+    {
+      "model": "yolo",
+      "seed": 43,
+      "epochs": 100,
+      "topology_matches_original": true,
+      "precision": "float32",
+      "lr_schedule_verified": true,
+      "calibration_candidates": 45
+    },
+    {
+      "model": "unet",
+      "seed": 44,
+      "epochs": 100,
+      "topology_matches_original": true,
+      "precision": "float32",
+      "lr_schedule_verified": true,
+      "calibration_candidates": 45
+    },
+    {
+      "model": "yolo",
+      "seed": 44,
+      "epochs": 100,
+      "topology_matches_original": true,
+      "precision": "float32",
+      "lr_schedule_verified": true,
+      "calibration_candidates": 45
+    }
+  ],
+  "original_artifacts_preserved": 67
+}

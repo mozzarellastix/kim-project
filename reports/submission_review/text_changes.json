@@ -1,0 +1,177 @@
+[
+  {
+    "paragraph": 6,
+    "before": "Abstract. Separating individual nuclei is necessary for reliable cell counting, but touching nuclei and varied microscopy conditions make pixel overlap alone an incomplete measure of performance. We compared a compact U-Net followed by marker-controlled watershed with pretrained YOLOv8n-Seg on the 2018 Data Science Bowl dataset. Both pipelines used 536 training images, 67 validation images, and three training seeds; frozen models were evaluated on 106 scored stage-two images containing 3,716 nuclei. U-Net plus watershed achieved foreground Dice of 0.8489 ± 0.0076 and pooled instance F1 of 0.5988 ± 0.0141, compared with 0.8050 ± 0.0109 and 0.4414 ± 0.0544 for YOLO. Original implementation-level median latencies were: 6.94 versus 16.77 ms per image. YOLO had higher recall and DSB mAP, while false detections on several low-count images reduced its pooled F1. Both pipelines missed and merged more nuclei in the high-count group. Watershed reduced merges but lowered F1 relative to connected components. These results favor different pipelines for different counting priorities; unequal resolution, pretraining, and training budgets limit conclusions about architecture alone. A supplementary shared-condition experiment evaluated scratch-trained 256 × 256 models on 79 external images, yielding pooled F1 of 0.523 ± 0.016 for U-Net plus watershed and 0.491 ± 0.007 for YOLO; frozen original YOLO reached 0.821 on this cohort.",
+    "after": "Abstract. Nucleus segmentation supports cell counting, but pixel overlap alone does not describe missed, merged, or split nuclei. We compared compact U-Net with marker-controlled watershed and pretrained YOLOv8n-Seg, then added a controlled comparison using scratch initialization, 256 × 256 inputs, and common training settings. Both experiments used 536 training images, 67 validation images, and three seeds. On 106 Data Science Bowl stage-two images, U-Net had higher pooled instance F1 (0.599 versus 0.441). On 79 external fluorescence images, the original pretrained YOLO instead achieved the highest pooled F1 (0.821 versus 0.503 for original U-Net) and lowest count MAE (10.20 nuclei/image). Under controlled conditions, U-Net had slightly higher mean pooled F1 (0.523 ± 0.016 versus 0.491 ± 0.007), while YOLO had higher mean-image F1 and lower count MAE. Visualization-free external timing showed U-Net remained faster, with latency ratios of 1.82× under original configurations and 1.13× under controlled conditions. Higher nucleus counts were associated with higher false-negative rates and more merges. Watershed improved pooled F1 externally but reduced it on stage two. Pipeline suitability therefore depends on configuration, cohort, metric, and application-specific errors; changing several factors together does not isolate architecture or resolution."
+  },
+  {
+    "paragraph": 11,
+    "before": "We compare two practical approaches: compact U-Net with marker-controlled watershed and pretrained YOLOv8n-Seg. U-Net predicts a foreground mask that needs instance separation; YOLO predicts instance masks directly. The comparison asks:",
+    "after": "We compare two practical approaches: compact U-Net with marker-controlled watershed and pretrained YOLOv8n-Seg. U-Net predicts a foreground mask that needs instance separation; YOLO predicts instance masks directly. Because the original pipelines differed in resolution, initialization, and training settings, we added controlled training and evaluated both sets of models on the same external images. This tests whether the original accuracy, speed, and error findings persist under common conditions. The comparison asks:"
+  },
+  {
+    "paragraph": 16,
+    "before": "For RQ1 on the original stage-two cohort, U-Net had higher Dice and pooled F1, while YOLO had higher recall and DSB mAP. For RQ2, U-Net plus watershed was about 2.42 times faster under our timing procedure. For RQ3, both pipelines had more missed and merged nuclei in the high-count group, with YOLO recovering more nuclei there.",
+    "after": "For RQ1, U-Net had higher pooled F1 on stage two, but original pretrained YOLO led external pooled F1 and counting accuracy; controlled-model rankings depended on the metric. For RQ2, visualization-free external timing favored U-Net by 1.82× under original configurations and 1.13× under controlled conditions. For RQ3, higher nucleus counts were associated with higher false-negative rates and more merges per image."
+  },
+  {
+    "paragraph": 28,
+    "before": "For the supplementary experiment, we reserved all 79 paired raw images from BioStudies S-BSST265 [8], containing 7,764 labeled nuclei, as a new external cohort. No images from this collection were used for training, validation, or calibration. An image-only audit found no exact RGB duplicates or flagged near-duplicate candidates against 841 previously used DSB images. We froze both the original and controlled models before decoding the external annotations. These scores are separate from the 106-image stage-two results in Table III.",
+    "after": "The external cohort comprised all 79 paired raw images and 7,764 annotated nuclei from BioStudies S-BSST265 [8], a fluorescence microscopy collection. None entered training, validation, or calibration. All model settings were fixed before its annotation rasters were decoded. Image checks found no exact or flagged near-duplicate overlap with previously used DSB images. Both original and controlled models were evaluated on this same cohort; these scores remain separate from stage two."
+  },
+  {
+    "paragraph": 45,
+    "before": "In the supplementary control, both architectures retained their native objectives and used identical base preprocessing: PIL RGB conversion, bilinear square resizing to 256 × 256, and scaling to [0, 1]. YOLO validation also used square inputs. Training masks retained each method’s native representation; evaluation used the same original-resolution instance annotations and nearest-neighbor restoration of predictions.",
+    "after": "Controlled inputs used identical PIL RGB conversion, bilinear square resizing to 256 × 256, and scaling to [0, 1], including YOLO validation. Each model retained its native training-mask representation, loss, and decoder. Predictions were restored by nearest-neighbor interpolation and scored against native-resolution annotations."
+  },
+  {
+    "paragraph": 48,
+    "before": "In the original comparison, every method used seeds 42, 43, and 44. U-Net trained for 40 epochs with batch 8, AdamW, learning rate 0.001, and weight decay 0.01. ReduceLROnPlateau halved the learning rate after two non-improving validation epochs. There was no early stopping. The best checkpoint maximized validation Dice at threshold 0.5. Watershed calibration then maximized validation pooled instance F1 over 45 combinations: thresholds {0.35, 0.45, 0.50, 0.55, 0.65}, marker distances {3, 4, 5}, and minimum areas {4, 6, 10}; peak threshold stayed 1.5.",
+    "after": "Table II summarizes the original and controlled configurations. Original U-Net used AdamW with learning rate 0.001 and weight decay 0.01. ReduceLROnPlateau halved the learning rate after two non-improving validation epochs. Watershed calibration maximized validation pooled instance F1 over 45 combinations: thresholds {0.35, 0.45, 0.50, 0.55, 0.65}, marker distances {3, 4, 5}, and minimum areas {4, 6, 10}; peak threshold stayed 1.5."
+  },
+  {
+    "paragraph": 49,
+    "before": "YOLO fine-tuned for 100 epochs with batch 32 and four workers. Saved metadata records AdamW, initial learning rate 0.002, final-rate fraction 0.01, weight decay 0.0005, and three warmup epochs. The schedule was linear. Training used horizontal flips (0.5), HSV jitter (0.015, 0.7, 0.4), translation (0.1), scale variation (0.5), and mosaic, disabled in the last ten epochs. Patience was 100; all runs completed the budget. Best checkpoints used Ultralytics validation fitness.",
+    "after": "Original YOLO used AdamW with initial learning rate 0.002, final-rate fraction 0.01, weight decay 0.0005, and three warmup epochs followed by a linear schedule. Augmentation included horizontal flips (0.5), HSV jitter (0.015, 0.7, 0.4), translation (0.1), scale variation (0.5), and mosaic, disabled for the last ten epochs. All original and controlled runs completed their stated budgets; original YOLO checkpoints used Ultralytics validation fitness."
+  },
+  {
+    "paragraph": 51,
+    "before": "Foreground Dice and IoU average overlap across images. Hungarian matching assigns instances one-to-one at IoU ≥ 0.50. Precision, recall, and F1 pool TP, FP, and FN over all test images within each seed:",
+    "after": "Foreground Dice and IoU are averaged across images. Hungarian matching assigns instances one-to-one at IoU ≥ 0.50. Primary pooled instance F1 combines TP, FP, and FN across all images within each seed; mean-image F1 instead averages the individual image scores:"
+  },
+  {
+    "paragraph": 53,
+    "before": "False-negative rate is FN/(TP + FN). DSB mAP averages TP/(TP + FP + FN) over IoU thresholds 0.50–0.95 in steps of 0.05 and then over images. It is neither COCO AP nor Ultralytics validation mask mAP. A merge occurs when one prediction covers at least half of two or more targets. A split occurs when two or more predictions each have at least half of their area within one target.",
+    "after": "False-negative rate (FNR) is FN/(TP + FN). DSB mAP averages TP/(TP + FP + FN) over IoU thresholds 0.50–0.95 in steps of 0.05 and then over images; it differs from COCO AP and Ultralytics mask mAP. A merge occurs when one prediction covers at least half of two or more targets. A split occurs when two or more predictions each have at least half of their area within one target. Count MAE averages |predicted count − annotated count| across images."
+  },
+  {
+    "paragraph": 54,
+    "before": "All reported spreads are sample standard deviations across three seed-level scores (denominator n − 1). Timing used an NVIDIA GeForce RTX 3060, batch 1, GPU warmup, and CUDA synchronization. It included image loading, preprocessing, inference, and postprocessing, excluding model loading, annotations, and scoring. We report mean ± standard deviation of the three per-seed median latencies.",
+    "after": "Values are mean ± sample standard deviation across three training seeds (denominator n − 1). Batch-one timing used an NVIDIA GeForce RTX 3060, warmup, and CUDA synchronization. Comparable external timing included input loading, preprocessing, inference, and native instance output conversion, excluding model loading, annotations, scoring, visualization, and compression. Reported latency is the mean of three per-seed medians; speed ratios divide YOLO by U-Net latency. The earlier stage-two YOLO timer included heatmap rendering."
+  },
+  {
+    "paragraph": 55,
+    "before": "TABLE II. Training wall time per run, in seconds. U-Net includes epoch validation but excludes watershed calibration; YOLO includes its trainer setup and validation.",
+    "after": "TABLE II. (a) Configuration overview. Original models were also evaluated externally. (b) Training wall time (s) for seeds 42–44, including epoch validation and excluding postprocessing calibration; YOLO also includes trainer setup."
+  },
+  {
+    "paragraph": 57,
+    "before": "Supplementary runs used scratch initialization, seeds 42–44, 100 epochs, batch 8, AdamW at learning rate 0.001, a shared linear schedule, and horizontal/vertical flips only. Both used FP32, gradient clipping at 10, no EMA averaging, and fixed final-epoch checkpoints. Weight decay was 0.01 on ordinary weights and zero on biases and normalization weights. Each pipeline received 45 validation-only postprocessing candidates maximizing pooled instance F1. YOLO confidence and NMS were calibrated; U-Net used the scaled watershed grid. Supplementary timing excluded visualization, scoring, and prediction compression for every original and controlled pipeline. All-seed curves, full configurations, and shared qualitative panels are supplied as supplementary artifacts.",
+    "after": "Controlled training used AdamW (learning rate 0.001, weight decay 0.01 on ordinary weights), a linear schedule, and independent horizontal/vertical flips at probability 0.5. Both used FP32, gradient clipping at 10, no EMA averaging, and epoch-100 checkpoints selected before training. Each pipeline calibrated 45 validation settings for pooled F1. YOLO tested confidence {0.05, 0.10, 0.15, 0.20, 0.25, 0.30, 0.40, 0.50, 0.65} and NMS IoU {0.30, 0.40, 0.50, 0.60, 0.70}. Watershed used the original grid with distances doubled and areas quadrupled for 256-pixel inputs. Full settings and all-seed curves accompany the report."
+  },
+  {
+    "paragraph": 60,
+    "before": "On the original stage-two cohort, U-Net achieved higher Dice and pooled instance F1, while YOLO achieved higher recall and DSB mAP. Table III includes the connected-component baseline. U-Net plus watershed reached Dice 0.8489 ± 0.0076 and F1 0.5988 ± 0.0141; YOLO reached 0.8050 ± 0.0109 and 0.4414 ± 0.0544. YOLO recall was 0.7416 ± 0.0096 versus 0.5918 ± 0.0223 for watershed.",
+    "after": "The answer depends on the cohort and metric. On stage two, U-Net plus watershed had higher Dice (0.849 ± 0.008 versus 0.805 ± 0.011) and pooled F1 (0.599 ± 0.014 versus 0.441 ± 0.054). YOLO had higher recall (0.742 ± 0.010 versus 0.592 ± 0.022) and DSB mAP. Table III includes connected components."
+  },
+  {
+    "paragraph": 63,
+    "before": "The ranking changes because the metrics weight errors differently. YOLO produced many false detections on several images with few nuclei, which strongly penalized pooled F1. For example, seed 43 predicted 981 instances on image 0682759f…c2f1, which had three targets and no match at IoU ≥ 0.50. DSB mAP weights each image equally and therefore responds differently to these failures. We retained every scored image and kept all inference settings fixed.",
+    "after": "False detections on several low-count images penalized YOLO pooled F1. For example, seed 43 predicted 981 instances on image 0682759f…c2f1, which had three targets and no match at IoU ≥ 0.50. Equal image weighting gave YOLO higher mean-image F1 (0.750 ± 0.018 versus 0.624 ± 0.012 for watershed U-Net). DSB mAP also weights images equally. All scored images were retained."
+  },
+  {
+    "paragraph": 65,
+    "before": "Fig. 2. Final Dice, pooled instance F1, and per-seed median latency. Error bars show sample standard deviation across three training seeds.",
+    "after": "Fig. 2. Original stage-two accuracy; error bars show sample SD across three seeds. Fig. 3 gives comparable timing; the original timing values are retained separately in RQ2."
+  },
+  {
+    "paragraph": 66,
+    "before": "On the shared external cohort, original U-Net plus watershed and YOLO reached pooled F1 of 0.503 ± 0.014 and 0.821 ± 0.003; the controlled models reached 0.523 ± 0.016 and 0.491 ± 0.007, respectively. The ordering of mean pooled F1 changed under the standardized recipe (Table V). Controlled mean-image F1 was 0.695 ± 0.031 for watershed U-Net and 0.765 ± 0.004 for YOLO, illustrating the effect of image weighting. These are descriptive comparisons on the external cohort, not changes measured on the original stage-two images.",
+    "after": "On the external cohort, original pretrained YOLO instead led pooled F1 (0.821 ± 0.003 versus 0.503 ± 0.014 for original watershed U-Net) and had the lowest count MAE of all pipelines (10.20 ± 1.12 nuclei/image; Table V). With controlled training, U-Net had slightly higher mean pooled F1 (0.523 ± 0.016 versus 0.491 ± 0.007). Controlled YOLO had higher mean-image F1 (0.765 ± 0.004 versus 0.695 ± 0.031) and lower count MAE (36.92 ± 2.60 versus 41.76 ± 0.95). These differences show why overlap, instance recovery, and counting accuracy should be assessed separately."
+  },
+  {
+    "paragraph": 68,
+    "before": "U-Net plus watershed was faster and had higher Dice and pooled F1 under the selected recipes. Median latency was 6.94 ± 0.06 ms/image, versus 16.77 ± 0.38 for YOLO, a ratio of about 2.42. Connected components took 5.34 ± 0.09 ms/image. Corresponding rates from median latency were 144.2, 59.7, and 187.4 images/s. YOLO offered higher recall instead. U-Net’s 128-pixel input versus YOLO’s 640-pixel sizing contributes to the speed difference; this is not an equal-resolution architecture benchmark. The original YOLO timer also included heatmap rendering, so the 2.42 ratio describes the original implementations rather than comparable visualization-free inference.",
+    "after": "U-Net plus watershed remained faster under comparable external timing, although the advantage narrowed under controlled conditions (Fig. 3). Original configurations took 37.48 ± 1.73 ms/image for U-Net and 68.33 ± 0.77 for YOLO, a latency ratio of 1.82×. Controlled configurations took 43.47 ± 0.94 and 48.98 ± 0.80 ms/image, respectively, a ratio of 1.13×. Both comparisons use the same 79 external images. Several training and inference factors changed together, so the narrower difference cannot be attributed solely to resolution."
+  },
+  {
+    "paragraph": 69,
+    "before": "On the same external images, original watershed U-Net and YOLO had median latencies of 37.48 ± 1.73 and 68.33 ± 0.77 ms/image; the controlled pipelines had 43.47 ± 0.94 and 48.98 ± 0.80 ms/image. The mean latency ordering persisted between recipes on this cohort. These use common visualization-free timing boundaries and are separate from the original implementation-level timing results.",
+    "after": "The original stage-two measurement was 6.94 ± 0.06 ms/image for watershed U-Net and 16.77 ± 0.38 for YOLO (2.42×). YOLO heatmap rendering was inside that timer. We retain these values for transparency and prioritize the visualization-free external measurements for the accuracy–speed comparison."
+  },
+  {
+    "paragraph": 71,
+    "before": "Both pipelines missed and merged more nuclei in the high-count group. Images were divided at the median of 22.5 annotated nuclei: 53 had at most 22 and 53 had at least 23. Table IV reports the paired group comparison. YOLO had fewer misses and merges in both groups, although its low-count false positives reduced overall F1. Count per image approximates crowding; it is not nuclei per unit area, and image size and imaging conditions may confound this comparison.",
+    "after": "High-count images had higher FNR and more merges per image in both pipelines. Stage-two images were divided at the median of 22.5 nuclei: 53 had at most 22 and 53 had at least 23 (Table IV; Fig. 4). Original YOLO had lower FNR and fewer merges/image in both groups. Nucleus count is the operational grouping for RQ3; it does not directly measure spatial crowding."
+  },
+  {
+    "paragraph": 75,
+    "before": "Fig. 3. Nucleus-count-stratified errors on stage two. Error bars show sample standard deviation across three seeds; groups use the same annotated counts for both models.",
+    "after": "Fig. 4. Nucleus-count-stratified errors on stage two. Error bars show sample standard deviation across three seeds; groups use the same annotated counts for both models."
+  },
+  {
+    "paragraph": 76,
+    "before": "The same count-median grouping rule was applied to the external cohort (median 38 nuclei; 41 low-count and 38 high-count images). For controlled U-Net plus watershed, FNR was 0.154 ± 0.035 in low-count images and 0.608 ± 0.007 in high-count images; YOLO had 0.124 ± 0.007 and 0.661 ± 0.010, respectively. Merges/image changed from 0.463 ± 0.049 to 24.553 ± 0.913 for U-Net, and from 0.545 ± 0.075 to 18.877 ± 1.584 for YOLO. Higher counts were associated with higher FNR and more merges/image for both architectures under both recipes on this cohort. Image areas and nuclei per million pixels are supplied alongside the count groups. This remains an operational count-based analysis, not a causal measurement of spatial crowding.",
+    "after": "The external median was 38 nuclei (41 low-count and 38 high-count images). Controlled U-Net FNR rose from 0.154 ± 0.035 to 0.608 ± 0.007, and controlled YOLO from 0.124 ± 0.007 to 0.661 ± 0.010. Merges/image rose from 0.463 ± 0.049 to 24.553 ± 0.913 for U-Net and from 0.545 ± 0.075 to 18.877 ± 1.584 for YOLO. The same direction held for the original models on this cohort. These are associations with count, not evidence of a causal crowding effect."
+  },
+  {
+    "paragraph": 78,
+    "before": "Watershed reduced merges but lowered pooled F1 relative to connected components: 0.5988 versus 0.6194. Merge errors fell from 4.000 ± 0.134 to 2.541 ± 0.153 per image, while splits rose from 0.252 ± 0.054 to 3.899 ± 0.113. Recall increased, but precision fell from 0.744 ± 0.007 to 0.606 ± 0.006. Dice stayed unchanged because the foreground masks were shared. We retain the frozen primary pipeline and report this negative ablation.",
+    "after": "On stage two, watershed reduced merges but lowered pooled F1 relative to connected components: 0.599 versus 0.619. Merges fell from 4.000 ± 0.134 to 2.541 ± 0.153 per image, while splits rose from 0.252 ± 0.054 to 3.899 ± 0.113. Recall increased, but precision fell from 0.744 ± 0.007 to 0.606 ± 0.006. Dice was unchanged because both methods used the same foreground masks. Watershed remains the primary U-Net method selected before test evaluation."
+  },
+  {
+    "paragraph": 79,
+    "before": "The supplementary comparison retains connected components and watershed for both U-Net recipes. Table V reports all methods on the same new external images; complete precision, recall, mean-image F1, DSB mAP, and merge/split results are supplied with the report. On this external cohort, watershed increased pooled F1 over connected components for both recipes while still reducing merges and increasing splits. The ablation outcome therefore depends on the cohort.",
+    "after": "On the external cohort, watershed increased pooled F1 over connected components for both configurations while still reducing merges and increasing splits (Table V). Thus, the benefit of separating touching regions depended on the cohort. Fig. 5 shows saved controlled-model predictions; the accompanying supplementary figure includes both configurations, connected components, and labeled error diagnostics."
+  },
+  {
+    "paragraph": 80,
+    "before": "TABLE V. Supplementary external results on 79 images: mean ± sample std over three seeds. Original denotes the frozen original models, newly scored on this cohort. CC = connected components; WS = watershed. Higher Dice/F1 and lower count MAE/latency are better. Original Table III results are unchanged.",
+    "after": "TABLE V. External cohort: 79 images, mean ± sample SD over three seeds. Original and controlled models use the same images. CC = connected components; WS = watershed. Count MAE is nuclei/image; latency is visualization-free. Higher Dice/F1 and lower MAE/latency are better."
+  },
+  {
+    "paragraph": 82,
+    "before": "The main tradeoff is between reliable foreground coverage, missed nuclei, and false detections. In the original stage-two comparison, U-Net gave stronger overlap and pooled F1 with lower latency. YOLO recovered more nuclei and had higher image-averaged DSB mAP, but a few severe false-positive failures hurt pooled counting performance. Watershed exchanged merges for splits and did not improve every metric. A counting workflow should therefore inspect instance errors alongside Dice.",
+    "after": "Original pretrained YOLO was strongest externally for pooled F1 and count MAE; controlled U-Net led pooled F1 and Dice, whereas controlled YOLO led mean-image F1 and count MAE. Pooled F1 gives images unequal influence through their detection counts; mean-image F1 gives every image equal weight. Counting errors can also cancel, so count MAE complements instance matching rather than replacing it."
+  },
+  {
+    "paragraph": 83,
+    "before": "The original findings cover one benchmark and three seeds. Resolution, pretraining, augmentation, and training duration differ, so the results cannot isolate architecture. Count-based groups do not measure spatial crowding directly. The final test measures generalization across imaging conditions, but the available records do not establish patient or specimen independence.",
+    "after": "The original configurations differed in resolution, pretraining, optimization, and checkpoint selection. Controlled training changed several of these together; it cannot identify the effect of any one factor or establish universal architecture superiority. Matching input size also leaves native mask decoders and losses different."
+  },
+  {
+    "paragraph": 84,
+    "before": "The stage-two test has now been evaluated and should not guide further tuning without a new independent test set. The supplementary comparison addresses resolution and calibration on a separate external cohort, which is now also evaluated and must not guide further tuning under an unseen-test claim.",
+    "after": "Nucleus counts mix object abundance with field size and imaging conditions. Higher merges/image can also reflect more opportunities to merge. Patient or specimen independence is not established, and three seeds describe training variation rather than population uncertainty. Both test cohorts have been evaluated and must not guide further model selection."
+  },
+  {
+    "paragraph": 85,
+    "before": "The supplement standardizes several factors together, so it checks persistence under shared conditions without isolating any one factor. A shared recipe can favor one architecture and does not estimate either model’s best achievable tuned performance. External cohort shift and specimen dependence remain limitations, and three seeds describe training variability rather than population-level uncertainty. YOLO retains its native lower-resolution mask prototypes; matching input grids does not make the decoders or objectives identical. Both pooled and image-averaged F1 and direct count errors are retained to avoid choosing a favorable metric after testing.",
+    "after": "Across all three controlled runs, U-Net validation Dice improved modestly late in training. YOLO training loss fell while validation segmentation loss rose and native mask AP largely plateaued, consistent with possible overfitting in its native loss. The predetermined epoch-100 checkpoints compare a fixed budget, not necessarily equal convergence or the best validation performance."
+  },
+  {
+    "paragraph": 86,
+    "before": "The original stage-two pooled-F1 ranking did not transfer to this fluorescence cohort: frozen pretrained YOLO reached 0.821 ± 0.003, versus 0.503 ± 0.014 for original watershed U-Net. This also exceeded both controlled scratch-trained pipelines. The controls therefore strengthen the conditional comparison without supporting a universal architecture ranking or attributing the differences to resolution alone.",
+    "after": "Integrated into RQ1 and concise discussion."
+  },
+  {
+    "paragraph": 87,
+    "before": "Supplementary curves show modest late U-Net validation Dice gains. YOLO training loss continued falling while validation segmentation loss rose and native mask AP largely plateaued, consistent with overfitting in the native loss. The fixed epoch-100 comparison standardizes training exposure; it does not demonstrate equal convergence or compare the best validation checkpoints. Further training is not indicated by these curves.",
+    "after": "Integrated into RQ1 and concise discussion."
+  },
+  {
+    "paragraph": 88,
+    "before": "As a secondary descriptive summary of the original stage-two results, mean-image F1 was 0.6239 ± 0.0120 for watershed U-Net and 0.7504 ± 0.0182 for YOLO. Equal image weighting changes their ranking; the prespecified pooled F1 remains primary.",
+    "after": "Integrated into RQ1 and concise discussion."
+  },
+  {
+    "paragraph": 90,
+    "before": "On the final stage-two cohort, compact U-Net had higher Dice and pooled instance F1 and ran faster than YOLOv8n-Seg under the selected settings. YOLO had higher recall and DSB mAP and fewer missed and merged nuclei in high-count images. Watershed reduced merges but increased splits enough to lower F1 relative to connected components. The practical choice depends on which counting errors matter most; foreground overlap alone does not settle it. On the independent external cohort, the supplementary standardized recipe changed the original-model ordering of mean pooled F1 on that same external cohort, reinforcing the need to state the training conditions and evaluation cohort alongside a pipeline comparison.",
+    "after": "The three research questions support application-specific pipeline choices. For RQ1, watershed U-Net led pooled F1 on stage two, but original pretrained YOLO led external pooled F1 (0.821 versus 0.503) and counting accuracy (MAE 10.20 nuclei/image). Controlled U-Net had slightly higher mean pooled F1 (0.523 versus 0.491), while controlled YOLO had higher mean-image F1 and lower count MAE. For RQ2, U-Net remained faster on the external cohort with comparable timing, but its latency advantage narrowed from 1.82× under original configurations to 1.13× under controlled conditions. For RQ3, higher counts were associated with higher FNR and more merges/image in both cohorts. Watershed reduced merges and increased splits, improving pooled F1 externally but reducing it on stage two. The preferred pipeline therefore depends on the cohort, configuration, metric, and errors that matter for the application."
+  },
+  {
+    "paragraph": 94,
+    "before": "Codex assisted with code, debugging, experiment audits, evidence checks, literature verification, and drafting and editing this report. ChatGPT assisted with code and writing. The authors are responsible for the report and its results. Codex also implemented and executed the supplementary training and evaluation workflow and integrated its results; author responsibility is unchanged.",
+    "after": "Codex assisted with code, debugging, experiment audits, evidence checks, literature verification, and drafting and editing this report. Codex implemented and executed the supplementary training and evaluation workflow and prepared the final report revisions. ChatGPT assisted with code and writing. The authors are responsible for the report, its results, and all AI-assisted work."
+  },
+  {
+    "paragraph": 99,
+    "before": "Final evidence is in results/pristine_stage2/. Training seeds were 42, 43, and 44. Archived provenance records Python 3.12.3, PyTorch 2.15.0, torchvision 0.29.2, Ultralytics 8.4.216, NumPy 2.5.5, SciPy 1.18.1, and scikit-image 0.26.0 for evaluation. Saved run metadata and checkpoint hashes identify the reported models.",
+    "after": "Seeds: 42, 43, 44. Archived evaluation versions: Python 3.12.3, PyTorch 2.15.0, torchvision 0.29.2, Ultralytics 8.4.216, NumPy 2.5.5, SciPy 1.18.1, and scikit-image 0.26.0. Configurations and checkpoint identifiers accompany the result files."
+  },
+  {
+    "paragraph": 100,
+    "before": "Supplementary reproducibility: run_matched_resolution.py trains the standardized models and calibrates on validation only. The separate sealed external evaluation is documented in experiments/MATCHED_RESOLUTION_PROTOCOL.txt. Saved external tables can be regenerated without inference using python evaluate_supplementary_external.py --phase summarize. Training curves, calibration tables, predictions, and qualitative-selection manifests accompany results/matched_resolution_256/ and results/supplementary_external/.",
+    "after": "Regenerate external tables without inference: python evaluate_supplementary_external.py --phase summarize. Protocol: experiments/MATCHED_RESOLUTION_PROTOCOL.txt. Curves, full metrics, calibration, and prediction records accompany results/matched_resolution_256/, results/supplementary_external/, and the corresponding outputs/ directories. All-seed curves and the full qualitative comparison: reports/supplementary_figures.pdf."
+  }
+]

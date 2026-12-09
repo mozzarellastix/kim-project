@@ -41,6 +41,8 @@ def parse_args() -> argparse.Namespace:
         help="Subset to evaluate: 'test' (67 images, 80/10/10) or 'unet_val_134' (all 134 images from Silvia's validation split).",
     )
     parser.add_argument("--imgsz", type=int, default=640)
+    parser.add_argument("--square-resize", action="store_true",
+                        help="Match the optional square-resize training control")
     parser.add_argument("--conf", type=float, default=0.25)
     parser.add_argument("--nms-iou", type=float, default=0.50)
     parser.add_argument("--eval-iou", type=float, default=0.50)
@@ -80,6 +82,11 @@ def main() -> None:
     training_metadata = json.loads(training_metadata_path.read_text()) if training_metadata_path.exists() else {}
     if training_metadata and training_metadata["split_sha256"] != split_digest(splits):
         raise ValueError("Evaluation split differs from the recorded training split")
+    trained_square = training_metadata.get("config", {}).get("square_resize", False)
+    if bool(trained_square) != args.square_resize:
+        raise ValueError("Evaluation resize policy differs from training")
+    if trained_square and training_metadata["config"]["imgsz"] != args.imgsz:
+        raise ValueError("Square evaluation size differs from training")
 
     eval_ids = list(splits[args.eval_split])
     unet_metrics = json.loads(args.unet_metrics.read_text())
@@ -104,11 +111,14 @@ def main() -> None:
         nms_iou=args.nms_iou,
         eval_iou_thresh=args.eval_iou,
         device=args.device,
+        square_size=args.imgsz if args.square_resize else None,
     )
 
     summary = aggregate_rows(rows)
     inference_device = model.predictor.device
     summary.update(
+        input_resize_policy="PIL_bilinear_square" if args.square_resize else "Ultralytics_native",
+        input_image_size=args.imgsz,
         training_seed=training_metadata.get("training_seed"),
         split_sha256=split_digest(splits), checkpoint_sha256=file_digest(args.weights),
         evaluation_split=args.eval_split,

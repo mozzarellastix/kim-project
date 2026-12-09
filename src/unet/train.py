@@ -50,6 +50,8 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--workers", type=int, default=0)
     parser.add_argument("--limit", type=int, default=None, help="Use only N images for a quick test")
     parser.add_argument("--device", choices=("auto", "cpu", "cuda"), default="auto")
+    parser.add_argument("--controlled-training", action="store_true",
+                        help="Opt-in shared optimizer/schedule, gradient clipping and final checkpoint")
     return parser.parse_args()
 
 
@@ -76,6 +78,7 @@ def run_epoch(
     device: torch.device,
     threshold: float,
     optimizer: torch.optim.Optimizer | None = None,
+    clip_grad: float | None = None,
 ) -> dict[str, float]:
     training = optimizer is not None
     model.train(training)
@@ -95,6 +98,8 @@ def run_epoch(
             loss = loss_function(logits, masks, weights)
             if training:
                 loss.backward()
+                if clip_grad is not None:
+                    torch.nn.utils.clip_grad_norm_(model.parameters(), clip_grad)
                 optimizer.step()
 
         dice, iou = segmentation_scores(logits, masks, threshold)
@@ -110,6 +115,10 @@ def run_epoch(
 def main() -> None:
     args = parse_args()
     seed_everything(args.seed)
+    if args.controlled_training:
+        torch.use_deterministic_algorithms(True, warn_only=True)
+        torch.backends.cudnn.deterministic = True
+        torch.backends.cudnn.benchmark = False
     device = choose_device(args.device)
     args.output_dir.mkdir(parents=True, exist_ok=True)
 
@@ -170,8 +179,16 @@ def main() -> None:
     metadata_path = args.output_dir / "run_metadata.json"
     metadata_path.write_text(json.dumps(metadata, indent=2), encoding="utf-8")
     loss_function = BCEDiceLoss()
-    optimizer = torch.optim.AdamW(model.parameters(), lr=args.learning_rate, weight_decay=args.weight_decay)
-    scheduler = torch.optim.lr_scheduler.ReduceLROnPlateau(optimizer, mode="max", patience=2, factor=0.5)
+    if args.controlled_training:
+        from ..controlled_training import make_optimizer, learning_rate_factor
+        optimizer = make_optimizer(model, args.learning_rate, args.weight_decay)
+        scheduler = None
+        # Keep clipping identical to Ultralytics' native optimizer step.
+        for group in optimizer.param_groups:
+            group['lr'] = args.learning_rate
+    else:
+        optimizer = torch.optim.AdamW(model.parameters(), lr=args.learning_rate, weight_decay=args.weight_decay)
+        scheduler = torch.optim.lr_scheduler.ReduceLROnPlateau(optimizer, mode="max", patience=2, factor=0.5)
     parameter_count = sum(parameter.numel() for parameter in model.parameters())
     print(f"Device: {device} | train: {len(train_ids)} | val: {len(val_ids)}")
     print(f"Parameters: {parameter_count:,}")
@@ -180,14 +197,21 @@ def main() -> None:
     best_dice = -1.0
     started = time.perf_counter()
     for epoch in range(1, args.epochs + 1):
+        if args.controlled_training:
+            for group in optimizer.param_groups:
+                group['lr'] = args.learning_rate * learning_rate_factor(epoch - 1, args.epochs)
         train_metrics = run_epoch(
-            model, train_loader, loss_function, device, args.threshold, optimizer
+            model, train_loader, loss_function, device, args.threshold, optimizer,
+            clip_grad=10.0 if args.controlled_training else None,
         )
         val_metrics = run_epoch(model, val_loader, loss_function, device, args.threshold)
-        scheduler.step(val_metrics["dice"])
+        if scheduler is not None:
+            scheduler.step(val_metrics["dice"])
         row: dict[str, float | int] = {"epoch": epoch}
         row.update({f"train_{key}": value for key, value in train_metrics.items()})
         row.update({f"val_{key}": value for key, value in val_metrics.items()})
+        if args.controlled_training:
+            row['learning_rate'] = optimizer.param_groups[0]['lr']
         history.append(row)
         print(
             f"Epoch {epoch:02d}/{args.epochs} | "
@@ -215,6 +239,13 @@ def main() -> None:
                 },
                 args.output_dir / "best.pt",
             )
+        if args.controlled_training and epoch == args.epochs:
+            torch.save({"model_state_dict": model.state_dict(), "image_size": args.image_size,
+                        "base_channels": args.base_channels, "threshold": args.threshold,
+                        "epoch": epoch, "val_dice": val_metrics['dice'], "training_seed": args.seed,
+                        "split_sha256": metadata['split_sha256'], "architecture": args.architecture,
+                        "pretrained_encoder": False, "selection_rule": "fixed_final_epoch"},
+                       args.output_dir / 'final.pt')
 
         with (args.output_dir / "history.csv").open("w", newline="", encoding="utf-8") as file:
             writer = csv.DictWriter(file, fieldnames=list(history[0]))
@@ -223,6 +254,10 @@ def main() -> None:
 
     elapsed = time.perf_counter() - started
     metadata.update(training_seconds=elapsed, training_complete=True, parameter_count=parameter_count)
+    if args.controlled_training:
+        metadata.update(checkpoint_selection='fixed_final_epoch', actual_optimizer='AdamW',
+                        gradient_accumulation=1, precision='float32', ema=False,
+                        checkpoint_sha256=__import__('hashlib').sha256((args.output_dir / 'final.pt').read_bytes()).hexdigest())
     metadata_path.write_text(json.dumps(metadata, indent=2), encoding="utf-8")
     print(f"Finished in {elapsed / 60:.1f} minutes. Best validation Dice: {best_dice:.4f}")
     print(f"Saved results to {args.output_dir.resolve()}")

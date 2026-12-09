@@ -1,0 +1,137 @@
+SUBMISSION REVIEW — 2026-12-07
+Scope: project_report.with_supplement.pdf/.docx, existing source, configurations,
+curves, per-image CSVs, metrics, prediction masks, protocols, and local template.
+No training, inference, calibration, checkpoint selection, or model development.
+
+1. REMAINING MAJOR METHODOLOGICAL CONCERNS
+The study is defensible for an introductory graduate deep learning project as
+a comparison of specified segmentation pipelines. It does not establish universal
+architecture superiority, equal convergence, or best achievable model performance.
+The fixed epoch-100 protocol is a legitimate budget comparison, but is a material
+limit when comparing model performance: equal epochs do not ensure equally good
+checkpoints. It must be retained now, not retrospectively replaced using test scores.
+Matching input size and several training settings changes multiple factors together;
+native losses and mask decoders remain different. Neither resolution nor pretraining
+alone can explain the resulting differences. Three seeds measure training variation;
+they do not provide independent-patient uncertainty or significance tests.
+
+2. FACTUAL / NUMERICAL CONSISTENCY
+No numerical discrepancy requiring corrected experimental results was found in
+the checked artifacts. The previous paper's principal problem was emphasis and
+interpretation, especially timing comparability and the incomplete conclusion.
+
+All 27 method-seed CSVs were checked: 9 original stage-two results and 18 external
+results, totaling 2,376 image-level rows. Independent recomputation checked pooled
+precision/recall/F1/FNR, mean-image Dice/IoU/F1/DSB mAP, merges/splits, median latency,
+count MAE, and mean/sample SD across seeds wherever stored. All external saved-mask
+instance counts were checked. Thirty direct mask-to-metric checks used all five
+existing qualitative-manifest cases, all six pipelines, seed42. This is a spot check
+of mask-level scoring, not a claim that every mask metric was independently rerun.
+The existing 47 tests passed. Detailed evidence: numerical_audit.json.
+
+Verified headline results:
+- DSB stage two, 106 images / 3,716 nuclei: pooled F1 U-Net+WS 0.598834 versus
+  original YOLO 0.441418. These are the original study results, not external scores.
+- External fluorescence, 79 images / 7,764 nuclei: original pretrained YOLO F1
+  0.820559 versus original U-Net+WS 0.502985; YOLO count MAE 10.2025, lowest of
+  all six evaluated pipelines on this cohort.
+- Controlled external comparison: U-Net+WS F1 0.523453 versus YOLO 0.490542.
+  YOLO mean-image F1 0.7653 versus 0.6948, and count MAE 36.9156 versus 41.7553.
+- External visualization-free median latencies, mean over three seeds:
+  original U-Net+WS 37.4820 ms, YOLO 68.3270 ms; controlled 43.4683 and 48.9805 ms.
+  Ratio of these mean median latencies: 1.822927 and 1.126812, respectively.
+  This is not the mean of the three seed-specific ratios. No significance is claimed.
+- Original 2.42 ratio is arithmetically correct but has unequal timing boundaries
+  because YOLO included confidence-heatmap rendering. It cannot headline equivalent
+  inference performance. External timings include input I/O and native instance
+  conversion; they are pipeline latencies, not pure network-forward benchmarks.
+- Both cohorts/configurations show higher high-count-group FNR and merges/image.
+  FNR supports statements about a larger missed fraction, not unreported absolute
+  miss counts. Counts do not measure spatial crowding independently of field size.
+- Watershed decreases merges and increases splits in both cohorts. Pooled F1 is
+  lower than CC on stage two but higher on the external cohort for both configurations.
+
+3. CURVES AND FINAL-EPOCH SELECTION
+All three controlled U-Net histories show final-20-epoch mean validation Dice gains
+of 0.00469, 0.00443, 0.00483 compared with epochs61–80. Across the same intervals,
+YOLO training segmentation loss falls in every seed while validation segmentation
+loss rises (approximately +0.209, +0.161, +0.166). Native mask AP50–95 changes by
+-0.00003, -0.00108, +0.00372. Possible overfitting in the native loss and broadly
+plateaued AP are supported; complete convergence or a uniform decline in every
+validation measure is not. Native validation metrics differ between models.
+See all-seed plots and numerical_audit.json for the underlying interval means.
+
+4. NECESSARY REVISIONS AND LOCATIONS — APPLIED IN A SEPARATE COPY
+Abstract / introduction: prioritize both cohorts and both configurations. State
+the external 1.82/1.13 timing results rather than headlining 2.42. Explain why the
+controlled experiment supplements, rather than replaces, the original models.
+Methods / setup: add compact configuration comparison and clarify count MAE,
+pooled versus image-averaged metrics, timing boundaries, and original calibration
+asymmetry. Retain final-epoch selection and native decoder/objective differences.
+RQ1: explicitly recognize original pretrained YOLO as the strongest external
+pipeline for pooled F1 and count MAE. Report controlled YOLO's mean-image F1 and
+count-MAE advantages alongside controlled U-Net's higher mean pooled F1.
+RQ2 / Fig.2 / new Fig.3: retain original timing values in text, remove the original
+latency panel from the revised Fig.2, and display visualization-free external timing
+in Fig.3. Several factors changed; do not attribute the reduction to resolution alone.
+RQ3: replace vague claims about more missed nuclei with higher FNR; use association
+language and nucleus-count grouping while retaining the exact original RQ3 wording.
+Ablation: retain the original negative result and explicitly describe the different
+external outcome. Do not switch the primary U-Net method based on test performance.
+Discussion: remove repeated audit terminology/disclaimers; state metric weighting,
+possible overfitting, and the principal limits once in clear academic language.
+Conclusion: answer all three existing questions and incorporate original pretrained
+YOLO's external advantage, controlled metric tradeoffs, narrower speed difference,
+count associations, and cohort-dependent watershed benefit.
+Figures: include saved controlled-model predictions at existing count quantiles
+0.2 and 0.8 (seed42), selected without performance scores. Full images, no crops.
+The full original/controlled/CC/error-diagnostic figure remains in the supplementary
+PDF. These examples illustrate behavior; they do not estimate overall performance.
+
+5. OPTIONAL IMPROVEMENTS / MANUAL CHECKS
+No new scientific experiments are necessary for submission at this course scope.
+If space is imposed separately, move the compact qualitative figure to the existing
+supplementary PDF and retain its reference. Extra density metrics, statistical tests,
+new seeds, resolution sweeps, best-checkpoint studies, or additional calibration are
+outside the present scope and are not recommended as submission requirements.
+
+Local course source: CSCI6379_Final_Report_Template.docx. It specifies a 150–250-word
+abstract without citations, three seeds with mean/std, numbered equations, related
+work, contributions, explicit AI-use disclosure, and a main-text ending on page4 or
+later. No maximum page limit was located. The template requires naming tools/tasks
+and author responsibility, but does not establish permission for every type or extent
+of AI assistance. Authors must verify any separate syllabus/LMS/instructor policy,
+page cap, and the accuracy of their contribution statements before submission.
+No separate current syllabus or AI-use policy was found in the reviewed directory.
+
+6. TRAINING / ADDITIONAL EXPERIMENTS
+None needed. No implementation error requiring a new experiment was discovered.
+Both test cohorts are already evaluated. Existing scores must not select thresholds,
+checkpoints, durations, or configurations. This review performs post-hoc checking and
+presentation only; pooled instance F1 remains primary and all cases are retained.
+
+OUTPUTS AND PRESERVATION
+New paper: reports/project_report.revised.docx and .pdf.
+Source paper project_report.with_supplement.docx/.pdf remains available unchanged.
+Exact title, all three RQs, section headings, author names, and original team
+contribution statement are retained. Original experiments, all numerical result
+tables, checkpoints, predictions, source, and supplementary figures are preserved.
+Table II extends the training-time presentation using existing metadata; no time
+was newly measured. Codex implementation/execution/editing assistance is explicit.
+Changes in interpretation concern emphasis and scope, not experimental numbers:
+the best pipeline depends on cohort, configuration, metric, and application errors.
+Detailed edits: text_changes.json. Checks: document_checks.json, numerical_audit.json,
+and input_preservation.json (verified again after finishing the revised files).
+
+FINAL PRESENTATION AND PRESERVATION CHECKS
+The revised PDF remains six pages, with a 189-word abstract, unchanged 10-point
+body text, and readable 9-point references (the supplied template used 8-point
+references). Figures are numbered 1–5 in order; citations and references 1–10
+agree; all three equations display in the PDF and remain native equations in Word.
+Short result tables are kept intact, the timing legend does not cover data, and
+the final page contains the complete reference list. Repetitive prose was shortened
+without deleting experimental evidence; the revised text is shorter overall.
+All 6,595 recorded existing input files matched their original SHA-256 hashes.
+Independent count-group checks also confirmed all reported high-versus-low FNR
+and merge directions. See final_checks.json. Remaining manual items are only the
+separate course policy/page cap, if any, and author confirmation of contributions.

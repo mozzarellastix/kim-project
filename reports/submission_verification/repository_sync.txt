@@ -1,0 +1,107 @@
+REPOSITORY SYNCHRONIZATION / SEPARATE ARTIFACTS
+
+Configured repository: https://github.com/mozzarellastix/kim-project
+Remote HEAD was reachable through git ls-remote during this review. This is not a
+claim that the complete current supplementary package is publicly available.
+
+Exact per-file status and category: repository_file_inventory.csv.
+Machine-readable counts/status: repository_inventory.json.
+Nothing was staged, committed, pushed, published, or uploaded.
+
+1. SYNCHRONIZE MODIFIED TRACKED CODE
+evaluate_yoloseg.py
+src/unet/evaluate_watershed.py
+src/unet/train.py
+src/yoloseg/data.py
+src/yoloseg/evaluate.py
+src/yoloseg/train.py
+These support the recorded controlled/common-input workflow. The exact CSV records
+their current status. Python bytecode/cache modifications are not reproduction code.
+
+2. SYNCHRONIZE NEW SUPPLEMENTARY CODE / PROTOCOL
+run_matched_resolution.py
+src/controlled_training.py
+src/controlled_evaluation.py
+prepare_supplementary_external.py
+evaluate_supplementary_external.py
+build_supplementary_figures.py
+experiments/MATCHED_RESOLUTION_PROTOCOL.txt
+experiments/ORIGINAL_STUDY_PRESERVATION.json
+The original external materializer is preserved for provenance. Final external
+numbers require the documented reused-label correction, not its earlier label-ID
+counts. Do not describe the old uncorrected external summary as the final scores.
+
+3. SYNCHRONIZE FINAL CORRECTED EVIDENCE AND REPORT SOURCES
+reports/final_revision/ (scripts, corrected_external_results/, correction provenance,
+  corrected annotations, foreground statistics, figure-selection records and assets)
+reports/submission_verification/ (minor revision script, final audit and handoff)
+reports/project_report.revised.docx (input used by build_final_report.py)
+reports/project_report.final_revised.docx (input used by build_submission.py)
+reports/project_report.submission.docx and .pdf
+reports/supplementary_figures.final_revised.pdf
+results/matched_resolution_256/ (configuration/provenance, validation summaries,
+  original/controlled all-seed curve PDFs/PNGs)
+results/supplementary_external/ (source audit, original selection/access records,
+  and explicitly PRECORRECTION tables retained for traceability)
+The exact inventory lists all files presently in these directories. Lightweight
+records should accompany the submission; do not substitute the earlier 7,764-target
+summary for corrected_external_results/summary.json.
+
+4. TRACKED FOUNDATIONS ALREADY PRESENT — RETAIN / VERIFY SYNC
+experiments/shared_split.json
+experiments/pristine_stage2_{split,source,test_access}.json
+experiments/PRISTINE_STAGE2_PROTOCOL.txt
+experiments/UNET_IMPROVEMENT_REPRODUCTION.txt
+results/pristine_stage2/ (original numerical evidence and selection seal)
+evaluate_pristine_stage2.py; prepare_pristine_stage2.py; prepare_external_test.py
+src/ modules and requirements*.txt
+The CSV distinguishes clean tracked files from any local changes. A clean tracked
+file alone is not proof that a separate public reader has every required artifact.
+
+5. SUPPLY SEPARATELY OR RECREATE FROM DOCUMENTED OFFICIAL SOURCES
+Data (Git-ignored):
+  data/stage1_train/ and its original masks
+  data/pristine_stage2/ and data/stage2_raw/stage2_solution_final.csv
+  data/independent_external_raw/dataset.zip and source metadata/readme
+  data/supplementary_external/ (lossless RGB images and corresponding masks)
+  The two corrected target-label NPZs are in corrected_external_results/.
+Models / predictions / per-run metadata (Git-ignored):
+  outputs/pristine_stage2/{unet,yolo}/seed_{42,43,44}/
+  outputs/matched_resolution_256/{unet,yolo}/seed_{42,43,44}/
+  outputs/supplementary_external/{original,controlled}/{unet,yolo}/seed_*/
+    (saved masks and original per-image records; used for audits/full figures)
+Original curve-builder inputs:
+  outputs/unet_improvements/epochs40/seed_*/history.csv
+  outputs/three_seed/yolo/seed_*/train_run/results.csv
+Controlled curves use outputs/matched_resolution_256 histories/results.csv.
+Include checkpoint hashes, actual run metadata/configurations, and calibration
+selections. Raw data can be redownloaded from the documented CC0 sources; exact
+frozen predictions/checkpoints need separate distribution if exact-score replay
+or independent mask-level verification is promised.
+
+TABLE REGENERATION VERIFIED (no training/model inference; fresh output paths)
+Original tables:
+  .venv/bin/python -B evaluate_pristine_stage2.py --summarize-only \
+    --results-dir /tmp/kim-submission-stage2-check
+Corrected external tables:
+  .venv/bin/python -B reports/final_revision/regenerate_tables.py \
+    --output-dir /tmp/kim-submission-external-check
+Use fresh destination names for future runs; the corrected command deliberately
+refuses to overwrite an existing output directory. The commands above were run
+once here and reproduced the archived means/sample standard deviations.
+
+FIGURE / WORD GENERATION (scripts inspected; existing assets retained)
+  build_supplementary_figures.py: original/control all-seed curves and old figures.
+  reports/final_revision/build_corrected_supplement.py: final corrected external
+    chart and full qualitative panel from existing saved predictions.
+  reports/final_revision/build_final_report.py: complete pipeline, split diagnostic,
+    and the preserved final-revised Word source.
+  reports/submission_verification/build_submission.py: submission Word copy with
+    only minor editorial edits; reads final_revised.docx and retains embedded figures.
+The companion PDF combines the two curve PDFs with the corrected comparison and
+qualitative PDFs. PDF export requires Word or a LibreOffice installation with its
+equation-rendering component; native equations must not be silently omitted.
+
+Sharing remains an author action. Do not claim public reproducibility until the
+required code, corrected records, data-access instructions, and necessary separate
+archives are actually accessible.

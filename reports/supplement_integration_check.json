@@ -1,0 +1,12 @@
+{
+  "source": "reports/project_report.original_study.docx",
+  "destination": "reports/project_report.with_supplement.docx",
+  "original_title_preserved": true,
+  "original_questions_preserved": true,
+  "original_heading_structure_preserved": true,
+  "original_result_tables_preserved": true,
+  "original_figures_preserved": true,
+  "original_source_sha256": "76e32c6dce769da5b209b99cb8184926ef5ce1cb936b94c9549198f3acbd3554",
+  "author_names_and_contributions_preserved": true,
+  "abstract_words": 207
+}

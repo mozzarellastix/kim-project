@@ -1,0 +1,38 @@
+{
+  "preserved_existing_files": 6608,
+  "changed_old_files": [],
+  "pdf_pages": 7,
+  "conclusion_page": 6,
+  "abstract_words": 193,
+  "table_widths_inches": [
+    3.5,
+    7.25,
+    7.25,
+    3.5,
+    3.5,
+    7.25
+  ],
+  "table_grid_cell_total_widths_agree": true,
+  "minimum_table_font_pt": 9,
+  "native_editable_equations": 3,
+  "direct_PDF_export_from_delivered_Word": true,
+  "all_7_pages_visually_checked": true,
+  "figure_order": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "citations_and_table_references_checked": true,
+  "original_stage2_tables_unchanged": true,
+  "corrected_external_rows_independently_checked": 1422,
+  "changed_image_rows": 36,
+  "corrected_nuclei": 7813,
+  "foreground_metrics_and_all_timings_unchanged": true,
+  "all_corrected_mean_sample_stds_verified": true,
+  "no_PDF_text_outside_horizontal_margins": true,
+  "no_training_model_inference_calibration_or_model_selection": true,
+  "status": "Author/instructor verification required for baseline rubric, separate AI/page policy, contributions, and public sharing."
+}

@@ -13,6 +13,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 import torch
+from PIL import Image
 from scipy import ndimage as ndi
 from tqdm.auto import tqdm
 from ultralytics import YOLO
@@ -135,6 +136,20 @@ def overlay_boundaries(image_rgb: np.ndarray, labels: np.ndarray) -> np.ndarray:
     return result
 
 
+def load_prediction_image(path: Path, square_size: int | None = None):
+    """Return BGR model input and native RGB display image, without loading labels."""
+    if square_size is None:
+        bgr = cv2.imread(str(path))
+        return bgr, cv2.cvtColor(bgr, cv2.COLOR_BGR2RGB)
+    if square_size < 1:
+        raise ValueError("Square size must be positive")
+    with Image.open(path) as source:
+        rgb = source.convert("RGB")
+        native = np.asarray(rgb)
+        square = np.asarray(rgb.resize((square_size, square_size), Image.Resampling.BILINEAR))
+    return square[..., ::-1].copy(), native
+
+
 def infer_and_evaluate_split(
     model: YOLO,
     image_ids: list[str],
@@ -145,12 +160,15 @@ def infer_and_evaluate_split(
     max_det: int = 1000,
     eval_iou_thresh: float = 0.5,
     device: str | None = None,
+    square_size: int | None = None,
 ) -> tuple[list[dict[str, float | int | str]], list[dict]]:
     """Run timed end-to-end YOLOv8n-Seg inference + evaluation across `image_ids`."""
     # GPU warm-up pass on first image
     if image_ids:
         first_dir = id_to_path[image_ids[0]]
-        first_img = str(first_dir / "images" / f"{image_ids[0]}.png")
+        first_path = first_dir / "images" / f"{image_ids[0]}.png"
+        first_img = (load_prediction_image(first_path, square_size)[0] if square_size
+                     else str(first_path))
         _ = model.predict(first_img, imgsz=imgsz, device=device, verbose=False,
                           conf=conf, iou=nms_iou, max_det=max_det, retina_masks=True)
 
@@ -169,8 +187,7 @@ def infer_and_evaluate_split(
 
         # 1. Preprocessing (image load)
         t_pre0 = time.perf_counter()
-        img_bgr = cv2.imread(str(img_path))
-        img_rgb = cv2.cvtColor(img_bgr, cv2.COLOR_BGR2RGB)
+        img_bgr, img_rgb = load_prediction_image(img_path, square_size)
         t_pre1 = time.perf_counter()
 
         # 2. Model Inference + NMS
@@ -205,6 +222,8 @@ def infer_and_evaluate_split(
             confs = res.boxes.conf.cpu().numpy()[:, None, None] if res.boxes is not None else np.ones((len(pred_inst), 1, 1))
             prob_map = np.clip(np.max(pred_inst * confs, axis=0), 0.0, 1.0)
             boxes_xyxy = res.boxes.xyxy.cpu().numpy() if res.boxes is not None else np.zeros((0, 4))
+            if square_size is not None:
+                boxes_xyxy = boxes_xyxy * np.array([w, h, w, h]) / square_size
         else:
             pred_inst = np.zeros((0, h, w), dtype=np.uint8)
             pred_fg = np.zeros((h, w), dtype=np.uint8)

@@ -10,6 +10,7 @@ from typing import Sequence
 
 import cv2
 import numpy as np
+from PIL import Image
 from ..experiments import validate_split
 
 
@@ -118,10 +119,13 @@ def build_yolo_dataset(
     yolo_dir: Path,
     yaml_path: Path,
     clean: bool = True,
+    square_size: int | None = None,
 ) -> dict[str, int]:
     """Convert DSB2018 masks into Ultralytics YOLOv8-Seg dataset format and write YAML."""
     yolo_dir = Path(yolo_dir)
     yaml_path = Path(yaml_path)
+    if square_size is not None and square_size < 1:
+        raise ValueError("Square size must be positive")
     if clean and yolo_dir.exists():
         shutil.rmtree(yolo_dir)
 
@@ -147,7 +151,15 @@ def build_yolo_dataset(
             if img is None:
                 continue
             h, w = img.shape[:2]
-            shutil.copy(img_file, img_out_dir / f"{img_id}.png")
+            if square_size is None:
+                shutil.copy(img_file, img_out_dir / f"{img_id}.png")
+            else:
+                # Same RGB conversion and PIL bilinear square resize as U-Net.
+                # Normalized polygon coordinates are invariant under this warp.
+                with Image.open(img_file) as source:
+                    source.convert("RGB").resize(
+                        (square_size, square_size), Image.Resampling.BILINEAR
+                    ).save(img_out_dir / f"{img_id}.png")
 
             lines = [mask_to_yolo_polygon(mf, w, h) for mf in mask_files]
             lines = [line for line in lines if line]

@@ -1,0 +1,58 @@
+EXTERNAL ANNOTATION CORRECTION — PLAIN-LANGUAGE EXPLANATION
+
+The model predictions did not change. The way two ground-truth images were read
+was corrected in the previous revision and has now been independently checked.
+
+Originally, the converter counted each different positive number in a TIFF mask
+as one nucleus. In two images, the same number marked spatially separate nuclei:
+
+Image                         Different numbers   Separate instance regions
+Ganglioneuroblastoma_8                183                    185
+otherspecimen_3                       55                    102
+
+The old count combined 2 + 47 = 49 regions. Adding them gives
+7,764 + 49 = 7,813 nuclei across the same 79 external images.
+
+The retained correction treats separate eight-connected regions within each label
+value as separate targets. Pixels linked by an edge or corner belong to the same
+region. Different label values remain different instances even if they touch.
+The source documents labeled TIFF masks and individual nuclear outlines in SVGs;
+the corrected total matches the 7,813 nuclei reported by Kromp et al. (2020):
+https://doi.org/10.1038/s41597-020-00608-w
+
+This is a dataset-specific interpretation of reused labels, not a general claim
+that every disconnected mask fragment in every dataset must be another nucleus.
+SVG files include excluded layers, overlapping polygons, and paths; their raw
+polygon counts must not be treated as a direct count of scored instances. Their
+individual outlines provide spatial corroboration, not a one-to-one polygon-count
+proof for every raster region.
+
+The rule was checked on all 79 TIFF masks. Only these two images change. It was
+applied uniformly to the six original/controlled pipelines and all three seeds:
+18 method-seed results and 36 affected image-level score rows. Every unaffected
+row was checked against the old records. Saved masks, weights, thresholds, and
+recorded processing times stayed unchanged.
+
+Dice and IoU stay unchanged because they use the combined foreground mask: separating
+one label into multiple instances does not change which pixels are foreground.
+Instance matching, precision/recall/F1, FNR, merge/split errors, DSB mAP, and count
+MAE can change because their targets now correctly represent separate instances.
+
+The median count remains 38: 41 low-count and 38 high-count images. Both corrected
+images were already in the high-count group, so group membership is unchanged.
+Their scores and high-count summaries were regenerated. The retained main examples
+still contain 22 and 83 nuclei. Their original selection rule is disclosed; no
+examples were reselected to favor a model after the correction.
+
+All 36 affected rows were recalculated from existing saved masks for verification
+in this final check. They match the corrected archive. All aggregate means, sample
+standard deviations, and count-group summaries agree. No further numerical changes,
+model training, inference, calibration, or checkpoint selection were necessary.
+
+One sentence for explaining it to the professor:
+“We initially counted reused mask labels as single nuclei. We corrected the parsing
+of two annotation images, bringing the total to the dataset's published 7,813, and
+rescored the same saved predictions without changing the models or settings.”
+
+Evidence: annotation_audit.json, correction_verification.json, and
+reports/final_revision/corrected_external_results/correction_provenance.json.

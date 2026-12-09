@@ -1,0 +1,1774 @@
+{
+  "images": 79,
+  "positive_label_total": 7764,
+  "region_total": 7813,
+  "extra_regions": 49,
+  "same_label_eight_connected_definition_retained": true,
+  "images_checked": [
+    {
+      "image_id": "kromp_Ganglioneuroblastoma_0",
+      "positive_ids": 300,
+      "region_count": 300,
+      "foreground_pixels": 105021,
+      "foreground_unchanged": true
+    },
+    {
+      "image_id": "kromp_Ganglioneuroblastoma_1",
+      "positive_ids": 398,
+      "region_count": 398,
+      "foreground_pixels": 127968,
+      "foreground_unchanged": true
+    },
+    {
+      "image_id": "kromp_Ganglioneuroblastoma_10",
+      "positive_ids": 38,
+      "region_count": 38,
+      "foreground_pixels": 56632,
+      "foreground_unchanged": true
+    },
+    {
+      "image_id": "kromp_Ganglioneuroblastoma_2",
+      "positive_ids": 368,
+      "region_count": 368,
+      "foreground_pixels": 126277,
+      "foreground_unchanged": true
+    },
+    {
+      "image_id": "kromp_Ganglioneuroblastoma_3",
+      "positive_ids": 378,
+      "region_count": 378,
+      "foreground_pixels": 203191,
+      "foreground_unchanged": true
+    },
+    {
+      "image_id": "kromp_Ganglioneuroblastoma_4",
+      "positive_ids": 363,
+      "region_count": 363,
+      "foreground_pixels": 114268,
+      "foreground_unchanged": true
+    },
+    {
+      "image_id": "kromp_Ganglioneuroblastoma_6",
+      "positive_ids": 75,
+      "region_count": 75,
+      "foreground_pixels": 55799,
+      "foreground_unchanged": true
+    },
+    {
+      "image_id": "kromp_Ganglioneuroblastoma_7",
+      "positive_ids": 585,
+      "region_count": 585,
+      "foreground_pixels": 289217,
+      "foreground_unchanged": true
+    },
+    {
+      "image_id": "kromp_Ganglioneuroblastoma_8",
+      "positive_ids": 183,
+      "region_count": 185,
+      "foreground_pixels": 84232,
+      "foreground_unchanged": true,
+      "reused_label_details": [
+        {
+          "reused_value": 88,
+          "pieces": [
+            {
+              "pixels": 8,
+              "representative_xy": [
+                907.0,
+                315.0
+              ],
+              "containing_SVG_single_nucleus_polygons": []
+            },
+            {
+              "pixels": 2,
+              "representative_xy": [
+                911.0,
+                319.0
+              ],
+              "containing_SVG_single_nucleus_polygons": []
+            },
+            {
+              "pixels": 2,
+              "representative_xy": [
+                919.0,
+                320.0
+              ],
+              "containing_SVG_single_nucleus_polygons": [
+                158
+              ]
+            }
+          ]
+        }
+      ],
+      "SVG_single_nuclei_polygon_count": 182
+    },
+    {
+      "image_id": "kromp_Ganglioneuroblastoma_9",
+      "positive_ids": 83,
+      "region_count": 83,
+      "foreground_pixels": 23310,
+      "foreground_unchanged": true
+    },
+    {
+      "image_id": "kromp_Neuroblastoma_0",
+      "positive_ids": 30,
+      "region_count": 30,
+      "foreground_pixels": 236894,
+      "foreground_unchanged": true
+    },
+    {
+      "image_id": "kromp_Neuroblastoma_1",
+      "positive_ids": 15,
+      "region_count": 15,
+      "foreground_pixels": 126314,
+      "foreground_unchanged": true
+    },
+    {
+      "image_id": "kromp_Neuroblastoma_10",
+      "positive_ids": 16,
+      "region_count": 16,
+      "foreground_pixels": 113723,
+      "foreground_unchanged": true
+    },
+    {
+      "image_id": "kromp_Neuroblastoma_11",
+      "positive_ids": 66,
+      "region_count": 66,
+      "foreground_pixels": 544061,
+      "foreground_unchanged": true
+    },
+    {
+      "image_id": "kromp_Neuroblastoma_12",
+      "positive_ids": 22,
+      "region_count": 22,
+      "foreground_pixels": 180584,
+      "foreground_unchanged": true
+    },
+    {
+      "image_id": "kromp_Neuroblastoma_13",
+      "positive_ids": 13,
+      "region_count": 13,
+      "foreground_pixels": 174242,
+      "foreground_unchanged": true
+    },
+    {
+      "image_id": "kromp_Neuroblastoma_14",
+      "positive_ids": 59,
+      "region_count": 59,
+      "foreground_pixels": 363890,
+      "foreground_unchanged": true
+    },
+    {
+      "image_id": "kromp_Neuroblastoma_15",
+      "positive_ids": 124,
+      "region_count": 124,
+      "foreground_pixels": 733072,
+      "foreground_unchanged": true
+    },
+    {
+      "image_id": "kromp_Neuroblastoma_16",
+      "positive_ids": 16,
+      "region_count": 16,
+      "foreground_pixels": 82610,
+      "foreground_unchanged": true
+    },
+    {
+      "image_id": "kromp_Neuroblastoma_17",
+      "positive_ids": 12,
+      "region_count": 12,
+      "foreground_pixels": 59807,
+      "foreground_unchanged": true
+    },
+    {
+      "image_id": "kromp_Neuroblastoma_2",
+      "positive_ids": 60,
+      "region_count": 60,
+      "foreground_pixels": 464450,
+      "foreground_unchanged": true
+    },
+    {
+      "image_id": "kromp_Neuroblastoma_3",
+      "positive_ids": 48,
+      "region_count": 48,
+      "foreground_pixels": 304674,
+      "foreground_unchanged": true
+    },
+    {
+      "image_id": "kromp_Neuroblastoma_4",
+      "positive_ids": 31,
+      "region_count": 31,
+      "foreground_pixels": 273506,
+      "foreground_unchanged": true
+    },
+    {
+      "image_id": "kromp_Neuroblastoma_5",
+      "positive_ids": 18,
+      "region_count": 18,
+      "foreground_pixels": 145798,
+      "foreground_unchanged": true
+    },
+    {
+      "image_id": "kromp_Neuroblastoma_6",
+      "positive_ids": 26,
+      "region_count": 26,
+      "foreground_pixels": 266480,
+      "foreground_unchanged": true
+    },
+    {
+      "image_id": "kromp_Neuroblastoma_7",
+      "positive_ids": 72,
+      "region_count": 72,
+      "foreground_pixels": 603884,
+      "foreground_unchanged": true
+    },
+    {
+      "image_id": "kromp_Neuroblastoma_8",
+      "positive_ids": 40,
+      "region_count": 40,
+      "foreground_pixels": 346069,
+      "foreground_unchanged": true
+    },
+    {
+      "image_id": "kromp_Neuroblastoma_9",
+      "positive_ids": 60,
+      "region_count": 60,
+      "foreground_pixels": 448117,
+      "foreground_unchanged": true
+    },
+    {
+      "image_id": "kromp_normal_0",
+      "positive_ids": 21,
+      "region_count": 21,
+      "foreground_pixels": 543099,
+      "foreground_unchanged": true
+    },
+    {
+      "image_id": "kromp_normal_1",
+      "positive_ids": 28,
+      "region_count": 28,
+      "foreground_pixels": 643855,
+      "foreground_unchanged": true
+    },
+    {
+      "image_id": "kromp_normal_10",
+      "positive_ids": 30,
+      "region_count": 30,
+      "foreground_pixels": 379134,
+      "foreground_unchanged": true
+    },
+    {
+      "image_id": "kromp_normal_11",
+      "positive_ids": 19,
+      "region_count": 19,
+      "foreground_pixels": 433748,
+      "foreground_unchanged": true
+    },
+    {
+      "image_id": "kromp_normal_12",
+      "positive_ids": 38,
+      "region_count": 38,
+      "foreground_pixels": 305580,
+      "foreground_unchanged": true
+    },
+    {
+      "image_id": "kromp_normal_13",
+      "positive_ids": 25,
+      "region_count": 25,
+      "foreground_pixels": 205802,
+      "foreground_unchanged": true
+    },
+    {
+      "image_id": "kromp_normal_14",
+      "positive_ids": 26,
+      "region_count": 26,
+      "foreground_pixels": 244645,
+      "foreground_unchanged": true
+    },
+    {
+      "image_id": "kromp_normal_15",
+      "positive_ids": 17,
+      "region_count": 17,
+      "foreground_pixels": 185266,
+      "foreground_unchanged": true
+    },
+    {
+      "image_id": "kromp_normal_16",
+      "positive_ids": 25,
+      "region_count": 25,
+      "foreground_pixels": 517927,
+      "foreground_unchanged": true
+    },
+    {
+      "image_id": "kromp_normal_17",
+      "positive_ids": 23,
+      "region_count": 23,
+      "foreground_pixels": 203994,
+      "foreground_unchanged": true
+    },
+    {
+      "image_id": "kromp_normal_18",
+      "positive_ids": 21,
+      "region_count": 21,
+      "foreground_pixels": 563706,
+      "foreground_unchanged": true
+    },
+    {
+      "image_id": "kromp_normal_19",
+      "positive_ids": 19,
+      "region_count": 19,
+      "foreground_pixels": 469885,
+      "foreground_unchanged": true
+    },
+    {
+      "image_id": "kromp_normal_2",
+      "positive_ids": 26,
+      "region_count": 26,
+      "foreground_pixels": 241092,
+      "foreground_unchanged": true
+    },
+    {
+      "image_id": "kromp_normal_20",
+      "positive_ids": 51,
+      "region_count": 51,
+      "foreground_pixels": 661604,
+      "foreground_unchanged": true
+    },
+    {
+      "image_id": "kromp_normal_21",
+      "positive_ids": 40,
+      "region_count": 40,
+      "foreground_pixels": 390770,
+      "foreground_unchanged": true
+    },
+    {
+      "image_id": "kromp_normal_22",
+      "positive_ids": 57,
+      "region_count": 57,
+      "foreground_pixels": 534345,
+      "foreground_unchanged": true
+    },
+    {
+      "image_id": "kromp_normal_23",
+      "positive_ids": 27,
+      "region_count": 27,
+      "foreground_pixels": 381096,
+      "foreground_unchanged": true
+    },
+    {
+      "image_id": "kromp_normal_24",
+      "positive_ids": 21,
+      "region_count": 21,
+      "foreground_pixels": 505150,
+      "foreground_unchanged": true
+    },
+    {
+      "image_id": "kromp_normal_25",
+      "positive_ids": 26,
+      "region_count": 26,
+      "foreground_pixels": 697295,
+      "foreground_unchanged": true
+    },
+    {
+      "image_id": "kromp_normal_26",
+      "positive_ids": 32,
+      "region_count": 32,
+      "foreground_pixels": 464160,
+      "foreground_unchanged": true
+    },
+    {
+      "image_id": "kromp_normal_27",
+      "positive_ids": 31,
+      "region_count": 31,
+      "foreground_pixels": 346633,
+      "foreground_unchanged": true
+    },
+    {
+      "image_id": "kromp_normal_28",
+      "positive_ids": 18,
+      "region_count": 18,
+      "foreground_pixels": 407336,
+      "foreground_unchanged": true
+    },
+    {
+      "image_id": "kromp_normal_29",
+      "positive_ids": 23,
+      "region_count": 23,
+      "foreground_pixels": 205596,
+      "foreground_unchanged": true
+    },
+    {
+      "image_id": "kromp_normal_3",
+      "positive_ids": 28,
+      "region_count": 28,
+      "foreground_pixels": 557459,
+      "foreground_unchanged": true
+    },
+    {
+      "image_id": "kromp_normal_30",
+      "positive_ids": 41,
+      "region_count": 41,
+      "foreground_pixels": 615673,
+      "foreground_unchanged": true
+    },
+    {
+      "image_id": "kromp_normal_31",
+      "positive_ids": 22,
+      "region_count": 22,
+      "foreground_pixels": 194466,
+      "foreground_unchanged": true
+    },
+    {
+      "image_id": "kromp_normal_32",
+      "positive_ids": 34,
+      "region_count": 34,
+      "foreground_pixels": 670959,
+      "foreground_unchanged": true
+    },
+    {
+      "image_id": "kromp_normal_33",
+      "positive_ids": 23,
+      "region_count": 23,
+      "foreground_pixels": 549059,
+      "foreground_unchanged": true
+    },
+    {
+      "image_id": "kromp_normal_34",
+      "positive_ids": 833,
+      "region_count": 833,
+      "foreground_pixels": 223094,
+      "foreground_unchanged": true
+    },
+    {
+      "image_id": "kromp_normal_35",
+      "positive_ids": 68,
+      "region_count": 68,
+      "foreground_pixels": 258645,
+      "foreground_unchanged": true
+    },
+    {
+      "image_id": "kromp_normal_36",
+      "positive_ids": 67,
+      "region_count": 67,
+      "foreground_pixels": 221270,
+      "foreground_unchanged": true
+    },
+    {
+      "image_id": "kromp_normal_37",
+      "positive_ids": 66,
+      "region_count": 66,
+      "foreground_pixels": 271410,
+      "foreground_unchanged": true
+    },
+    {
+      "image_id": "kromp_normal_38",
+      "positive_ids": 75,
+      "region_count": 75,
+      "foreground_pixels": 249592,
+      "foreground_unchanged": true
+    },
+    {
+      "image_id": "kromp_normal_39",
+      "positive_ids": 66,
+      "region_count": 66,
+      "foreground_pixels": 223276,
+      "foreground_unchanged": true
+    },
+    {
+      "image_id": "kromp_normal_4",
+      "positive_ids": 15,
+      "region_count": 15,
+      "foreground_pixels": 121232,
+      "foreground_unchanged": true
+    },
+    {
+      "image_id": "kromp_normal_40",
+      "positive_ids": 71,
+      "region_count": 71,
+      "foreground_pixels": 288310,
+      "foreground_unchanged": true
+    },
+    {
+      "image_id": "kromp_normal_5",
+      "positive_ids": 25,
+      "region_count": 25,
+      "foreground_pixels": 297891,
+      "foreground_unchanged": true
+    },
+    {
+      "image_id": "kromp_normal_6",
+      "positive_ids": 51,
+      "region_count": 51,
+      "foreground_pixels": 696689,
+      "foreground_unchanged": true
+    },
+    {
+      "image_id": "kromp_normal_7",
+      "positive_ids": 25,
+      "region_count": 25,
+      "foreground_pixels": 582784,
+      "foreground_unchanged": true
+    },
+    {
+      "image_id": "kromp_normal_8",
+      "positive_ids": 45,
+      "region_count": 45,
+      "foreground_pixels": 462625,
+      "foreground_unchanged": true
+    },
+    {
+      "image_id": "kromp_normal_9",
+      "positive_ids": 23,
+      "region_count": 23,
+      "foreground_pixels": 538916,
+      "foreground_unchanged": true
+    },
+    {
+      "image_id": "kromp_otherspecimen_0",
+      "positive_ids": 24,
+      "region_count": 24,
+      "foreground_pixels": 253336,
+      "foreground_unchanged": true
+    },
+    {
+      "image_id": "kromp_otherspecimen_1",
+      "positive_ids": 265,
+      "region_count": 265,
+      "foreground_pixels": 98604,
+      "foreground_unchanged": true
+    },
+    {
+      "image_id": "kromp_otherspecimen_2",
+      "positive_ids": 203,
+      "region_count": 203,
+      "foreground_pixels": 658130,
+      "foreground_unchanged": true
+    },
+    {
+      "image_id": "kromp_otherspecimen_3",
+      "positive_ids": 55,
+      "region_count": 102,
+      "foreground_pixels": 237635,
+      "foreground_unchanged": true,
+      "reused_label_details": [
+        {
+          "reused_value": 2,
+          "pieces": [
+            {
+              "pixels": 880,
+              "representative_xy": [
+                618.0,
+                392.0
+              ],
+              "containing_SVG_single_nucleus_polygons": [
+                58
+              ]
+            },
+            {
+              "pixels": 2215,
+              "representative_xy": [
+                61.0,
+                468.0
+              ],
+              "containing_SVG_single_nucleus_polygons": [
+                26
+              ]
+            }
+          ]
+        },
+        {
+          "reused_value": 4,
+          "pieces": [
+            {
+              "pixels": 3147,
+              "representative_xy": [
+                517.0,
+                84.0
+              ],
+              "containing_SVG_single_nucleus_polygons": [
+                50
+              ]
+            },
+            {
+              "pixels": 1440,
+              "representative_xy": [
+                796.0,
+                185.0
+              ],
+              "containing_SVG_single_nucleus_polygons": []
+            }
+          ]
+        },
+        {
+          "reused_value": 6,
+          "pieces": [
+            {
+              "pixels": 5747,
+              "representative_xy": [
+                706.0,
+                302.0
+              ],
+              "containing_SVG_single_nucleus_polygons": [
+                77
+              ]
+            },
+            {
+              "pixels": 3427,
+              "representative_xy": [
+                492.0,
+                657.0
+              ],
+              "containing_SVG_single_nucleus_polygons": [
+                36
+              ]
+            }
+          ]
+        },
+        {
+          "reused_value": 8,
+          "pieces": [
+            {
+              "pixels": 2570,
+              "representative_xy": [
+                538.0,
+                118.0
+              ],
+              "containing_SVG_single_nucleus_polygons": [
+                51
+              ]
+            },
+            {
+              "pixels": 1693,
+              "representative_xy": [
+                339.0,
+                465.0
+              ],
+              "containing_SVG_single_nucleus_polygons": [
+                61
+              ]
+            }
+          ]
+        },
+        {
+          "reused_value": 12,
+          "pieces": [
+            {
+              "pixels": 1666,
+              "representative_xy": [
+                785.0,
+                360.0
+              ],
+              "containing_SVG_single_nucleus_polygons": [
+                82
+              ]
+            },
+            {
+              "pixels": 3254,
+              "representative_xy": [
+                487.0,
+                732.0
+              ],
+              "containing_SVG_single_nucleus_polygons": [
+                32
+              ]
+            }
+          ]
+        },
+        {
+          "reused_value": 14,
+          "pieces": [
+            {
+              "pixels": 1652,
+              "representative_xy": [
+                289.0,
+                290.0
+              ],
+              "containing_SVG_single_nucleus_polygons": [
+                47
+              ]
+            },
+            {
+              "pixels": 2117,
+              "representative_xy": [
+                876.0,
+                580.0
+              ],
+              "containing_SVG_single_nucleus_polygons": [
+                68
+              ]
+            }
+          ]
+        },
+        {
+          "reused_value": 16,
+          "pieces": [
+            {
+              "pixels": 1512,
+              "representative_xy": [
+                745.0,
+                476.0
+              ],
+              "containing_SVG_single_nucleus_polygons": [
+                75
+              ]
+            },
+            {
+              "pixels": 281,
+              "representative_xy": [
+                6.0,
+                631.0
+              ],
+              "containing_SVG_single_nucleus_polygons": [
+                29
+              ]
+            }
+          ]
+        },
+        {
+          "reused_value": 18,
+          "pieces": [
+            {
+              "pixels": 2400,
+              "representative_xy": [
+                104.0,
+                59.0
+              ],
+              "containing_SVG_single_nucleus_polygons": [
+                19
+              ]
+            },
+            {
+              "pixels": 2632,
+              "representative_xy": [
+                547.0,
+                634.0
+              ],
+              "containing_SVG_single_nucleus_polygons": [
+                37
+              ]
+            }
+          ]
+        },
+        {
+          "reused_value": 20,
+          "pieces": [
+            {
+              "pixels": 3165,
+              "representative_xy": [
+                380.0,
+                295.0
+              ],
+              "containing_SVG_single_nucleus_polygons": [
+                7
+              ]
+            },
+            {
+              "pixels": 1930,
+              "representative_xy": [
+                928.0,
+                458.0
+              ],
+              "containing_SVG_single_nucleus_polygons": [
+                86
+              ]
+            }
+          ]
+        },
+        {
+          "reused_value": 22,
+          "pieces": [
+            {
+              "pixels": 3044,
+              "representative_xy": [
+                480.0,
+                137.0
+              ],
+              "containing_SVG_single_nucleus_polygons": [
+                53
+              ]
+            },
+            {
+              "pixels": 5313,
+              "representative_xy": [
+                459.0,
+                377.0
+              ],
+              "containing_SVG_single_nucleus_polygons": [
+                9
+              ]
+            }
+          ]
+        },
+        {
+          "reused_value": 24,
+          "pieces": [
+            {
+              "pixels": 490,
+              "representative_xy": [
+                10.0,
+                228.0
+              ],
+              "containing_SVG_single_nucleus_polygons": [
+                23
+              ]
+            },
+            {
+              "pixels": 336,
+              "representative_xy": [
+                325.0,
+                355.0
+              ],
+              "containing_SVG_single_nucleus_polygons": [
+                54
+              ]
+            }
+          ]
+        },
+        {
+          "reused_value": 26,
+          "pieces": [
+            {
+              "pixels": 3447,
+              "representative_xy": [
+                362.0,
+                30.0
+              ],
+              "containing_SVG_single_nucleus_polygons": [
+                43
+              ]
+            },
+            {
+              "pixels": 3551,
+              "representative_xy": [
+                563.0,
+                393.0
+              ],
+              "containing_SVG_single_nucleus_polygons": [
+                57
+              ]
+            }
+          ]
+        },
+        {
+          "reused_value": 28,
+          "pieces": [
+            {
+              "pixels": 1673,
+              "representative_xy": [
+                916.0,
+                220.0
+              ],
+              "containing_SVG_single_nucleus_polygons": [
+                4
+              ]
+            },
+            {
+              "pixels": 1013,
+              "representative_xy": [
+                93.0,
+                308.0
+              ],
+              "containing_SVG_single_nucleus_polygons": [
+                25
+              ]
+            }
+          ]
+        },
+        {
+          "reused_value": 30,
+          "pieces": [
+            {
+              "pixels": 276,
+              "representative_xy": [
+                816.0,
+                502.0
+              ],
+              "containing_SVG_single_nucleus_polygons": [
+                72
+              ]
+            },
+            {
+              "pixels": 1851,
+              "representative_xy": [
+                31.0,
+                625.0
+              ],
+              "containing_SVG_single_nucleus_polygons": [
+                95,
+                98
+              ]
+            }
+          ]
+        },
+        {
+          "reused_value": 34,
+          "pieces": [
+            {
+              "pixels": 1659,
+              "representative_xy": [
+                777.0,
+                569.0
+              ],
+              "containing_SVG_single_nucleus_polygons": [
+                74
+              ]
+            },
+            {
+              "pixels": 990,
+              "representative_xy": [
+                654.0,
+                598.0
+              ],
+              "containing_SVG_single_nucleus_polygons": [
+                40
+              ]
+            }
+          ]
+        },
+        {
+          "reused_value": 36,
+          "pieces": [
+            {
+              "pixels": 4050,
+              "representative_xy": [
+                757.0,
+                154.0
+              ],
+              "containing_SVG_single_nucleus_polygons": [
+                5
+              ]
+            },
+            {
+              "pixels": 7188,
+              "representative_xy": [
+                381.0,
+                425.0
+              ],
+              "containing_SVG_single_nucleus_polygons": [
+                62
+              ]
+            }
+          ]
+        },
+        {
+          "reused_value": 40,
+          "pieces": [
+            {
+              "pixels": 1709,
+              "representative_xy": [
+                118.0,
+                123.0
+              ],
+              "containing_SVG_single_nucleus_polygons": [
+                21
+              ]
+            },
+            {
+              "pixels": 2823,
+              "representative_xy": [
+                788.0,
+                308.0
+              ],
+              "containing_SVG_single_nucleus_polygons": [
+                76
+              ]
+            }
+          ]
+        },
+        {
+          "reused_value": 42,
+          "pieces": [
+            {
+              "pixels": 1114,
+              "representative_xy": [
+                462.0,
+                43.0
+              ],
+              "containing_SVG_single_nucleus_polygons": [
+                49
+              ]
+            },
+            {
+              "pixels": 2901,
+              "representative_xy": [
+                965.0,
+                614.0
+              ],
+              "containing_SVG_single_nucleus_polygons": [
+                66
+              ]
+            }
+          ]
+        },
+        {
+          "reused_value": 44,
+          "pieces": [
+            {
+              "pixels": 6106,
+              "representative_xy": [
+                158.0,
+                236.0
+              ],
+              "containing_SVG_single_nucleus_polygons": [
+                48
+              ]
+            },
+            {
+              "pixels": 936,
+              "representative_xy": [
+                1001.0,
+                662.0
+              ],
+              "containing_SVG_single_nucleus_polygons": [
+                65
+              ]
+            }
+          ]
+        },
+        {
+          "reused_value": 46,
+          "pieces": [
+            {
+              "pixels": 3153,
+              "representative_xy": [
+                966.0,
+                198.0
+              ],
+              "containing_SVG_single_nucleus_polygons": [
+                3
+              ]
+            },
+            {
+              "pixels": 3875,
+              "representative_xy": [
+                545.0,
+                485.0
+              ],
+              "containing_SVG_single_nucleus_polygons": [
+                63
+              ]
+            }
+          ]
+        },
+        {
+          "reused_value": 48,
+          "pieces": [
+            {
+              "pixels": 2079,
+              "representative_xy": [
+                495.0,
+                479.0
+              ],
+              "containing_SVG_single_nucleus_polygons": [
+                60
+              ]
+            },
+            {
+              "pixels": 4211,
+              "representative_xy": [
+                633.0,
+                511.0
+              ],
+              "containing_SVG_single_nucleus_polygons": [
+                64
+              ]
+            }
+          ]
+        },
+        {
+          "reused_value": 52,
+          "pieces": [
+            {
+              "pixels": 1799,
+              "representative_xy": [
+                979.0,
+                249.0
+              ],
+              "containing_SVG_single_nucleus_polygons": [
+                90
+              ]
+            },
+            {
+              "pixels": 3557,
+              "representative_xy": [
+                227.0,
+                335.0
+              ],
+              "containing_SVG_single_nucleus_polygons": [
+                12
+              ]
+            }
+          ]
+        },
+        {
+          "reused_value": 54,
+          "pieces": [
+            {
+              "pixels": 1979,
+              "representative_xy": [
+                82.0,
+                91.0
+              ],
+              "containing_SVG_single_nucleus_polygons": [
+                20
+              ]
+            },
+            {
+              "pixels": 1354,
+              "representative_xy": [
+                874.0,
+                415.0
+              ],
+              "containing_SVG_single_nucleus_polygons": [
+                84
+              ]
+            }
+          ]
+        },
+        {
+          "reused_value": 58,
+          "pieces": [
+            {
+              "pixels": 3581,
+              "representative_xy": [
+                208.0,
+                16.0
+              ],
+              "containing_SVG_single_nucleus_polygons": [
+                17
+              ]
+            },
+            {
+              "pixels": 2714,
+              "representative_xy": [
+                886.0,
+                354.0
+              ],
+              "containing_SVG_single_nucleus_polygons": [
+                81
+              ]
+            }
+          ]
+        },
+        {
+          "reused_value": 60,
+          "pieces": [
+            {
+              "pixels": 371,
+              "representative_xy": [
+                614.0,
+                343.0
+              ],
+              "containing_SVG_single_nucleus_polygons": [
+                94
+              ]
+            },
+            {
+              "pixels": 3926,
+              "representative_xy": [
+                973.0,
+                507.0
+              ],
+              "containing_SVG_single_nucleus_polygons": [
+                70
+              ]
+            }
+          ]
+        },
+        {
+          "reused_value": 62,
+          "pieces": [
+            {
+              "pixels": 472,
+              "representative_xy": [
+                949.0,
+                557.0
+              ],
+              "containing_SVG_single_nucleus_polygons": [
+                71
+              ]
+            },
+            {
+              "pixels": 1674,
+              "representative_xy": [
+                905.0,
+                658.0
+              ],
+              "containing_SVG_single_nucleus_polygons": [
+                67
+              ]
+            }
+          ]
+        },
+        {
+          "reused_value": 64,
+          "pieces": [
+            {
+              "pixels": 1962,
+              "representative_xy": [
+                384.0,
+                236.0
+              ],
+              "containing_SVG_single_nucleus_polygons": [
+                101
+              ]
+            },
+            {
+              "pixels": 633,
+              "representative_xy": [
+                979.0,
+                310.0
+              ],
+              "containing_SVG_single_nucleus_polygons": [
+                89
+              ]
+            }
+          ]
+        },
+        {
+          "reused_value": 68,
+          "pieces": [
+            {
+              "pixels": 956,
+              "representative_xy": [
+                867.0,
+                208.0
+              ],
+              "containing_SVG_single_nucleus_polygons": [
+                93
+              ]
+            },
+            {
+              "pixels": 2339,
+              "representative_xy": [
+                847.0,
+                336.0
+              ],
+              "containing_SVG_single_nucleus_polygons": [
+                80
+              ]
+            }
+          ]
+        },
+        {
+          "reused_value": 70,
+          "pieces": [
+            {
+              "pixels": 2046,
+              "representative_xy": [
+                534.0,
+                354.0
+              ],
+              "containing_SVG_single_nucleus_polygons": [
+                56
+              ]
+            },
+            {
+              "pixels": 3684,
+              "representative_xy": [
+                487.0,
+                423.0
+              ],
+              "containing_SVG_single_nucleus_polygons": [
+                59
+              ]
+            }
+          ]
+        },
+        {
+          "reused_value": 72,
+          "pieces": [
+            {
+              "pixels": 676,
+              "representative_xy": [
+                453.0,
+                4.0
+              ],
+              "containing_SVG_single_nucleus_polygons": [
+                44
+              ]
+            },
+            {
+              "pixels": 3794,
+              "representative_xy": [
+                502.0,
+                535.0
+              ],
+              "containing_SVG_single_nucleus_polygons": [
+                38
+              ]
+            }
+          ]
+        },
+        {
+          "reused_value": 74,
+          "pieces": [
+            {
+              "pixels": 2629,
+              "representative_xy": [
+                141.0,
+                33.0
+              ],
+              "containing_SVG_single_nucleus_polygons": [
+                18
+              ]
+            },
+            {
+              "pixels": 639,
+              "representative_xy": [
+                1004.0,
+                272.0
+              ],
+              "containing_SVG_single_nucleus_polygons": [
+                87
+              ]
+            }
+          ]
+        },
+        {
+          "reused_value": 76,
+          "pieces": [
+            {
+              "pixels": 1006,
+              "representative_xy": [
+                275.0,
+                339.0
+              ],
+              "containing_SVG_single_nucleus_polygons": [
+                13
+              ]
+            },
+            {
+              "pixels": 2018,
+              "representative_xy": [
+                230.0,
+                460.0
+              ],
+              "containing_SVG_single_nucleus_polygons": [
+                28
+              ]
+            }
+          ]
+        },
+        {
+          "reused_value": 78,
+          "pieces": [
+            {
+              "pixels": 4166,
+              "representative_xy": [
+                779.0,
+                223.0
+              ],
+              "containing_SVG_single_nucleus_polygons": [
+                79
+              ]
+            },
+            {
+              "pixels": 3172,
+              "representative_xy": [
+                802.0,
+                657.0
+              ],
+              "containing_SVG_single_nucleus_polygons": [
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "reused_value": 80,
+          "pieces": [
+            {
+              "pixels": 1624,
+              "representative_xy": [
+                498.0,
+                252.0
+              ],
+              "containing_SVG_single_nucleus_polygons": [
+                16
+              ]
+            },
+            {
+              "pixels": 4077,
+              "representative_xy": [
+                395.0,
+                581.0
+              ],
+              "containing_SVG_single_nucleus_polygons": [
+                35
+              ]
+            }
+          ]
+        },
+        {
+          "reused_value": 82,
+          "pieces": [
+            {
+              "pixels": 6076,
+              "representative_xy": [
+                867.0,
+                156.0
+              ],
+              "containing_SVG_single_nucleus_polygons": [
+                6
+              ]
+            },
+            {
+              "pixels": 3152,
+              "representative_xy": [
+                185.0,
+                642.0
+              ],
+              "containing_SVG_single_nucleus_polygons": [
+                34
+              ]
+            }
+          ]
+        },
+        {
+          "reused_value": 86,
+          "pieces": [
+            {
+              "pixels": 2242,
+              "representative_xy": [
+                993.0,
+                158.0
+              ],
+              "containing_SVG_single_nucleus_polygons": []
+            },
+            {
+              "pixels": 1016,
+              "representative_xy": [
+                507.0,
+                206.0
+              ],
+              "containing_SVG_single_nucleus_polygons": [
+                15
+              ]
+            }
+          ]
+        },
+        {
+          "reused_value": 88,
+          "pieces": [
+            {
+              "pixels": 2119,
+              "representative_xy": [
+                512.0,
+                579.0
+              ],
+              "containing_SVG_single_nucleus_polygons": [
+                39
+              ]
+            },
+            {
+              "pixels": 1417,
+              "representative_xy": [
+                377.0,
+                696.0
+              ],
+              "containing_SVG_single_nucleus_polygons": [
+                31
+              ]
+            }
+          ]
+        },
+        {
+          "reused_value": 90,
+          "pieces": [
+            {
+              "pixels": 3698,
+              "representative_xy": [
+                345.0,
+                119.0
+              ],
+              "containing_SVG_single_nucleus_polygons": [
+                45
+              ]
+            },
+            {
+              "pixels": 2560,
+              "representative_xy": [
+                430.0,
+                333.0
+              ],
+              "containing_SVG_single_nucleus_polygons": [
+                10
+              ]
+            }
+          ]
+        },
+        {
+          "reused_value": 92,
+          "pieces": [
+            {
+              "pixels": 1054,
+              "representative_xy": [
+                978.0,
+                283.0
+              ],
+              "containing_SVG_single_nucleus_polygons": [
+                91
+              ]
+            },
+            {
+              "pixels": 1229,
+              "representative_xy": [
+                166.0,
+                705.0
+              ],
+              "containing_SVG_single_nucleus_polygons": [
+                96,
+                99
+              ]
+            }
+          ]
+        },
+        {
+          "reused_value": 94,
+          "pieces": [
+            {
+              "pixels": 3927,
+              "representative_xy": [
+                41.0,
+                175.0
+              ],
+              "containing_SVG_single_nucleus_polygons": [
+                22
+              ]
+            },
+            {
+              "pixels": 183,
+              "representative_xy": [
+                5.0,
+                490.0
+              ],
+              "containing_SVG_single_nucleus_polygons": [
+                27
+              ]
+            }
+          ]
+        },
+        {
+          "reused_value": 96,
+          "pieces": [
+            {
+              "pixels": 1801,
+              "representative_xy": [
+                434.0,
+                471.0
+              ],
+              "containing_SVG_single_nucleus_polygons": [
+                55
+              ]
+            },
+            {
+              "pixels": 2152,
+              "representative_xy": [
+                767.0,
+                618.0
+              ],
+              "containing_SVG_single_nucleus_polygons": [
+                2
+              ]
+            }
+          ]
+        },
+        {
+          "reused_value": 98,
+          "pieces": [
+            {
+              "pixels": 1432,
+              "representative_xy": [
+                63.0,
+                373.0
+              ],
+              "containing_SVG_single_nucleus_polygons": [
+                24
+              ]
+            },
+            {
+              "pixels": 1435,
+              "representative_xy": [
+                651.0,
+                750.0
+              ],
+              "containing_SVG_single_nucleus_polygons": [
+                42
+              ]
+            }
+          ]
+        },
+        {
+          "reused_value": 100,
+          "pieces": [
+            {
+              "pixels": 1901,
+              "representative_xy": [
+                930.0,
+                426.0
+              ],
+              "containing_SVG_single_nucleus_polygons": [
+                85
+              ]
+            },
+            {
+              "pixels": 1318,
+              "representative_xy": [
+                726.0,
+                655.0
+              ],
+              "containing_SVG_single_nucleus_polygons": [
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "reused_value": 102,
+          "pieces": [
+            {
+              "pixels": 5614,
+              "representative_xy": [
+                436.0,
+                214.0
+              ],
+              "containing_SVG_single_nucleus_polygons": [
+                14
+              ]
+            },
+            {
+              "pixels": 2516,
+              "representative_xy": [
+                256.0,
+                262.0
+              ],
+              "containing_SVG_single_nucleus_polygons": [
+                46
+              ]
+            }
+          ]
+        },
+        {
+          "reused_value": 104,
+          "pieces": [
+            {
+              "pixels": 2044,
+              "representative_xy": [
+                264.0,
+                386.0
+              ],
+              "containing_SVG_single_nucleus_polygons": [
+                11
+              ]
+            },
+            {
+              "pixels": 3814,
+              "representative_xy": [
+                681.0,
+                443.0
+              ],
+              "containing_SVG_single_nucleus_polygons": [
+                97,
+                100
+              ]
+            }
+          ]
+        },
+        {
+          "reused_value": 106,
+          "pieces": [
+            {
+              "pixels": 3658,
+              "representative_xy": [
+                685.0,
+                243.0
+              ],
+              "containing_SVG_single_nucleus_polygons": [
+                78
+              ]
+            },
+            {
+              "pixels": 997,
+              "representative_xy": [
+                359.0,
+                329.0
+              ],
+              "containing_SVG_single_nucleus_polygons": [
+                8
+              ]
+            }
+          ]
+        },
+        {
+          "reused_value": 110,
+          "pieces": [
+            {
+              "pixels": 585,
+              "representative_xy": [
+                1003.0,
+                315.0
+              ],
+              "containing_SVG_single_nucleus_polygons": [
+                88
+              ]
+            },
+            {
+              "pixels": 173,
+              "representative_xy": [
+                1009.0,
+                467.0
+              ],
+              "containing_SVG_single_nucleus_polygons": [
+                69
+              ]
+            }
+          ]
+        }
+      ],
+      "SVG_single_nuclei_polygon_count": 104
+    },
+    {
+      "image_id": "kromp_otherspecimen_4",
+      "positive_ids": 100,
+      "region_count": 100,
+      "foreground_pixels": 126527,
+      "foreground_unchanged": true
+    },
+    {
+      "image_id": "kromp_otherspecimen_5",
+      "positive_ids": 20,
+      "region_count": 20,
+      "foreground_pixels": 188381,
+      "foreground_unchanged": true
+    },
+    {
+      "image_id": "kromp_otherspecimen_6",
+      "positive_ids": 969,
+      "region_count": 969,
+      "foreground_pixels": 167032,
+      "foreground_unchanged": true
+    },
+    {
+      "image_id": "kromp_otherspecimen_7",
+      "positive_ids": 135,
+      "region_count": 135,
+      "foreground_pixels": 304359,
+      "foreground_unchanged": true
+    },
+    {
+      "image_id": "kromp_otherspecimen_8",
+      "positive_ids": 147,
+      "region_count": 147,
+      "foreground_pixels": 336632,
+      "foreground_unchanged": true
+    },
+    {
+      "image_id": "kromp_otherspecimen_9",
+      "positive_ids": 125,
+      "region_count": 125,
+      "foreground_pixels": 276862,
+      "foreground_unchanged": true
+    }
+  ],
+  "SVG_note": "SVG drawing-primitives are not treated as instance counts: files contain groups, overlaps, excluded annotations, and paths. Region points are checked against visible Single_nuclei polygons for corroboration."
+}

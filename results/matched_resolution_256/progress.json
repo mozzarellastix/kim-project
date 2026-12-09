@@ -1,0 +1,41 @@
+{
+  "runs": [
+    {
+      "model": "unet",
+      "seed": 42,
+      "training_complete": true,
+      "validation_complete": true
+    },
+    {
+      "model": "yolo",
+      "seed": 42,
+      "training_complete": true,
+      "validation_complete": true
+    },
+    {
+      "model": "unet",
+      "seed": 43,
+      "training_complete": true,
+      "validation_complete": true
+    },
+    {
+      "model": "yolo",
+      "seed": 43,
+      "training_complete": true,
+      "validation_complete": true
+    },
+    {
+      "model": "unet",
+      "seed": 44,
+      "training_complete": true,
+      "validation_complete": true
+    },
+    {
+      "model": "yolo",
+      "seed": 44,
+      "training_complete": true,
+      "validation_complete": true
+    }
+  ],
+  "test_evaluated": false
+}

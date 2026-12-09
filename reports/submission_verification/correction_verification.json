@@ -1,0 +1,14 @@
+{
+  "external_method_seed_results": 18,
+  "image_rows_checked": 1422,
+  "affected_rows_directly_rescored_for_verification": 36,
+  "unaffected_rows_identical": true,
+  "corrected_total": 7813,
+  "original_foreground_and_all_timings_identical": true,
+  "all_mean_sample_stds_and_count_groups_agree": true,
+  "checkpoint_hashes_against_pretest_seal": 12,
+  "precorrection_artifacts_unchanged": 6608,
+  "original_and_corrected_table_commands_passed": true,
+  "new_model_training_inference_calibration_selection": false,
+  "numerical_changes_this_revision": false
+}

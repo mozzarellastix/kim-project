@@ -1,0 +1,25 @@
+{
+  "original_files_preserved_by_sha256": 6672,
+  "changed_original_files": [],
+  "title_words": 11,
+  "abstract_words": 202,
+  "research_questions_headings_contributions_ai_disclosure_preserved": true,
+  "numerical_table_values_and_table_widths_preserved": true,
+  "editable_equations_preserved": 3,
+  "figure_assets_and_dimensions_preserved": 6,
+  "pdf_pages": 8,
+  "visually_inspected_pages": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "main_text_conclusion_page": 7,
+  "clipped_tables_missing_equations_overlaps_or_broken_symbols_found": false,
+  "numerical_or_methodological_changes_this_revision": false,
+  "additional_training_inference_calibration_or_model_selection": false
+}

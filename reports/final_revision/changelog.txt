@@ -1,0 +1,85 @@
+FINAL REPORT CHANGELOG — 2026-12-08
+Input confirmed by the author: reports/project_report.revised.docx.
+Outputs: reports/project_report.final_revised.docx and .pdf.
+
+IMPORTANT VERIFIED CORRECTION
+The earlier conversion written in the Codex supplementary workflow assumed one
+instance per positive TIFF label value. This assumption was wrong for two images:
+Ganglioneuroblastoma_8 has 183 values but 185 instance regions; otherspecimen_3 has
+55 values but 102 regions. The corrected interpretation uses distinct 8-connected
+regions within each label value, applied uniformly across all 79 released masks.
+The resulting 7,813 instances match the dataset publication; the earlier 7,764 count
+combined 49 separate regions. All foreground pixels remain identical.
+
+Only the existing saved predictions were rescored. No models were trained or run,
+no new inference/timing was performed, and no settings/checkpoints were selected.
+The 36 affected method-seed-image rows were corrected, with all other rows retained.
+Original checkpoints, predictions, CSVs, results, reports, and source are preserved.
+
+Main corrected external means (old -> corrected):
+Original U-Net+WS pooled F1:       0.503 -> 0.506
+Original pretrained YOLO F1:      0.821 -> 0.825
+Controlled U-Net+WS pooled F1:    0.523 -> 0.526
+Controlled YOLO pooled F1:        0.491 -> 0.496
+Original pretrained YOLO count MAE: 10.20 -> 9.59 nuclei/image
+Controlled U-Net+WS count MAE:    41.76 -> 41.41
+Controlled YOLO count MAE:        36.92 -> 36.38
+External precision/recall, FNR, DSB mAP, merge/split errors, and count groups were
+also recomputed. Dice, IoU, original stage-two results, and timings are unchanged.
+The central conclusions and direction of the comparisons remain unchanged.
+Detailed before/after rows and source checks are in corrected_external_results/.
+The previous audit verified consistency with converted masks but did not catch
+the reused-label assumption; this review identified and corrected it.
+
+TARGETED WRITING AND TEMPLATE CHANGES
+- Preserved the title, RQ1/RQ2 verbatim, both comparisons, external evaluation,
+  both team members' contributions, original negative results, and overall sections.
+- Revised RQ3 to the requested count-based wording. Its intent and measurements
+  are unchanged; no causal crowding claim is made.
+- Abstract now introduces DSB before partitions, follows problem/method/results/
+  interpretation order, contains 193 words, and has no citations.
+- Added the explicit practical research gap and three short, checkable contributions.
+- Organized the six existing research papers into four themes and a separate
+  closing paragraph. Verified principal numerical/bibliographic claims; clarified
+  ASF-YOLO's reported 0.887 as mask mAP50. No new research paper was introduced.
+- Added source/access/license information and precise split and prior-test history.
+- Added external data to Table I. Foreground coverage 25.92% was calculated from
+  the existing native TIFF masks using the same pooled-pixel definition as DSB.
+- Added metric rationale, explicit early-stopping details, and the distinction
+  between the CC postprocessing baseline and a separate classical baseline.
+- RQ1 now begins with a direct answer. RQ2 prioritizes comparable timing; RQ3
+  reports FNR/count associations and notes extra opportunities for merges.
+- Explained the watershed precision/recall tradeoff and retained fixed final-epoch
+  selection, possible overfitting, and the limits of controlling multiple factors.
+- Added a concise future-work paragraph requiring fresh evaluation data.
+- Conclusion remains one paragraph, now opens with the problem and answers all RQs.
+- Retained contributions without inventing individual assignments. AI disclosure
+  explicitly credits Codex execution, checking, and this report revision.
+- Availability distinguishes archived-table regeneration from training/inference,
+  points to corrected results, and does not promise public replication from GitHub
+  without separately supplied data/checkpoints and synchronized supplementary code.
+
+LAYOUT AND PRESENTATION
+- Corrected conflicting table-grid and cell-width declarations, not just visual size.
+- Tables II(a), II(b), and V span the 7.25-inch text width; I/III/IV fit a 3.5-inch
+  column. Tables use 9-point text, associated captions, consistent headers, and
+  explicit best-value emphasis with the correct higher/lower direction.
+- Figure 1 now covers both architectures, U-Net alternatives, native restoration,
+  and shared metrics. Existing quantitative and representative figures are retained.
+- Added Figure 6: a clearly labeled, automatically defined split diagnostic from
+  an existing case, using corrected annotations and the same saved predictions.
+- Preserved native editable Word equations and improved their fraction/subscript
+  typesetting. PDF exported directly from the actual Word deliverable using a
+  temporary local renderer with equation support; no flattened-equation substitute.
+- Main paper is seven pages; the conclusion ends on page six. There is no located
+  course maximum-page requirement. All pages were rendered and visually checked.
+- Added reports/supplementary_figures.final_revised.pdf with corrected external
+  results/ground truth; original supplementary_figures.pdf remains unchanged.
+
+SCOPE / CLAIMS STATEMENT
+Experimental outputs were changed only for the verified external annotation-conversion
+error, using saved model outputs. No training, inference, calibration, or model selection.
+RQ1/RQ2 unchanged; RQ3 minimally reworded to match the existing count-based analysis.
+Methodological description now specifies same-label connected-region annotation
+parsing. Equal inputs/epochs are not claimed to isolate architecture or convergence.
+See template_compliance_checklist.txt and manual_verification.txt for remaining items.

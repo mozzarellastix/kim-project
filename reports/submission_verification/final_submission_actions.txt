@@ -1,0 +1,67 @@
+FINAL SUBMISSION ACTIONS — audit only; report unchanged
+
+The PDF is ready for submission under the supplied template. Reproduction sharing
+still needs the following author actions. No commit/push/upload was performed.
+
+1. Review the exact 6 modified tracked files and 122 untracked reproduction files
+   in repository_file_inventory.csv. The statuses were rechecked and agree.
+   Exclude __pycache__/bytecode. Required groups and ignored archives are described
+   in repository_sync.txt. This action note itself is optional supporting material.
+
+2. If you approve synchronizing this package, run the following yourself from
+   /home/silvia/kim-project. These commands are instructions, not executed actions:
+
+   git branch --show-current
+   # Expected: unet-on-yoloseg. Review the inventory before staging.
+   .venv/bin/python -B - <<'PY'
+import csv
+from pathlib import Path
+rows=csv.DictReader(open('reports/submission_verification/repository_file_inventory.csv'))
+paths=[r['path'] for r in rows if r['status'].startswith(('untracked:', 'tracked modified:'))]
+Path('/tmp/kim-submission-sync-paths.txt').write_text('\n'.join(paths)+'\n')
+PY
+   git add --pathspec-from-file=/tmp/kim-submission-sync-paths.txt
+   git diff --cached --stat
+   git diff --cached
+   # Only after reviewing the staged package:
+   git commit -m "Archive final report and corrected supplementary evaluation"
+   git push origin unet-on-yoloseg
+
+   Share the branch/commit link, not only the repository root:
+   https://github.com/mozzarellastix/kim-project/tree/unet-on-yoloseg
+   Prefer an immutable commit URL after pushing. The remote default main branch
+   is still the initial commit; the remote project branch matches current local
+   HEAD b83787f8073d632647d0ac5d57ee1751ee1cea55 before these pending changes.
+
+3. Supply ignored archived data/predictions/checkpoints separately if exact
+   mask-level verification or full experiment reproduction is required. Use the
+   exact directories in repository_sync.txt. For tables alone, corrected archived
+   CSVs and the original stage-two records are sufficient; weights are not needed.
+   For regenerating qualitative figures, saved predictions/images are needed;
+   original training curves also require the documented run histories.
+   Preserve the published library versions in run metadata. requirements.txt uses
+   version ranges and alone is not an exact environment lock. Do not promise
+   identical retraining outcomes merely from installing its latest dependencies.
+
+4. Verify table replay from archived results (no inference), using fresh paths:
+
+   audit_dir=$(mktemp -d /tmp/kim-reproduce.XXXXXX)
+   .venv/bin/python -B evaluate_pristine_stage2.py --summarize-only --results-dir "$audit_dir/stage2"
+   .venv/bin/python -B reports/final_revision/regenerate_tables.py --output-dir "$audit_dir/external"
+
+   Both commands passed again in the final audit. All regenerated means/sample SD
+   match the archived results. The corrected external source is
+   reports/final_revision/corrected_external_results/, not the old external summary.
+   Existing figure PDF: reports/supplementary_figures.final_revised.pdf.
+   Table script: reports/final_revision/regenerate_tables.py.
+   Figure builders and their input paths: repository_sync.txt.
+
+5. Submit reports/project_report.submission.pdf, and attach the supplementary PDF
+   if allowed/requested. Confirm any separate LMS/syllabus page/AI rules and the
+   authors' contribution statements. Compact U-Net reasonably satisfies the
+   template's explicit small-CNN baseline example; CC is its postprocessing
+   baseline and is not a standalone classical segmentation method.
+
+Audit results: no new factual/numerical/formatting issue found; 7,813 nuclei,
+18 pipeline-seed records, 1,422 rows and 36 affected saved-mask rows verified;
+12 checkpoint seals and 6,672 pre-existing files unchanged. No further model work.

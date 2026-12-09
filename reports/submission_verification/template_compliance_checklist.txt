@@ -1,0 +1,81 @@
+FINAL TEMPLATE CHECKLIST
+
+Title / scope — PASS
+Original 11-word title retained (<15). All current research questions exact.
+Both model configurations, external evaluation, both authors' work, structure,
+six figures, corrected tables, and primary pooled F1 retained.
+
+Abstract — PASS
+202 words, one paragraph, no citations. Problem, dataset/models/comparisons,
+numerical results for all RQs, interpretation, and limitation in the required order.
+
+Introduction — PASS
+Explicit research gap/significance; all RQs; short, checkable contributions;
+closing answers to each RQ. Count-based question/association wording retained.
+
+Related Work — PASS
+Six existing research papers, four themes, separate closing position paragraph.
+One short Caicedo comparison clarification added. Published numbers are context,
+not direct baselines. Existing citations/claims checked against accessible original
+sources and the prior saved citation audit; intermittent publisher blocks were not
+misrepresented as full-text access. No new numerical literature claim introduced.
+
+Data / correction — PASS
+Sources, licenses, partitions, split manifest/history, preprocessing, image-level
+duplicate limitations, and original-resolution scoring remain. External total7,813
+and foreground25.92% retained. Retained connected-region rule checked against all
+79 TIFFs, published totals, existing masks, and correction provenance. No method
+change in this revision. Test data remain evaluated, not an untouched tuning source.
+
+Method / baseline — PASS description; INSTRUCTOR INTERPRETATION CHECK
+Input/output/objectives and editable equations retained. Compact U-Net reasonably
+serves as the smaller, simpler CNN comparator to YOLO; the template explicitly lists
+a small CNN as an example. CC operates on U-Net output and isolates watershed,
+not the contribution of deep learning. Confirm only if a separate non-neural
+baseline is expected; no additional experiment was run or recommended as necessary.
+
+Experimental setup — PASS
+Original/control settings, calibration, checkpoints, early stopping, seeds,
+hardware, per-run training times, metrics, and timing definitions retained.
+Fixed original YOLO thresholds are now clearly configuration-specific.
+Pooled versus mean-image F1, count MAE, and error definitions are explicit.
+
+Results / ablation — PASS
+Direct answer plus evidence per RQ; mean/sample SD over seeds; units and bolding
+conventions; retained negative results. All main table values and numeric claims
+agree with the corrected archive; no reported numerical values changed here.
+Annotation groups remain median38, 41 low/38 high, with all corrected group scores.
+Qualitative image IDs, true counts, diagnostic selection, and figure assets retained.
+
+Discussion / conclusion — PASS
+Limits, possible overfitting, three-seed interpretation, dataset dependence,
+count/density distinction, and fresh-holdout future work remain. No unsupported
+significance/causal/universal-superiority claim. One-paragraph conclusion answers
+all RQs and introduces no new result. Main text ends after page4.
+
+Contributions / AI — PRESERVED; AUTHOR CONFIRMATION
+Existing authors' statements and explicit Codex/ChatGPT disclosure unchanged.
+Documentation supports the broad model roles but not new detailed assignments.
+Each author must confirm their own responsibilities and course AI requirements.
+
+Code/data availability — PASS accuracy; PUBLIC PACKAGE NOT COMPLETE
+Remote URL verified and reachable. Split/configuration/protocol/evidence files exist.
+Original and corrected table commands executed to fresh temporary directories;
+outputs match archived scores. Versions checked against training/evaluation metadata.
+Untracked/modified files and separately supplied data/weights/predictions are listed.
+No commit, push, publication, or upload performed; public reproducibility not claimed.
+
+Presentation — PASS after final rendered inspection
+Native editable equations (1)–(3); numeric cells unchanged; full-width Tables II/V,
+single-column I/III/IV; labels, captions, and error bars readable. Figure/table
+references and reference numbers1–10 consistent. Title/RQs and all figure image
+assets preserved. No clipped tables, missing equations, overlaps, or broken symbols.
+
+Manual review remains limited to instructor baseline interpretation, any separate
+AI/page policy, author contribution confirmation, and sharing the reproduction files.
+No substantive rewrite, new model experiment, or further result correction is needed.
+
+Final rendering/preservation record: 8 PDF pages individually inspected; conclusion
+on page7. All 6 figure assets/dimensions and 3 editable equations preserved.
+SHA-256 verification confirms 6,672 pre-existing files unchanged. Detailed results:
+final_verification.json. No maximum page limit was found in the supplied template.

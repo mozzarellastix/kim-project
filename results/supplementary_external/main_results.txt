@@ -1,0 +1,94 @@
+SUPPLEMENTARY INDEPENDENT EXTERNAL RESULTS
+Supplementary original-versus-controlled comparison on the SAME external cohort; do not mix with original stage-two scores.
+79 images, 7764 nuclei; mean +/- sample std, seeds 42,43,44.
+
+original_watershed
+  Foreground Dice: 0.8622 +/- 0.0130
+  Foreground IoU: 0.7704 +/- 0.0177
+  Instance precision: 0.5872 +/- 0.0127
+  Instance recall: 0.4399 +/- 0.0146
+  Instance F1: 0.5030 +/- 0.0142
+  False negative rate: 0.5601 +/- 0.0146
+  DSB mAP: 0.3456 +/- 0.0254
+  Merge errors/image: 12.3165 +/- 0.7268
+  Split errors/image: 5.4768 +/- 0.4874
+  Median ms/image: 37.4820 +/- 1.7290
+  FPS from median: 26.7165 +/- 1.2046
+  Mean-image instance F1: 0.6578 +/- 0.0266
+  Count MAE (nuclei/image): 38.9916 +/- 2.3825
+  Count bias (nuclei/image): -24.6540 +/- 0.8405
+original_connected_components
+  Foreground Dice: 0.8622 +/- 0.0130
+  Foreground IoU: 0.7704 +/- 0.0177
+  Instance precision: 0.6491 +/- 0.0067
+  Instance recall: 0.3896 +/- 0.0112
+  Instance F1: 0.4869 +/- 0.0106
+  False negative rate: 0.6104 +/- 0.0112
+  DSB mAP: 0.3755 +/- 0.0218
+  Merge errors/image: 14.1055 +/- 0.8522
+  Split errors/image: 0.8903 +/- 0.3331
+  Median ms/image: 31.5971 +/- 0.4446
+  FPS from median: 31.6526 +/- 0.4418
+  Mean-image instance F1: 0.6706 +/- 0.0176
+  Count MAE (nuclei/image): 40.7046 +/- 1.6209
+  Count bias (nuclei/image): -39.2954 +/- 1.1223
+original_yolo
+  Foreground Dice: 0.9094 +/- 0.0059
+  Foreground IoU: 0.8432 +/- 0.0093
+  Instance precision: 0.7915 +/- 0.0100
+  Instance recall: 0.8520 +/- 0.0090
+  Instance F1: 0.8206 +/- 0.0031
+  False negative rate: 0.1480 +/- 0.0090
+  DSB mAP: 0.6236 +/- 0.0125
+  Merge errors/image: 5.5654 +/- 0.5878
+  Split errors/image: 3.2700 +/- 0.8103
+  Median ms/image: 68.3270 +/- 0.7680
+  FPS from median: 14.6367 +/- 0.1656
+  Mean-image instance F1: 0.8811 +/- 0.0087
+  Count MAE (nuclei/image): 10.2025 +/- 1.1207
+  Count bias (nuclei/image): 7.5359 +/- 2.3235
+controlled_watershed
+  Foreground Dice: 0.8952 +/- 0.0085
+  Foreground IoU: 0.8220 +/- 0.0141
+  Instance precision: 0.6278 +/- 0.0283
+  Instance recall: 0.4490 +/- 0.0091
+  Instance F1: 0.5235 +/- 0.0157
+  False negative rate: 0.5510 +/- 0.0091
+  DSB mAP: 0.4025 +/- 0.0264
+  Merge errors/image: 12.0506 +/- 0.4641
+  Split errors/image: 5.4557 +/- 0.6601
+  Median ms/image: 43.4683 +/- 0.9362
+  FPS from median: 23.0125 +/- 0.4989
+  Mean-image instance F1: 0.6948 +/- 0.0309
+  Count MAE (nuclei/image): 41.7553 +/- 0.9468
+  Count bias (nuclei/image): -27.9409 +/- 1.8922
+controlled_connected_components
+  Foreground Dice: 0.8952 +/- 0.0085
+  Foreground IoU: 0.8220 +/- 0.0141
+  Instance precision: 0.6783 +/- 0.0178
+  Instance recall: 0.3608 +/- 0.0113
+  Instance F1: 0.4710 +/- 0.0120
+  False negative rate: 0.6392 +/- 0.0113
+  DSB mAP: 0.4126 +/- 0.0156
+  Merge errors/image: 14.4093 +/- 0.3992
+  Split errors/image: 0.5274 +/- 0.2763
+  Median ms/image: 35.1297 +/- 0.8811
+  FPS from median: 28.4778 +/- 0.7072
+  Mean-image instance F1: 0.6639 +/- 0.0159
+  Count MAE (nuclei/image): 46.7215 +/- 1.1359
+  Count bias (nuclei/image): -45.9873 +/- 1.6372
+controlled_yolo
+  Foreground Dice: 0.8367 +/- 0.0041
+  Foreground IoU: 0.7364 +/- 0.0054
+  Instance precision: 0.6192 +/- 0.0169
+  Instance recall: 0.4064 +/- 0.0097
+  Instance F1: 0.4905 +/- 0.0067
+  False negative rate: 0.5936 +/- 0.0097
+  DSB mAP: 0.4351 +/- 0.0036
+  Merge errors/image: 9.3629 +/- 0.7464
+  Split errors/image: 1.3671 +/- 0.0956
+  Median ms/image: 48.9805 +/- 0.8015
+  FPS from median: 20.4199 +/- 0.3351
+  Mean-image instance F1: 0.7653 +/- 0.0037
+  Count MAE (nuclei/image): 36.9156 +/- 2.6037
+  Count bias (nuclei/image): -33.7342 +/- 2.8385
