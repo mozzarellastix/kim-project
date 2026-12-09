@@ -1,0 +1,16 @@
+{
+  "source_manifest": "results/supplementary_external/qualitative_selection.json",
+  "indices": [
+    0,
+    2
+  ],
+  "image_ids": [
+    "kromp_Neuroblastoma_12",
+    "kromp_Ganglioneuroblastoma_9"
+  ],
+  "seed": 42,
+  "configuration": "controlled",
+  "cohort": "S-BSST265",
+  "selection": "Existing nearest-count-quantile examples at 0.2 and 0.8, no selection by model performance.",
+  "display": "Full images, no crops; per-panel colors are instance identifiers, not cross-panel correspondences."
+}

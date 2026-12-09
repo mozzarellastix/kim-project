@@ -1,0 +1,37 @@
+{
+  "original_manifest": {
+    "seed": 42,
+    "selection": [
+      {
+        "image_id": "kromp_Neuroblastoma_12",
+        "reason": "Count quantile 0.2; selected without model scores"
+      },
+      {
+        "image_id": "kromp_Ganglioneuroblastoma_10",
+        "reason": "Count quantile 0.5; selected without model scores"
+      },
+      {
+        "image_id": "kromp_Ganglioneuroblastoma_9",
+        "reason": "Count quantile 0.8; selected without model scores"
+      },
+      {
+        "image_id": "kromp_Ganglioneuroblastoma_7",
+        "reason": "Worst YOLO false-positive count: diagnostic (original)"
+      },
+      {
+        "image_id": "kromp_otherspecimen_3",
+        "reason": "Worst watershed split count: diagnostic (original)"
+      }
+    ],
+    "policy": "Three deterministic count-quantile examples without performance selection; two explicitly labeled error diagnostics."
+  },
+  "all_original_case_ids_retained": true,
+  "corrected_counts": {
+    "kromp_Neuroblastoma_12": 22,
+    "kromp_Ganglioneuroblastoma_10": 38,
+    "kromp_Ganglioneuroblastoma_9": 83,
+    "kromp_Ganglioneuroblastoma_7": 585,
+    "kromp_otherspecimen_3": 102
+  },
+  "note": "Original quantile/error selections retained, not reselected using corrected model scores. Old worst-error labels are diagnostic provenance, not a new maximum-error claim."
+}

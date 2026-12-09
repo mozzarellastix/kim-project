@@ -1,0 +1,32 @@
+FOLLOW-UP INSTANCE-SEPARATION STUDY -- FIXED WEIGHTS, VALIDATION ONLY
+Prespecified before observing the follow-up outcomes, 2026-12-03.
+
+Use the selected three-seed checkpoints from the sequential training study.
+Do not train further or evaluate either test subset during this study.
+First compare the existing Python priority-flood watershed with scikit-image's
+standard watershed. Foreground processing, markers, connectivity (8-neighbor)
+and all numerical parameters are held fixed. This is one algorithm change.
+Keep the standard backend if the original accuracy acceptance rule is met, or
+if mean F1 is within 0.002 of the baseline, Dice is unchanged in every seed,
+and mean median postprocessing time is reduced by at least 20 percent.
+
+Then refine one watershed parameter at a time, with all others fixed:
+- Distance-transform peak threshold: 0.5, 1, 1.5, 2 in reference 128-pixel units.
+- Minimum marker distance: 1, 2, 3, 4, 5 reference pixels.
+- Foreground probability threshold: 0.30 through 0.70 in steps of 0.05.
+- Minimum component area: 1, 2, 4, 6, 10 reference square pixels.
+Scale reference lengths and areas to the chosen model's input resolution.
+Always include the incumbent value. Search each coordinate on all 67 validation
+images separately for each seed and maximize the same micro instance F1.
+Adopt a coordinate change only under the original rule: mean F1 gain >=0.005,
+at least two seeds improve, and mean Dice decrease <=0.01.
+Repeat the coordinate pass once if the first pass accepts any change, then stop.
+
+All inference probability maps are reused; checkpoint hashes must remain
+identical throughout. Algorithm and parameter changes are logged separately.
+The extra validation searches are disclosed as model development, not final-test
+evidence. The scikit-image version and backend are recorded with its metrics.
+Source API: https://scikit-image.org/docs/stable/api/skimage.segmentation.html#skimage.segmentation.watershed
+
+Run after training study completes: .venv/bin/python run_unet_postprocessing.py
+Results: results/unet_postprocessing/

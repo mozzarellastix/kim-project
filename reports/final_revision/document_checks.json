@@ -1,0 +1,24 @@
+{
+  "source": "reports/project_report.revised.docx",
+  "source_sha256": "3cb8439af9e1827e7521da2388941fad478afa0fdcab9c221fc8fb93dc1ff152",
+  "destination": "reports/project_report.final_revised.docx",
+  "title_preserved": true,
+  "RQ1_RQ2_exact": true,
+  "RQ3_old": "RQ3: How does nucleus crowding affect missed and merged nuclei in each pipeline?",
+  "RQ3_revised": "RQ3: How do missed and merged nuclei vary with nucleus count in each segmentation pipeline?",
+  "abstract_words": 193,
+  "native_editable_equations": 3,
+  "figures": 6,
+  "original_stage2_result_table_values_preserved": true,
+  "author_contributions_unchanged": true,
+  "external_results_corrected_from_saved_predictions": true,
+  "external_corrected_nuclei": 7813,
+  "external_foreground_percent_added": 25.918199282560426,
+  "single_column_width_inches": 3.5,
+  "full_width_tables": [
+    "II(a)",
+    "II(b)",
+    "V"
+  ],
+  "full_width_inches": 7.25
+}

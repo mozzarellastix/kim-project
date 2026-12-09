@@ -1,0 +1,14 @@
+U-NET SEQUENTIAL IMPROVEMENT STUDY -- VALIDATION ONLY
+Same 536 train / 67 validation images; seeds 42, 43, 44; sample standard deviation.
+No test subset is evaluated. Failed or rejected trials are retained.
+
+Trial                    Accepted             Foreground Dice             Instance F1
+selected_classic         True               0.8538 +/- 0.0041       0.6252 +/- 0.0034
+classic256               False              0.8664 +/- 0.0198       0.5998 +/- 0.0235
+mobile_random            False              0.8513 +/- 0.0070       0.5861 +/- 0.0121
+mobile_pretrained        False              0.8805 +/- 0.0037       0.6221 +/- 0.0016
+
+Selected model directory: outputs/unet_backend_standard/standard_watershed
+Selected training configuration: {"architecture": "classic", "augmentation": "flips", "base_channels": 20, "batch_size": 8, "epochs": 40, "image_size": 128, "learning_rate": 0.001, "pretrained_encoder": false, "weight_decay": 0.01}
+Selection uses the validation set; these development results are not an independent final-test estimate.
+Pixel-length watershed settings are rescaled with input size; minimum areas scale quadratically.

@@ -1,0 +1,16 @@
+{
+  "started_at_utc": "2026-12-04T00:38:40.651635+00:00",
+  "status": "completed",
+  "selection_seal_sha256": "bd3c84fa4b3bdc14c79ccec4913c7235817308e24274dc08c570fe3cf0760bd2",
+  "source_audit_sha256": "6a635ce37f2eb1b71cfaf704655eedba8ba311d9aed596de5bdd502d2c60af83",
+  "output_dir": "outputs/pristine_stage2",
+  "completed_evaluations": [
+    "unet/42",
+    "yolo/42",
+    "unet/43",
+    "yolo/43",
+    "unet/44",
+    "yolo/44"
+  ],
+  "completed_at_utc": "2026-12-04T00:40:01.815758+00:00"
+}

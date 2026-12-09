@@ -1,0 +1,98 @@
+THREE-SEED EXPERIMENT PROTOCOL
+Frozen before evaluating the new runs on the test subset, 2026-12-03.
+
+Data: 2018 Data Science Bowl labeled competition training set, 670 microscopy
+images and 29,461 nonempty instance masks. Restored from the earlier local
+checkout into data/stage1_train. Access URL:
+https://www.kaggle.com/c/data-science-bowl-2018/data
+Broad Bioimage Benchmark Collection accession BBBC038v1 releases the images
+under CC0: https://bbbc.broadinstitute.org/BBBC038 (verified 2026-12-03).
+The historical Kaggle access page also links its competition-specific rules.
+
+Partitions: shared_split.json fixes 536 training, 67 validation, 67 test images.
+The original split seed is 42. Independent TRAINING seeds are 42, 43, 44.
+Every method and every training seed uses the same image IDs. No test labels
+are used for training, checkpoint selection, or watershed selection in this run.
+Historical limitation: these test images appeared in earlier U-Net validation.
+They are an internal test subset with prior exposure, not a pristine holdout.
+The primary final evaluation instead uses 65 official stage-one test images
+and their 4,152 released instance annotations, downloaded from BBBC038 before
+evaluating any new checkpoint on them. They are absent from all 670 original
+image IDs and have no exact RGB pixel duplicates among those original images.
+These 65 images are excluded from training, checkpoint selection and watershed
+selection. The original 67 exposed images are not added back to training.
+Official image/label URLs, archive hashes and IDs are recorded in
+external_test_source.json and external_test_split.json. The source CSV's
+one-based, column-major run-length masks are decoded by prepare_external_test.py.
+Image-ID disjointness does not establish specimen/patient-level independence.
+
+Models:
+- Compact U-Net: scratch initialization, base_channels=8, 486,553 parameters,
+  RGB input resized bilinearly to 128x128 and divided by 255, union of masks
+  resized with nearest-neighbor interpolation, independent horizontal/vertical
+  training flips with probability 0.5 each. Five epochs, batch=8, AdamW with
+  initial learning rate 0.001 and default weight decay 0.01; ReduceLROnPlateau
+  on validation Dice, patience=2, factor=0.5. No early stopping. BCE+Dice loss;
+  best checkpoint chosen by mean validation foreground Dice at threshold 0.5.
+- U-Net + connected components: same checkpoint/probabilities as that seed's
+  watershed method, with watershed removed. Shared foreground threshold and
+  minimum component size ensure this ablation changes only instance separation.
+- U-Net + watershed: validation-only grid of thresholds [0.35,0.45,0.50,0.55,0.65],
+  marker distances [3,4,5] and minimum sizes [4,6,10], with peak threshold 1.5.
+  Maximize micro instance F1 at IoU 0.50; first candidate wins ties. Freeze each
+  seed's selected parameters before test. Values operate at 128x128 resolution;
+  instance labels are then upsampled to the original image size for scoring.
+- YOLOv8n-Seg: independently fine-tune the same pretrained yolov8n-seg.pt for
+  each training seed, 640-pixel Ultralytics input sizing, 100 epochs, batch=32,
+  overlap_mask=True, workers=4, RAM cache. Other settings are library defaults,
+  fully captured in each run's args.yaml and resolved_training_args metadata.
+  The installed optimizer=auto selects AdamW with initial LR 0.002 for these
+  runs. Checkpoint selection uses Ultralytics' validation fitness. RAM caching
+  and GPU operations do not promise bit-for-bit reproducibility.
+  Masks are converted to normalized polygons using their largest external
+  contour; degenerate contours with fewer than three points are omitted.
+  Evaluation uses confidence=0.25, NMS IoU=0.50, max_det=1000, retina_masks=True.
+
+Evaluation:
+- Native-resolution annotations for all methods, one-to-one matching at
+  IoU>=0.50; micro instance precision, recall, F1 and false-negative rate.
+- Mean foreground Dice/IoU across test images. DSB-style mAP averages
+  TP/(TP+FP+FN) over IoU thresholds 0.50 through 0.95, then over images.
+  This is not Ultralytics' confidence-ranked COCO-style mask mAP.
+- Merge error: a predicted mask covers >=50% of each of at least two targets.
+  Split error: at least two predictions each have >=50% of their area covered
+  by the same target. Report mean errors/image.
+- Crowding: ground-truth nuclei count per image, with fixed-test median and
+  tertile groupings. This is a count measure, not nuclei per square pixel.
+- Practical end-to-end timing on the same RTX 3060: batch=1, one warmup image,
+  CUDA synchronization, image loading/preprocessing through mask postprocessing.
+  Ground-truth loading and metric computation are excluded. U-Net stages are
+  timed separately and summed per image. Methods retain their different native
+  preprocessing, architectures, resolutions and pretraining. Run test timing
+  after all training has completed on that GPU.
+
+Aggregation:
+Compute each metric on the entire fixed 65-image official test set separately for each seed,
+then report the mean and SAMPLE standard deviation (n-1 denominator) of the
+three per-seed metrics. For latency, aggregate each seed's median image latency.
+Image-level variability is not a substitute for training-seed variability.
+Figures show mean +/- sample std across seeds; counts and seeds are in captions.
+Paired seed-wise method differences are saved alongside the main tables.
+Training times are measured for each new run and saved with hardware/versions.
+
+Reproduce all runs and tables from the project root:
+  .venv/bin/python run_experiments.py --data-dir data/stage1_train --device 1
+Regenerate tables from the completed local training/evaluation outputs:
+  .venv/bin/python run_experiments.py --phase summarize
+
+Report artifacts: results/three_seed/ (main_results.txt, main_table.csv,
+seed_summary.csv/json, error-bar figures, data_summary.csv/json, split.json,
+run_provenance.json). external_data/data_summary.csv gives the official test
+counts/balance; the root data_summary.csv describes the original internal split.
+Use --evaluation-set internal --results-dir results/three_seed_internal to
+explicitly evaluate the old exposed 67-image subset separately, if desired.
+Full weights and per-image outputs remain in the ignored
+outputs/three_seed directory; archive those separately if required for release.
+The Word report template itself is not a completed report and is not rewritten
+by this experiment runner. Transfer the measured evidence into the report and
+finish the original audit's writing, attribution, and formatting checklist.

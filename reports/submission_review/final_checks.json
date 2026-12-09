@@ -1,0 +1,175 @@
+{
+  "preserved_input_files": 6595,
+  "changed_input_files": [],
+  "pdf_pages": 6,
+  "figure_caption_order": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "reference_numbers_and_body_citations_verified": true,
+  "equations_visible_in_pdf": true,
+  "exact_title_questions_authorship_preserved": true,
+  "count_groups_independently_verified": [
+    {
+      "cohort": "stage2",
+      "recipe": "original",
+      "model": "unet",
+      "median_count": 22.5,
+      "low": {
+        "fnr": {
+          "mean": 0.25659914057704114,
+          "sample_std": 0.017111552934028676
+        },
+        "merges": {
+          "mean": 0.2578616352201258,
+          "sample_std": 0.04357360522185854
+        }
+      },
+      "high": {
+        "fnr": {
+          "mean": 0.4341842630528417,
+          "sample_std": 0.024208517889449385
+        },
+        "merges": {
+          "mean": 4.823899371069182,
+          "sample_std": 0.2888292453636486
+        }
+      }
+    },
+    {
+      "cohort": "stage2",
+      "recipe": "original",
+      "model": "yolo",
+      "median_count": 22.5,
+      "low": {
+        "fnr": {
+          "mean": 0.13075506445672191,
+          "sample_std": 0.01207631404107182
+        },
+        "merges": {
+          "mean": 0.09433962264150944,
+          "sample_std": 0.01886792452830189
+        }
+      },
+      "high": {
+        "fnr": {
+          "mean": 0.2802815421788003,
+          "sample_std": 0.009292297252861001
+        },
+        "merges": {
+          "mean": 2.993710691823899,
+          "sample_std": 0.7407512887715955
+        }
+      }
+    },
+    {
+      "cohort": "external",
+      "recipe": "original",
+      "model": "unet",
+      "median_count": 38,
+      "low": {
+        "fnr": {
+          "mean": 0.1934156378600823,
+          "sample_std": 0.03167655209535113
+        },
+        "merges": {
+          "mean": 0.4878048780487805,
+          "sample_std": 0.02439024390243902
+        }
+      },
+      "high": {
+        "fnr": {
+          "mean": 0.612534354142128,
+          "sample_std": 0.012285129215678245
+        },
+        "merges": {
+          "mean": 25.078947368421055,
+          "sample_std": 1.4953760679131967
+        }
+      }
+    },
+    {
+      "cohort": "external",
+      "recipe": "original",
+      "model": "yolo",
+      "median_count": 38,
+      "low": {
+        "fnr": {
+          "mean": 0.038408779149519894,
+          "sample_std": 0.012012537646184497
+        },
+        "merges": {
+          "mean": 0.4065040650406504,
+          "sample_std": 0.070408569413369
+        }
+      },
+      "high": {
+        "fnr": {
+          "mean": 0.1636729485669415,
+          "sample_std": 0.011368690642424484
+        },
+        "merges": {
+          "mean": 11.131578947368421,
+          "sample_std": 1.2139539573337677
+        }
+      }
+    },
+    {
+      "cohort": "external",
+      "recipe": "controlled",
+      "model": "unet",
+      "median_count": 38,
+      "low": {
+        "fnr": {
+          "mean": 0.15363511659807955,
+          "sample_std": 0.03518057229967671
+        },
+        "merges": {
+          "mean": 0.4634146341463415,
+          "sample_std": 0.048780487804878064
+        }
+      },
+      "high": {
+        "fnr": {
+          "mean": 0.6079210836277974,
+          "sample_std": 0.006924603072028817
+        },
+        "merges": {
+          "mean": 24.55263157894737,
+          "sample_std": 0.9131237669946046
+        }
+      }
+    },
+    {
+      "cohort": "external",
+      "recipe": "controlled",
+      "model": "yolo",
+      "median_count": 38,
+      "low": {
+        "fnr": {
+          "mean": 0.12448559670781893,
+          "sample_std": 0.007201646090534988
+        },
+        "merges": {
+          "mean": 0.5447154471544715,
+          "sample_std": 0.07451342593424129
+        }
+      },
+      "high": {
+        "fnr": {
+          "mean": 0.6607773851590106,
+          "sample_std": 0.010024761207626161
+        },
+        "merges": {
+          "mean": 18.87719298245614,
+          "sample_std": 1.5844931845523642
+        }
+      }
+    }
+  ],
+  "tests": "47 passed",
+  "training_or_new_inference": false
+}

@@ -1,0 +1,19 @@
+{
+  "image_id": "kromp_otherspecimen_3",
+  "source_selection": {
+    "image_id": "kromp_otherspecimen_3",
+    "reason": "Worst watershed split count: diagnostic (original)"
+  },
+  "configuration": "original",
+  "seed": 42,
+  "target_index_zero_based": 18,
+  "predicted_fragments": 3,
+  "roi_native_xyxy": [
+    0,
+    130,
+    111,
+    223
+  ],
+  "selection": "Existing split-diagnostic image retained; corrected target with most split fragments, first index wins ties; 18-pixel padding.",
+  "display": "Same crop for all panels, all saved predictions retained in crop; white contour is the selected target, not a prediction."
+}

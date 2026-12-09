@@ -1,0 +1,14 @@
+{
+  "original_title_preserved": true,
+  "all_three_research_questions_exact": true,
+  "heading_structure_preserved": true,
+  "author_names_and_team_contributions_preserved": true,
+  "original_result_tables_numerically_unchanged": true,
+  "original_training_times_preserved": true,
+  "new_training_times_from_metadata": true,
+  "native_equations_preserved": 3,
+  "figures": 5,
+  "abstract_words": 189,
+  "original_words": 3801,
+  "revised_words": 3573
+}

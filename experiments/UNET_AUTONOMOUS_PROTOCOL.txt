@@ -1,0 +1,42 @@
+SEQUENTIAL U-NET IMPROVEMENT -- VALIDATION ONLY
+Prespecified on 2026-12-03 before observing these trial results.
+
+Start with the completed 20-epoch, 128-pixel, 8-channel U-Net experiment.
+Use the same 536 training / 67 validation image IDs and seeds 42, 43, 44.
+Never evaluate the internal or official test subsets during this study.
+
+In this order, change one factor relative to the current accepted configuration:
+1. Input resolution to 256 pixels.
+2. Base channels to 20 (approximately 3.03 million parameters).
+3. Augmentation from flips to flips plus random 90-degree rotations.
+4. AdamW weight decay from 0.01 to 0.001.
+5. Input resolution to 512 pixels.
+6. Training budget from 20 to 40 epochs.
+7. Retune the watershed parameters using only validation, with model weights fixed.
+
+Every training candidate uses three fresh training seeds. Checkpoint selection
+remains best validation Dice at threshold 0.5. The loss, initial learning rate,
+batch size, scheduler, training/validation partition and GPU remain fixed.
+When resolution changes, watershed length settings scale linearly and minimum
+areas quadratically to preserve normalized geometry; thresholds do not change.
+The final watershed search uses the original 45 candidates in normalized
+128-pixel units and scales them to the model's resolution.
+
+Acceptance rule, set before seeing results: mean validation instance F1 must
+increase by at least 0.005, at least two of three seed-wise F1 differences must
+be positive, and mean foreground Dice must not decrease by more than 0.01.
+Rejected/failed candidates are retained in the study log. Subsequent factors
+are tested against the current accepted configuration, not a rejected trial.
+This bounded study stops after the listed factors, reporting any diminishing
+returns rather than requesting user decisions at every stage.
+
+Preprocessed training arrays may be cached in RAM to avoid rereading 29,461 PNG
+masks every epoch. Tests verify that tensors and seeded augmentations match
+uncached loading. Caching changes execution cost, not the training samples.
+Runs remain fresh seeded reruns rather than bit-for-bit deterministic replays.
+
+Reproduce: .venv/bin/python run_unet_improvements.py
+Training/evaluation outputs: outputs/unet_improvements/
+Study records and selected-model manifest: results/unet_improvements/
+Validation is used for development and selection; its scores are not an
+independent final estimate, and must not be compared directly to prior test scores.

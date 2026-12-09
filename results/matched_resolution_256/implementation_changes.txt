@@ -1,0 +1,46 @@
+SUPPLEMENTARY CONTROLLED RUN: CHANGES AND BOUNDARIES
+
+Original default training/evaluation behavior remains available. Original
+weights, scores, figures and report are preserved; new paths are separate.
+
+Opt-in training flags (--controlled-training and YOLO --square-resize):
+- common RGB/PIL bilinear 256x256 input, including YOLO validation;
+- scratch initialization, 100 epochs, batch8, shared AdamW and linear LR;
+- weights-only decay excluding biases/norms, FP32, clip norm10, flip-only;
+- no EMA averaging, no warmup, no gradient accumulation, no early stopping;
+- preserve model-specific losses and architecture sizes; explicit final FP32
+  checkpoints. Native best checkpoints are diagnostics only.
+
+Important YOLO detail: a newly constructed one-class YAML normally narrows the
+classification hidden width from the original pretrained model's 80 to 64.
+The controlled trainer constructs the original width with random weights and
+replaces only the final class output with a fresh one-class convolution.
+No pretrained tensor is loaded. Exact final count 3,390,771 matches the original
+unfused nucleus model. This was verified before full training, across seeds.
+
+New controlled evaluation module:
+- same native scoring/targets, 45 validation calibration candidates each;
+- common pooled F1 objective and explicit saved selection tables;
+- no visualization/scoring/compression in latency; masks saved afterwards;
+- consistent empty-mask handling, count MAE/bias and mean-image F1;
+- count groups and image area/density recorded without causal crowding claims.
+
+New independent-source scripts:
+- source/overlap audit reads image pixels/metadata but no annotation rasters;
+- all 79 paired S-BSST265 images reserved, no score-based exclusions;
+- all 12 original/controlled checkpoints and settings sealed before labels;
+- new scores kept separate from the original 106-image DSB stage-two results;
+- first-access ledger and checkpoint/code/hash checks protect test integrity.
+
+Report-only figures use fixed seed42 and identical external image IDs. Three
+count-quantile examples are selected without scores; worst-error diagnostics
+are explicitly labeled. Training curves show every seed and fixed endpoint.
+
+Verification before full training: 45 automated tests pass; separate synthetic
+plumbing runs verify checkpoint serialization and evaluation. Synthetic results
+are not research evidence and are outside all study output directories.
+
+This standardized recipe supplements the practical pretrained-pipeline study.
+Changing several training factors together tests persistence under shared
+conditions; it does not isolate each factor or establish the best achievable
+performance of either architecture. The title, original RQs and authorship stay.

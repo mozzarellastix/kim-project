@@ -1,0 +1,56 @@
+FINAL STAGE-TWO EVALUATION -- 2026-12-04
+
+Existing selected classic U-Net and YOLOv8n-Seg models, seeds 42,43,44.
+No retraining or additional tuning. The original 536/67 training/validation
+split and per-seed validation-selected watershed parameters were preserved.
+All six checkpoint hashes and watershed settings were checked after scoring.
+
+Test: 106 official scored Private stage-two images with 3,716 nuclei.
+The 2,913 Ignored images were excluded by official usage before scoring.
+No image-ID or exact RGB duplicate was found among the 735 previously used
+stage-one images. Stage-two image files were already in the older project;
+this was the first recorded project evaluation of this cohort. Source audit
+and selection seal are saved here. Unknown human viewing and specimen-level
+independence cannot be established by these checks.
+
+Stage two includes additional experimental conditions. Interpret these as
+generalization results, not changes measured on the same 65-image stage-one
+test used for earlier development. All old results were preserved.
+
+Main scores: mean +/- SAMPLE std across three independent training seeds.
+                              Foreground Dice       Instance F1 (IoU >= 0.50)
+U-Net + connected components  0.8489 +/- 0.0076      0.6194 +/- 0.0093
+U-Net + watershed             0.8489 +/- 0.0076      0.5988 +/- 0.0141
+YOLOv8n-Seg                   0.8050 +/- 0.0109      0.4414 +/- 0.0544
+
+Dice averages foreground overlap across images within each seed. Instance F1
+pools all TP/FP/FN across images within each seed. DSB mAP averages each image's
+DSB score across IoU thresholds 0.50:0.95, then averages images. All three
+per-seed values receive equal weight; std uses n-1, not variability over images.
+Do not label DSB mAP as COCO AP or YOLO's built-in validation mask mAP.
+
+YOLO still has higher DSB mAP (0.4788 +/- 0.0127, versus watershed
+0.2960 +/- 0.0047) and recall (0.7416 +/- 0.0096, versus 0.5918 +/- 0.0223).
+Its lower pooled F1 reflects many false detections on a few low-count images.
+For example, seed 43 predicts 981 instances on image
+0682759f81d3e26c9cebc9973f297025bbdb07b419edf748d98bab84594bc2f1,
+which has 3 annotated targets and no matched prediction at IoU >= 0.50.
+No image was removed and no threshold changed in response to this finding.
+The per-image average F1 is a different statistic: do not substitute it for
+the frozen pooled F1 after seeing the result.
+
+Watershed reduces merge errors but produces more splits and lower overall F1
+than connected components on this cohort. Preserve that negative ablation.
+Neither method wins every metric. Input resolution, initialization, training
+budget and augmentation still differ between the practical pipelines.
+
+The final test is now consumed. It cannot guide further tuning while retaining
+an untouched-test claim. Any future work informed by these results needs new
+independent confirmatory evidence. Regenerate saved tables without inference:
+  .venv/bin/python evaluate_pristine_stage2.py --summarize-only
+
+Verification: all six runs use exactly the same 106 IDs and 3,716 targets;
+original and evaluated checkpoint hashes agree; watershed settings are unchanged;
+mean/sample std were independently recomputed. 37 automated tests pass.
+The report template itself remains unfilled; these artifacts supply experiment
+evidence, not a completed final report.

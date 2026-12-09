@@ -1,0 +1,109 @@
+SECTION-BY-SECTION TEMPLATE COMPLIANCE — 2026-12-08
+PASS = checked in revised Word/PDF and available evidence.
+AUTHOR CHECK = cannot be resolved from supplied files without inventing facts.
+
+Title / scope — PASS
+Original title retained. Original/pretrained and supplementary/controlled comparisons,
+external dataset, negative ablation, primary pooled F1, and both authors retained.
+RQ1/RQ2 exact. RQ3 changed only to the authorized nucleus-count wording.
+
+Formatting — PASS (rendered review)
+Letter pages, template margins (left/right0.625, top0.75, bottom1.0 inches), 10-point
+body, two-column text with full-width large tables. Grid and per-cell widths agree.
+Tables I/III/IV are 3.5 inches; II and V span 7.25 inches. Table text9 points.
+Captions, numerical visibility, error bars, figure labels, and best-value directions
+checked. Native editable equations (1)–(3) render directly in PDF. No content is
+hidden outside page/column widths. Main text ends on page6, satisfying page4-or-later.
+
+Abstract — PASS
+193 words, one paragraph, no citations. Problem; DSB/external data and models;
+partitions and both configurations; numerical results addressing all three RQs;
+interpretation and combined-factor limitation. Corrected external values used.
+
+I. Introduction — PASS
+Explicit practical research gap and significance; three stated RQs; three short,
+checkable contributions; closing answers to each question. Count is distinguished
+from physical crowding. No claim that prior comparative segmentation work is absent.
+
+II. Related Work — PASS
+All six existing research papers retained. Four themes: U-Net; generalization and
+metrics; YOLO accuracy/speed; crowding/errors. Separate closing position paragraph.
+Each discusses contribution/finding/project distinction. Sequential citations.
+Principal numbers and bibliography verified from publisher/author-accessible records.
+ASF-YOLO is mask mAP50=0.887; AKB-YOLO mask mAP50=95%, 38 FPS. Neither is a direct
+numerical baseline for this project. See citation_verification.txt.
+
+III. Data — PASS
+Names, access URLs, CC0 licenses, archive formats, instance counts, pooled foreground
+percentages, split procedure/manifest, earlier internal-test exposure, validation-only
+selection/calibration, final-test use, preprocessing policies, and duplicate-check
+limitations documented. External row added. Reused external label IDs corrected:
+two images, 49 extra regions, total7,813, identical foreground. No images excluded
+based on model performance. Patient/specimen independence is not asserted.
+
+IV. Method — PASS; simple-baseline interpretation AUTHOR CHECK
+Input/output task; U-Net channels, convolutions, pooling, skip connections, parameters,
+BCE/Dice; watershed and CC; YOLO/native objective/pretraining/Ultralytics reuse;
+native-size output restoration. Figure1 covers both model branches and metrics.
+CC isolates watershed using identical predictions; it does not isolate deep learning
+against a classical segmentation method. Instructor interpretation remains a rubric
+question, disclosed in manual_verification.txt rather than called fully compliant.
+
+V. Experimental Setup — PASS
+Original/controlled optimizers, LR schedules, batches, epochs, regularization,
+augmentation, checkpoint selection, early-stopping status, validation calibration,
+search ranges, three seeds, hardware, and per-run wall times documented.
+Metric rationale/definitions align with code, including pooled versus mean-image
+F1, IoU≥.50 one-to-one matching, DSB mAP, and overlap-based merge/split criteria.
+Count MAE defined. Equivalent external timing prioritized; earlier heatmap timing
+explicit. Fixed epochs are not equal convergence or optimal model selection.
+
+VI. Results — PASS
+One subsection per RQ; each begins with an explicit answer. Numerical/graphical
+evidence and mean±sample SD over all seeds. Original stage-two scores unchanged.
+Corrected external metrics use the same archived model predictions. FNR is reported
+as a missed fraction; merges/image is not interpreted as a causal per-nucleus risk.
+Negative results, severe false positives, and different metric rankings remain.
+
+VI-D. Ablation / Error Analysis — PASS
+Same U-Net predictions/threshold/area used for CC/WS, preserving foreground support.
+Merge/split/precision/recall/F1 tradeoff explained. External improvement and stage-two
+F1 decrease both reported. Representative Figure5 retained. Figure6 uses a previously
+selected diagnostic image and corrected target annotation, with explicit deterministic
+ROI/target selection and no new inference; not described as representative.
+
+VII. Discussion / Limitations — PASS
+Dataset/initialization/input/training differences; no single-factor causal inference;
+native objectives/representations/decoders; possible overfitting; three-seed limits;
+imaging variation; specimen uncertainty; count/density distinction; metric weighting.
+Future work specifies individual-factor studies and fresh held-out evaluation data.
+No statistical significance or universal superiority is claimed.
+
+VIII. Conclusion — PASS
+One paragraph opens with the problem, answers all RQs, integrates both configurations
+and cohorts, and states application-dependent suitability. No new result is introduced.
+
+Team Contributions — original statements preserved; specificity AUTHOR CHECK
+No unverified tasks assigned. Human authors must confirm their own responsibilities.
+
+AI Use Statement — PASS disclosure; separate course policy AUTHOR CHECK
+Names Codex/ChatGPT, code/debugging/experiments/verification/report revisions, and
+author responsibility. Does not conceal AI execution of supplementary training.
+
+Code / Data Availability — PASS local-documentation accuracy; public package AUTHOR CHECK
+URL matches Git remote; source/access, seeds, archived versions, split/config/result
+paths, supplementary files, and exact archived-table commands checked. Training and
+evaluation workflows referenced separately. Corrected table regeneration was executed
+from CSVs only in a new /tmp directory and matched corrected means/sample SD.
+Data/weights and local supplementary changes are not falsely promised on GitHub.
+
+References / figures / tables — PASS
+Six research papers and four dataset/software references retained; numbered1–10 in
+first-use order. Tables I–V (IIa/b) and figures1–6 are referenced. References include
+authors, venue/year and DOI where applicable. Every rendered page inspected.
+
+Submission status — AUTHOR VERIFICATION REQUIRED
+Formatting and verified reporting corrections are implemented. The baseline rubric,
+separate AI/page policy, author contributions, and public-sharing package still require
+author/instructor confirmation. Do not interpret the filename as unconditional
+certification of full submission readiness. No new model experiments are recommended.

@@ -1,0 +1,86 @@
+COMPLETED U-NET IMPROVEMENT STUDIES -- REPRODUCTION AND INTERPRETATION
+
+All development comparisons use the same 536 training / 67 validation image
+IDs and seeds 42,43,44. The original 67-image exposed internal subset remains
+excluded from these studies. Checkpoints and per-image outputs are in outputs/
+(ignored by Git); protocols, per-seed summaries and figures are in experiments/
+and results/. Training data must be available in data/stage1_train.
+
+MAIN FINDINGS
+- Longer training and a wider classic U-Net improved validation performance.
+- Resolution 256/512, rotations and reduced weight decay did not satisfy the
+  declared instance-F1 selection rule in the first sequential sweep.
+- The selected classic U-Net has 3,034,141 parameters, base_channels=20, 128-pixel
+  input, 40 training epochs, batch 8, AdamW LR 0.001, weight decay 0.01, flips,
+  and validation-selected scikit-image watershed. No pretrained weights.
+- A MobileNetV3-small U-Net was tested with random and ImageNet initialization
+  at common 256-pixel input. Both variants use the same encoder/decoder and
+  ImageNet RGB normalization. The paired comparison isolates initialization.
+- The pretrained branch improved validation Dice. A Dice-oriented alternative
+  was retained when mean validation F1 was within 0.005 of the primary model.
+  It was selected only on validation, before final test inference. It did not
+  outperform the classic model's official-test Dice or instance F1.
+- Watershed reduces merges, but may introduce splits and reduce DSB mAP.
+  Connected components versus watershed is retained as an explicit ablation;
+  in the pretrained recipe, connected components had higher official-test F1.
+- Both U-Net variants still predict semantic foreground and use heuristic
+  instance separation. This study does not establish the achievable performance
+  of U-Net trained with explicit instance-boundary or distance-map targets.
+
+FULL SEQUENCE (project root, activated environment)
+1. Original three-seed baselines, if not already present:
+   python run_experiments.py --data-dir data/stage1_train --device 1
+2. Duration-only study, five versus twenty epochs:
+   python run_unet_duration_experiment.py
+3. Sequential resolution, width, augmentation, decay, duration and watershed:
+   python run_unet_improvements.py
+4. Compare standard watershed with the same weights/markers:
+   python run_unet_postprocessing.py --source-manifest results/unet_improvements/selected_model.json --output-dir outputs/unet_backend_standard --results-dir results/unet_backend_standard --backend-only
+5. Common-resolution classic/random-encoder/pretrained-encoder comparison:
+   python run_unet_transfer_experiment.py
+6. Refine postprocessing for the selected instance-F1 model:
+   python run_unet_postprocessing.py --source-manifest results/unet_encoder_study/selected_model.json
+7. Refine the pretrained alternative's postprocessing separately:
+   python freeze_unet_selection.py --phase pretrained_candidate
+   python run_unet_postprocessing.py --source-manifest results/unet_pretrained_candidate.json --output-dir outputs/unet_pretrained_postprocessing --results-dir results/unet_pretrained_postprocessing
+8. Freeze the primary and Dice-oriented selections before final testing:
+   python freeze_unet_selection.py --phase final_selection
+9. Final official-test evaluation and YOLO rebenchmark, after freezing:
+   python run_unet_final_comparison.py --evaluate-official-test
+   python run_unet_final_comparison.py --selected-manifest results/unet_dice_selected/selected_model.json --output-dir outputs/unet_pretrained_final_comparison --results-dir results/unet_pretrained_final_comparison --evaluate-official-test
+10. Regenerate reports from saved evidence (no new model inference):
+   python summarize_unet_improvement_studies.py
+
+Without --evaluate-official-test, run_unet_final_comparison.py freezes the
+selection and exits. Frozen manifests refuse changed weights or settings.
+Completed runs are reused; incomplete runs stop for inspection. Use separate
+output directories for changed protocols instead of overwriting evidence.
+CUDA training is seeded but not promised bit-for-bit deterministic; exact
+historical results are preserved through checkpoint and artifact hashes.
+
+TEST HISTORY AND LIMITATIONS
+The 65-image official test set (4,152 nuclei) was first used for the original
+baseline, before these improvements. Improvements were selected only on
+validation, both final candidates were frozen before final inference, and no
+model choice was revised from those test results. Disclose the repeated final
+analysis. A pristine estimate after the full exploratory history would require
+another untouched dataset. Image disjointness is verified; patient/specimen-level
+independence is not established by the available metadata.
+
+YOLO retains pretrained COCO initialization, 640-pixel input and 100 epochs.
+U-Net recipes differ in size, input resolution and initialization source. Compare
+practical accuracy/speed pipelines rather than attributing the whole difference
+to architecture alone. Validation selection involved multiple trials; report
+negative results and distinguish validation scores from official-test scores.
+
+CURRENT REPORT ARTIFACTS
+results/unet_improvement_summary/ -- combined table, figures, ablation table.
+results/unet_final_comparison/ -- selected classic U-Net versus YOLO.
+results/unet_pretrained_final_comparison/ -- frozen pretrained alternative.
+results/unet_final_selection.json -- timestamped pre-test selections and hashes.
+results/unet_improvements/ -- all first-sweep accepted and rejected trials.
+results/unet_encoder_study/ -- paired encoder results, fixed and calibrated.
+results/unet_postprocessing/ and results/unet_pretrained_postprocessing/ -- refinements.
+
+The Word report template itself is unchanged; insert these measured results
+and finish the report's writing, references, contributions and AI-use statement.

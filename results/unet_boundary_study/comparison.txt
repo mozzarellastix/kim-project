@@ -1,0 +1,43 @@
+BOUNDARY-WEIGHTED U-NET: VALIDATION ONLY
+536 train / 67 validation; 40 epochs; three seeds 42,43,44; sample std.
+Same architecture, augmentations, optimizer, scheduler and fixed per-seed watershed.
+Baseline checkpoints reused; both weighted candidates trained independently from scratch.
+No test set was evaluated. These are exploratory development results.
+
+baseline
+  mean_fg_dice: 0.8538 +/- 0.0041
+  mean_fg_iou: 0.7579 +/- 0.0045
+  f1: 0.6252 +/- 0.0034
+  precision: 0.6640 +/- 0.0106
+  recall: 0.5909 +/- 0.0048
+  global_fnr: 0.4091 +/- 0.0048
+  mean_average_precision: 0.3099 +/- 0.0016
+  mean_merge_errors: 4.4478 +/- 0.0517
+  mean_split_errors: 4.4726 +/- 0.1596
+boundary_w5_sigma2
+  mean_fg_dice: 0.8528 +/- 0.0054
+  mean_fg_iou: 0.7563 +/- 0.0069
+  f1: 0.6268 +/- 0.0016
+  precision: 0.6585 +/- 0.0016
+  recall: 0.5980 +/- 0.0028
+  global_fnr: 0.4020 +/- 0.0028
+  mean_average_precision: 0.3066 +/- 0.0040
+  mean_merge_errors: 4.0547 +/- 0.3539
+  mean_split_errors: 4.7114 +/- 0.1866
+  Paired F1 change: +0.0015 +/- 0.0045; qualifies=False
+boundary_w10_sigma2
+  mean_fg_dice: 0.8500 +/- 0.0033
+  mean_fg_iou: 0.7531 +/- 0.0037
+  f1: 0.6258 +/- 0.0022
+  precision: 0.6529 +/- 0.0042
+  recall: 0.6010 +/- 0.0066
+  global_fnr: 0.3990 +/- 0.0066
+  mean_average_precision: 0.3073 +/- 0.0010
+  mean_merge_errors: 3.7761 +/- 0.5695
+  mean_split_errors: 4.9055 +/- 0.3729
+  Paired F1 change: +0.0006 +/- 0.0030; qualifies=False
+
+Preferred validation recipe: baseline
+Existing final-test models/results remain unchanged.
+Frozen postprocessing isolates training effects; candidate-specific calibration was not attempted.
+Integrity verified for 72 previous evidence files.

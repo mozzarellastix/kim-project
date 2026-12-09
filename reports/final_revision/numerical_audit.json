@@ -1,0 +1,484 @@
+{
+  "method_seed_csvs": [
+    {
+      "cohort": "stage2",
+      "recipe": "original",
+      "method": "watershed",
+      "seed": 42,
+      "images": 106
+    },
+    {
+      "cohort": "stage2",
+      "recipe": "original",
+      "method": "connected_components",
+      "seed": 42,
+      "images": 106
+    },
+    {
+      "cohort": "stage2",
+      "recipe": "original",
+      "method": "yolo",
+      "seed": 42,
+      "images": 106
+    },
+    {
+      "cohort": "stage2",
+      "recipe": "original",
+      "method": "watershed",
+      "seed": 43,
+      "images": 106
+    },
+    {
+      "cohort": "stage2",
+      "recipe": "original",
+      "method": "connected_components",
+      "seed": 43,
+      "images": 106
+    },
+    {
+      "cohort": "stage2",
+      "recipe": "original",
+      "method": "yolo",
+      "seed": 43,
+      "images": 106
+    },
+    {
+      "cohort": "stage2",
+      "recipe": "original",
+      "method": "watershed",
+      "seed": 44,
+      "images": 106
+    },
+    {
+      "cohort": "stage2",
+      "recipe": "original",
+      "method": "connected_components",
+      "seed": 44,
+      "images": 106
+    },
+    {
+      "cohort": "stage2",
+      "recipe": "original",
+      "method": "yolo",
+      "seed": 44,
+      "images": 106
+    },
+    {
+      "cohort": "external",
+      "recipe": "original",
+      "method": "watershed",
+      "seed": 42,
+      "images": 79
+    },
+    {
+      "cohort": "external",
+      "recipe": "original",
+      "method": "connected_components",
+      "seed": 42,
+      "images": 79
+    },
+    {
+      "cohort": "external",
+      "recipe": "original",
+      "method": "yolo",
+      "seed": 42,
+      "images": 79
+    },
+    {
+      "cohort": "external",
+      "recipe": "original",
+      "method": "watershed",
+      "seed": 43,
+      "images": 79
+    },
+    {
+      "cohort": "external",
+      "recipe": "original",
+      "method": "connected_components",
+      "seed": 43,
+      "images": 79
+    },
+    {
+      "cohort": "external",
+      "recipe": "original",
+      "method": "yolo",
+      "seed": 43,
+      "images": 79
+    },
+    {
+      "cohort": "external",
+      "recipe": "original",
+      "method": "watershed",
+      "seed": 44,
+      "images": 79
+    },
+    {
+      "cohort": "external",
+      "recipe": "original",
+      "method": "connected_components",
+      "seed": 44,
+      "images": 79
+    },
+    {
+      "cohort": "external",
+      "recipe": "original",
+      "method": "yolo",
+      "seed": 44,
+      "images": 79
+    },
+    {
+      "cohort": "external",
+      "recipe": "controlled",
+      "method": "watershed",
+      "seed": 42,
+      "images": 79
+    },
+    {
+      "cohort": "external",
+      "recipe": "controlled",
+      "method": "connected_components",
+      "seed": 42,
+      "images": 79
+    },
+    {
+      "cohort": "external",
+      "recipe": "controlled",
+      "method": "yolo",
+      "seed": 42,
+      "images": 79
+    },
+    {
+      "cohort": "external",
+      "recipe": "controlled",
+      "method": "watershed",
+      "seed": 43,
+      "images": 79
+    },
+    {
+      "cohort": "external",
+      "recipe": "controlled",
+      "method": "connected_components",
+      "seed": 43,
+      "images": 79
+    },
+    {
+      "cohort": "external",
+      "recipe": "controlled",
+      "method": "yolo",
+      "seed": 43,
+      "images": 79
+    },
+    {
+      "cohort": "external",
+      "recipe": "controlled",
+      "method": "watershed",
+      "seed": 44,
+      "images": 79
+    },
+    {
+      "cohort": "external",
+      "recipe": "controlled",
+      "method": "connected_components",
+      "seed": 44,
+      "images": 79
+    },
+    {
+      "cohort": "external",
+      "recipe": "controlled",
+      "method": "yolo",
+      "seed": 44,
+      "images": 79
+    }
+  ],
+  "verified_per_image_rows": 2376,
+  "aggregate_means_and_sample_stds_agree": true,
+  "saved_prediction_metric_spotchecks": [
+    {
+      "recipe": "original",
+      "method": "watershed",
+      "image_id": "kromp_Ganglioneuroblastoma_10",
+      "metrics_agree": true
+    },
+    {
+      "recipe": "original",
+      "method": "watershed",
+      "image_id": "kromp_Ganglioneuroblastoma_7",
+      "metrics_agree": true
+    },
+    {
+      "recipe": "original",
+      "method": "watershed",
+      "image_id": "kromp_Ganglioneuroblastoma_9",
+      "metrics_agree": true
+    },
+    {
+      "recipe": "original",
+      "method": "watershed",
+      "image_id": "kromp_Neuroblastoma_12",
+      "metrics_agree": true
+    },
+    {
+      "recipe": "original",
+      "method": "watershed",
+      "image_id": "kromp_otherspecimen_3",
+      "metrics_agree": true
+    },
+    {
+      "recipe": "original",
+      "method": "connected_components",
+      "image_id": "kromp_Ganglioneuroblastoma_10",
+      "metrics_agree": true
+    },
+    {
+      "recipe": "original",
+      "method": "connected_components",
+      "image_id": "kromp_Ganglioneuroblastoma_7",
+      "metrics_agree": true
+    },
+    {
+      "recipe": "original",
+      "method": "connected_components",
+      "image_id": "kromp_Ganglioneuroblastoma_9",
+      "metrics_agree": true
+    },
+    {
+      "recipe": "original",
+      "method": "connected_components",
+      "image_id": "kromp_Neuroblastoma_12",
+      "metrics_agree": true
+    },
+    {
+      "recipe": "original",
+      "method": "connected_components",
+      "image_id": "kromp_otherspecimen_3",
+      "metrics_agree": true
+    },
+    {
+      "recipe": "original",
+      "method": "yolo",
+      "image_id": "kromp_Ganglioneuroblastoma_10",
+      "metrics_agree": true
+    },
+    {
+      "recipe": "original",
+      "method": "yolo",
+      "image_id": "kromp_Ganglioneuroblastoma_7",
+      "metrics_agree": true
+    },
+    {
+      "recipe": "original",
+      "method": "yolo",
+      "image_id": "kromp_Ganglioneuroblastoma_9",
+      "metrics_agree": true
+    },
+    {
+      "recipe": "original",
+      "method": "yolo",
+      "image_id": "kromp_Neuroblastoma_12",
+      "metrics_agree": true
+    },
+    {
+      "recipe": "original",
+      "method": "yolo",
+      "image_id": "kromp_otherspecimen_3",
+      "metrics_agree": true
+    },
+    {
+      "recipe": "controlled",
+      "method": "watershed",
+      "image_id": "kromp_Ganglioneuroblastoma_10",
+      "metrics_agree": true
+    },
+    {
+      "recipe": "controlled",
+      "method": "watershed",
+      "image_id": "kromp_Ganglioneuroblastoma_7",
+      "metrics_agree": true
+    },
+    {
+      "recipe": "controlled",
+      "method": "watershed",
+      "image_id": "kromp_Ganglioneuroblastoma_9",
+      "metrics_agree": true
+    },
+    {
+      "recipe": "controlled",
+      "method": "watershed",
+      "image_id": "kromp_Neuroblastoma_12",
+      "metrics_agree": true
+    },
+    {
+      "recipe": "controlled",
+      "method": "watershed",
+      "image_id": "kromp_otherspecimen_3",
+      "metrics_agree": true
+    },
+    {
+      "recipe": "controlled",
+      "method": "connected_components",
+      "image_id": "kromp_Ganglioneuroblastoma_10",
+      "metrics_agree": true
+    },
+    {
+      "recipe": "controlled",
+      "method": "connected_components",
+      "image_id": "kromp_Ganglioneuroblastoma_7",
+      "metrics_agree": true
+    },
+    {
+      "recipe": "controlled",
+      "method": "connected_components",
+      "image_id": "kromp_Ganglioneuroblastoma_9",
+      "metrics_agree": true
+    },
+    {
+      "recipe": "controlled",
+      "method": "connected_components",
+      "image_id": "kromp_Neuroblastoma_12",
+      "metrics_agree": true
+    },
+    {
+      "recipe": "controlled",
+      "method": "connected_components",
+      "image_id": "kromp_otherspecimen_3",
+      "metrics_agree": true
+    },
+    {
+      "recipe": "controlled",
+      "method": "yolo",
+      "image_id": "kromp_Ganglioneuroblastoma_10",
+      "metrics_agree": true
+    },
+    {
+      "recipe": "controlled",
+      "method": "yolo",
+      "image_id": "kromp_Ganglioneuroblastoma_7",
+      "metrics_agree": true
+    },
+    {
+      "recipe": "controlled",
+      "method": "yolo",
+      "image_id": "kromp_Ganglioneuroblastoma_9",
+      "metrics_agree": true
+    },
+    {
+      "recipe": "controlled",
+      "method": "yolo",
+      "image_id": "kromp_Neuroblastoma_12",
+      "metrics_agree": true
+    },
+    {
+      "recipe": "controlled",
+      "method": "yolo",
+      "image_id": "kromp_otherspecimen_3",
+      "metrics_agree": true
+    }
+  ],
+  "spotcheck_limit": "All five existing qualitative-manifest images, all six pipelines, seed42; no new inference.",
+  "all_external_prediction_counts_verified": true,
+  "controlled_curves": [
+    {
+      "seed": 42,
+      "values": {
+        "train_dice": {
+          "epochs61_80": 0.9214336859201318,
+          "epochs81_100": 0.9255764683235937,
+          "change": 0.0041427824034619976
+        },
+        "val_dice": {
+          "epochs61_80": 0.8941183567491929,
+          "epochs81_100": 0.8988074396083604,
+          "change": 0.0046890828591674705
+        },
+        "train/seg_loss": {
+          "epochs61_80": 1.3663355,
+          "epochs81_100": 1.216567,
+          "change": -0.14976849999999997
+        },
+        "val/seg_loss": {
+          "epochs61_80": 2.5780255,
+          "epochs81_100": 2.7873545,
+          "change": 0.20932900000000032
+        },
+        "metrics/mAP50-95(M)": {
+          "epochs61_80": 0.1808005,
+          "epochs81_100": 0.180775,
+          "change": -2.5500000000011624e-05
+        }
+      }
+    },
+    {
+      "seed": 43,
+      "values": {
+        "train_dice": {
+          "epochs61_80": 0.9193810300595725,
+          "epochs81_100": 0.9233372506810658,
+          "change": 0.003956220621493256
+        },
+        "val_dice": {
+          "epochs61_80": 0.8886091577028161,
+          "epochs81_100": 0.8930353382185324,
+          "change": 0.004426180515716305
+        },
+        "train/seg_loss": {
+          "epochs61_80": 1.4045670000000001,
+          "epochs81_100": 1.2692635,
+          "change": -0.13530350000000002
+        },
+        "val/seg_loss": {
+          "epochs61_80": 2.4669165,
+          "epochs81_100": 2.6282245,
+          "change": 0.161308
+        },
+        "metrics/mAP50-95(M)": {
+          "epochs61_80": 0.1790945,
+          "epochs81_100": 0.17801,
+          "change": -0.0010844999999999883
+        }
+      }
+    },
+    {
+      "seed": 44,
+      "values": {
+        "train_dice": {
+          "epochs61_80": 0.91864185871473,
+          "epochs81_100": 0.9226965774795902,
+          "change": 0.004054718764860188
+        },
+        "val_dice": {
+          "epochs61_80": 0.8905149685802745,
+          "epochs81_100": 0.8953468308519961,
+          "change": 0.00483186227172161
+        },
+        "train/seg_loss": {
+          "epochs61_80": 1.3488355,
+          "epochs81_100": 1.208624,
+          "change": -0.14021150000000016
+        },
+        "val/seg_loss": {
+          "epochs61_80": 2.603801,
+          "epochs81_100": 2.769462,
+          "change": 0.16566100000000006
+        },
+        "metrics/mAP50-95(M)": {
+          "epochs61_80": 0.1788855,
+          "epochs81_100": 0.182608,
+          "change": 0.0037224999999999897
+        }
+      }
+    }
+  ],
+  "speed_ratio_of_mean_medians": {
+    "original": 1.8229273596098166,
+    "controlled": 1.126811750117688
+  },
+  "dataset_counts": {
+    "train_images": 536,
+    "validation_images": 67,
+    "stage2_images": 106,
+    "stage2_nuclei": 3716,
+    "external_images": 79,
+    "external_nuclei": 7764
+  },
+  "no_model_development_or_inference_performed": true
+}

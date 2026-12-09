@@ -1,0 +1,42 @@
+{
+  "runs": [
+    {
+      "model": "unet",
+      "seed": 42,
+      "epochs": 40,
+      "checkpoint_hash_verified": true
+    },
+    {
+      "model": "unet",
+      "seed": 43,
+      "epochs": 40,
+      "checkpoint_hash_verified": true
+    },
+    {
+      "model": "unet",
+      "seed": 44,
+      "epochs": 40,
+      "checkpoint_hash_verified": true
+    },
+    {
+      "model": "yolo",
+      "seed": 42,
+      "epochs": 100,
+      "checkpoint_hash_verified": true
+    },
+    {
+      "model": "yolo",
+      "seed": 43,
+      "epochs": 100,
+      "checkpoint_hash_verified": true
+    },
+    {
+      "model": "yolo",
+      "seed": 44,
+      "epochs": 100,
+      "checkpoint_hash_verified": true
+    }
+  ],
+  "aggregate_statistics_verified": true,
+  "same_106_test_ids_verified": true
+}

@@ -1,0 +1,42 @@
+REMAINING AUTHOR / INSTRUCTOR VERIFICATION
+
+The revised files are not certified fully submission-ready while these items remain.
+
+1. SIMPLE-BASELINE RUBRIC INTERPRETATION
+The template asks for at least one simple baseline and gives a small CNN as one
+example. Compact U-Net is the smaller neural baseline relative to YOLO; connected
+components is the simpler instance-separation alternative using that same network.
+This is a reasonable comparative baseline, but CC does not measure the benefit of
+deep learning over a non-neural segmentation method. Confirm whether the instructor
+expects a separate classical baseline. This limitation is explicit in Method IV-B.
+No new experiment was run to resolve the rubric interpretation.
+
+2. COURSE AI POLICY / MAXIMUM PAGE LIMIT
+The supplied template requires AI disclosure and main text ending on page4 or later.
+It does not specify a maximum page limit or independently establish permission for
+every extent of AI-assisted experimentation and writing. Verify the syllabus/LMS or
+instructor policy. The report explicitly discloses Codex and ChatGPT assistance.
+
+3. INDIVIDUAL CONTRIBUTIONS
+The original Christian Saldana / Silvia Flores-Osuna statements were retained.
+Documentation did not establish sufficiently detailed human responsibility for each
+supplementary task to add assignments confidently. Each author should confirm the
+statements and be able to explain the complete project, as the template requires.
+
+4. SHARING / REPRODUCTION PACKAGE
+The configured Git remote matches the reported URL. Several supplementary files
+are currently local/untracked, and raw data/checkpoints are excluded from GitHub.
+Before promising public reproducibility, synchronize the intended code/artifacts
+and separately provide required data/weights. No upload, push, or publication was
+performed in this revision. The report describes the local archive honestly.
+
+5. REVIEW THE VERIFIED ANNOTATION CORRECTION
+The earlier external parser incorrectly combined separate same-label regions in
+two TIFF masks. Corrected targets total 7,813, matching the dataset paper. Existing
+predictions were rescored; corrected external instance/count/error results supersede
+the earlier 7,764-target scores. Original results remain preserved for traceability.
+Review the correction provenance and updated values before submission. The original
+stage-two values, foreground metrics, model settings, and timings remain unchanged.
+This is an implemented error correction, not an unresolved choice of a better model.
+
+No further training or test inference is required to complete these manual checks.

@@ -1,0 +1,296 @@
+NUCLEUS SEGMENTATION PROJECT: CRITICAL EXPERIMENTAL AUDIT
+Date: 2026-12-07. Scope: the existing final report and original frozen models.
+This audit predates the new controlled run. Its numbers describe the original
+128-pixel U-Net versus pretrained 640-pixel YOLO comparison, not new results.
+
+OVERALL ASSESSMENT
+The current study is defensible as a comparison of two selected segmentation
+pipelines, not evidence that one architecture is intrinsically superior.
+It is sufficient for a graduate course project after targeted revisions.
+Retraining was not required to substantiate its conditional pipeline claims.
+A controlled experiment is worthwhile if the objective is stronger attribution
+to architecture and native task objectives. The user subsequently requested it.
+
+Verified strengths: common train/validation/final-evaluation IDs; three
+independent training seeds per model; native-resolution common scoring;
+validation-selected U-Net settings; frozen checkpoint hashes before the
+recorded stage-two evaluation; a preserved negative watershed ablation.
+All nine method/seed per-image-to-summary comparisons agree. All six original
+final checkpoint hashes match the selection seal. All 40 pre-existing tests
+passed during this audit. Passing tests does not establish universal correctness.
+
+Review procedure: inspected paper, source, configurations, all six histories,
+checkpoint metadata, per-image CSVs, aggregate results, cached U-Net probability
+maps, selection seals, access ledger, and existing qualitative figures. Replayed
+the already-known YOLO failure at its original fixed settings, solely to check
+implementation behavior. Did not train, optimize, rewrite the paper, alter
+thresholds, discard cases, or overwrite any existing experimental result.
+Temporary audit calculations and plots were kept under /tmp/kim-review/.
+
+1. COMPARISON FAIRNESS
+Original U-Net: RGB square resizing to 128 x 128; scratch initialization;
+40 epochs, batch 8; AdamW LR .001, weight decay .01; plateau scheduler;
+horizontal and vertical flips .5 each; best validation foreground Dice.
+Original YOLOv8n-Seg: 640-pixel aspect-preserving resizing/padding; pretrained
+weights; 100 epochs, batch 32; AdamW resolved LR .002, weight decay .0005;
+linear schedule; color/geometric augmentation and mosaic; Ultralytics fitness.
+
+Different model-specific training recipes are legitimate in a practical
+comparison. Equal hyperparameters are not automatically fair or optimal.
+Resolution and pretraining prevent architecture-only attribution. Resolution
+is particularly important for both accuracy and speed; unequal calibration
+is particularly important for pooled instance F1. There is no single ranking
+of concerns independent of the claim being made.
+Current paper mostly identifies the pipeline scope, but the phrase "controlled
+comparison" in Related Work overstates the existing controls. Say "comparison
+using shared partitions and evaluation metrics." Do not claim architecture
+superiority, equal compute, or equal tuning effort.
+
+2. TRAINING DURATION AND CONVERGENCE
+Inspected all three U-Net and all three YOLO histories, not just seed 42.
+U-Net selected epochs: 39, 31, 38. Best training-resolution validation Dice:
+.8695, .8704, .8713. These are at threshold .5 on the 128-pixel grid and are
+not directly the final native-resolution, calibrated foreground Dice scores.
+Mean validation Dice gains from epochs 21-30 to 31-40: .0048, .0009, .0152.
+Seed 44 continued improving appreciably late; full convergence is not proven.
+Training Dice stabilized near .90 with a moderate validation gap. These logs
+do not establish severe underfitting or a scientifically inadequate budget.
+
+YOLO saved checkpoint metrics match history epochs 65, 85, 89. The checkpoint
+epoch field itself was stripped. Selection used combined native box and mask
+fitness, not solely mask AP or project pooled F1. Training segmentation loss
+continued falling, while validation loss largely fluctuated around a plateau.
+Validation mask AP50-95 mean gains from epochs 61-80 to 81-100 were about
+.0045-.0063. Further training might help, but is not an established remedy for
+the observed domain-specific false detections. Avoid claiming complete
+convergence or that more epochs are necessary from these curves alone.
+
+Equal epochs, updates, compute, and convergence budgets answer different
+questions. Original U-Net used about 2,680 minibatches versus 1,700 for YOLO;
+YOLO gradient accumulation further changes optimizer-step counts. Equal epochs
+alone are not equal compute or equal updates. Include all-seed training curves
+and selected checkpoints; label each model's native objectives accurately.
+
+3. UNEQUAL POSTPROCESSING CALIBRATION
+U-Net selected watershed parameters over 45 validation candidates maximizing
+pooled instance F1. YOLO confidence .25 and NMS IoU .50 were prespecified fixed
+settings, not demonstrated validation optima. U-Net also received broader
+model-development effort. Therefore its F1 advantage is over YOLO at the fixed
+operating point, not necessarily an equally calibrated YOLO pipeline.
+Required: disclose this asymmetry. Strongly recommended: validation-only YOLO
+confidence/NMS calibration under the same objective and comparable search
+budget. No model training is necessary to investigate calibration. Never tune
+these settings on stage two or replace the primary metric after seeing scores.
+Confidence changes can suppress speckles; they cannot necessarily reconstruct
+whole nuclei absent from the emitted predictions.
+
+4. EXTREME YOLO FALSE POSITIVES
+Image 0682759f81d3e26c9cebc9973f297025bbdb07b419edf748d98bab84594bc2f1
+has three officially annotated nuclei. Original fixed-setting replay agreed
+exactly with saved per-image metrics:
+  Seed 42: 690 nonempty predictions, TP 0, FP 690, FN 3.
+  Seed 43: 981 nonempty predictions, TP 0, FP 981, FN 3.
+  Seed 44: 852 nonempty predictions, TP 0, FP 852, FN 3.
+Seed-43 mask areas: 1-41 native pixels, median 15. Maximum target IoU about
+.0024. Retained confidences about .339-.595, satisfying the .25 threshold.
+The model segmented tiny texture speckles rather than three whole nuclei.
+
+Independent official RLE reconstruction agreed with the three saved masks.
+Native dense mask reconstruction agreed pixel-for-pixel with Ultralytics'
+box-local reconstruction after empty masks were removed. The 981 count is
+not caused by empty-mask padding, confidence parsing, resize misalignment,
+or an instance-count aggregation error. NMS produced 1,000 candidates and
+19 empty masks were removed. This is a verified failure of this model recipe
+on this image, not evidence of a general defect in the YOLO architecture.
+
+Across seeds, the 16 images with <=4 targets account for 87.5%-88.4% of YOLO's
+false positives. This single image contributes 13.3% of seed-43 false positives.
+Keep all valid images. Their influence on pooled F1 is mathematically correct;
+explain it instead of removing outliers or switching metrics retrospectively.
+
+5. ANNOTATION CONVERSION AND EVALUATION CODE
+YOLO polygons use the largest external contour and omit <3-point contours.
+Training: 22,843 original masks -> 22,830 polygons (13 omitted).
+Validation: 3,348 masks -> 3,347 polygons (1 omitted).
+Generated labels are identical across seeds, with valid class IDs and normalized
+coordinates. In a 1,324-instance sample, median reconstructed pixel IoU was
+1.0; minimum .871. This conversion is reasonable, not perfectly lossless,
+and does not explain the catastrophic stage-two prediction pattern.
+
+Foreground Dice/IoU, pooled precision/recall/F1, FNR, and the stated DSB-style
+score implement their documented formulas. Hungarian assignment prioritizes
+threshold-valid one-to-one matches. DSB-style mAP averages TP/(TP+FP+FN) over
+IoU .50-.95 and then over images; it is not COCO AP or built-in YOLO mask AP.
+Merge/split counts implement the stated overlap heuristics; they are not an
+exhaustive or necessarily mutually exclusive biological error taxonomy.
+
+Mean +/- sample SD across three seeds is computed correctly (denominator n-1).
+It describes training-seed variation on this cohort, not population uncertainty
+across laboratories/specimens. No unsupported explicit significance claim was
+found. Use descriptive language, not "significantly better" without analysis.
+
+6. METRIC WEIGHTING AND COUNT ACCURACY
+Original stage-two scores (mean +/- sample SD across three seeds):
+  Pooled F1: U-Net+watershed .5988 +/-.0141; YOLO .4414 +/-.0544.
+  Mean-image F1: U-Net+watershed .6239 +/-.0120; YOLO .7504 +/-.0182.
+The ranking changes with image weighting versus detection pooling. Report both
+while preserving the original primary metric and explaining the distinction.
+
+Post-hoc count MAE derived solely from existing CSV counts, nuclei/image:
+  U-Net+connected components: 12.15 +/- 1.15.
+  U-Net+watershed:             8.68 +/- 1.20.
+  YOLOv8n-Seg:               57.82 +/- 13.02.
+These are new descriptive calculations, not new training or configuration
+selection. MAE strengthens the counting motivation, but should accompany
+instance metrics because errors can cancel in the predicted count.
+
+7. RESOLUTION, RESIZING POLICY, AND SPEED
+The nominal resolutions differ fivefold per axis. U-Net uses a PIL bilinear
+square warp, while YOLO preserves aspect ratio and pads. Thus both available
+detail and geometry differ, affecting accuracy and workload.
+Recorded latency ratio: 16.7674 / 6.9354 = about 2.42. It is arithmetically
+correct for the implemented pipelines. Both used the RTX 3060, batch one,
+warmup/synchronization, image I/O and processing; annotation loading/scoring
+were excluded. However, YOLO timing includes a visualization confidence heatmap
+and box extraction, while U-Net also includes instance-stack construction.
+U-Net times inference and postprocessing separately before summing them.
+These are implementation-level timings, not optimized deployment comparisons.
+Reciprocal median latency is not measured sustained throughput.
+
+Required wording: "The implemented U-Net pipeline had approximately 2.42x
+lower batch-one median latency under the selected preprocessing, resolution,
+and postprocessing settings." Do not attribute it to architecture alone.
+Matched-resolution training would test how much the accuracy/speed tradeoff
+depends on image detail. Merely changing inference size would introduce a
+training/inference mismatch and is not an equivalent controlled experiment.
+
+For a matched-input run, specify BOTH size and policy: PIL RGB conversion,
+bilinear resize to a common square grid, network values in [0,1]. Restore
+predicted instance masks/labels to native dimensions by nearest-neighbor
+interpolation. Preserve native annotations for scoring. Prevent YOLO's
+rectangular validation batching from adding a different validation input shape.
+
+8. NUCLEUS COUNT VERSUS SPATIAL CROWDING
+Current grouping measures annotated nuclei/image, not spatial crowding.
+Low-count median image area is 360,880 pixels; high-count median is 129,600.
+Area-normalized density ranges overlap. Count, field size, imaging condition,
+and packing are mixed. More merges/image can also reflect more opportunities
+for merging rather than greater risk per nucleus.
+Minimum revision: use "nucleus count" in title/RQ3 and describe association,
+not a causal effect of crowding. Suggested RQ3: "How do missed and merged
+nuclei vary between low- and high-nucleus-count images?" Area-normalized
+density is a useful secondary analysis. Nearest-neighbor distances or touching
+fractions are optional unless a stronger spatial-crowding claim is retained.
+
+9. WATERSHED ABLATION
+Across all 106 images and all three seeds, cached U-Net probabilities yield
+identical foreground support for connected components and watershed at their
+shared threshold/minimum area. The ablation isolates partitioning, not a new
+network or changed foreground prediction.
+Merges/image decrease 4.000 -> 2.541; splits increase .252 -> 3.899;
+pooled F1 decreases .6194 -> .5988. Multiple distance peaks can subdivide one
+irregular nucleus, plausibly explaining over-segmentation. Show examples.
+Retain watershed as the pre-test primary pipeline and connected components
+as the ablation. Do not retrospectively switch based on test F1. The new
+count-MAE calculation is additional interpretation, not the original selection
+justification. Preserve the negative finding.
+
+10. QUALITATIVE RESULTS
+Existing U-Net and YOLO example generators select the highest-F1 case among
+12 candidates near each count quantile. They are success-biased examples,
+not representative samples. Label them accordingly or replace the selection.
+A shared figure should use one predetermined seed and identical IDs for all
+methods: original image, ground truth, CC, watershed, YOLO. Choose quantile
+examples by a deterministic rule without scores; add explicitly labeled
+worst-FP and split-error diagnostic cases. Print IDs/counts and selection rule.
+The paper currently lacks such a shared qualitative comparison. Cached U-Net
+maps exist, but full reusable YOLO test-mask arrays were not found; fixed-setting
+diagnostic inference may be needed, without any optimization or new-test claim.
+
+11. TEST INTEGRITY
+The selection seal precedes the first recorded stage-two evaluation, and
+checkpoint hashes agree. The access ledger records completion on 2026-12-04.
+Use: "settings were frozen before the first recorded stage-two evaluation."
+The existing 106-image test is now examined, including in this audit. It must
+not guide new hyperparameters/checkpoint/epoch decisions while being described
+as unseen. The old 67-image internal set also had prior validation exposure;
+the 65-image official stage-one test was repeatedly evaluated in development.
+Neither can be relabeled a fresh final test.
+Post-hoc error analysis, aggregate verification, descriptive metrics and
+fixed-setting debugging are legitimate. New optimization requires a new
+independent confirmatory test. Exact duplicate checks do not prove specimen
+independence or exclude every transformed duplicate.
+
+12. PAPER QUALITY AND CONTRIBUTION
+The introduction motivates overlap versus instance recovery, but should frame
+the gap as evaluating these compact implementations within this project's
+constraints, not the absence of prior comparative research. Related work is
+relevant and appropriately avoids numerical comparison with other protocols.
+RQ1/RQ2 are answered conditionally; RQ3 is answered as a count-group association.
+Equations and numerical tables agree with inspected code/evidence. Preserve
+the authors' wording and contributions; use targeted edits rather than a full
+rewrite. A novel architecture is unnecessary for a meaningful course study.
+
+PRIORITIZED RECOMMENDATIONS
+Required before submitting the existing paper:
+1. Keep pipeline-level claims throughout, including the "controlled" wording.
+2. Explicitly disclose unequal tuning/calibration and native selection criteria.
+3. Rename/narrow spatial-crowding claims to annotated nucleus-count analysis.
+4. Qualify resolution-dependent speed and visualization/representation overhead.
+5. Preserve consumed-test status, all valid cases and negative ablation results.
+
+Strongly recommended:
+All-seed training curves; transparent shared qualitative examples; both pooled
+and mean-image F1; count MAE as secondary/post-hoc; validation-only YOLO
+calibration if time permits. None requires retraining the original models.
+
+Optional:
+Area-normalized density, normalized merge rates, a compact configuration table,
+dataset-sampling uncertainty with justified independence assumptions, and a
+deployment-oriented timing benchmark excluding visualization work.
+
+Future research:
+Matched-resolution/shared-budget experiments, initialization controls, new
+external validation, and explicit boundary/distance-map U-Net objectives.
+
+MINIMAL EXPERIMENTAL PLAN BEFORE THE USER REQUESTED A CONTROLLED RUN
+Keep all six checkpoints fixed, prespecify a modest confidence/NMS grid, select
+on validation pooled F1 over all three seeds, and label the analysis exploratory.
+Preserve original final results. A replacement calibrated final comparison
+needs an independently reserved test set. Do not retrain just to seek better
+numbers. The later user instruction authorizes a separate controlled study;
+its protocol is experiments/MATCHED_RESOLUTION_PROTOCOL.txt and should not be
+confused with evidence that the earlier experiment was invalid.
+
+COURSE VERSUS PUBLICATION
+Graduate course: sufficient after targeted reporting corrections.
+Peer-reviewed conference: currently limited by asymmetric development effort,
+one benchmark, limited external evidence and a narrow comparative contribution.
+A publication can be comparative without a new architecture, but needs a sharper
+empirical question and stronger controls or independent validation.
+
+EVIDENCE POINTERS (relative to repository root)
+reports/project_report.docx and reports/project_report.pdf
+src/unet/train.py: training, optimizer, scheduler, checkpoint selection
+src/unet/data.py: RGB conversion, resize, masks and augmentation
+src/unet/evaluate_watershed.py: timing, 45-candidate search, ablation, examples
+src/unet/watershed.py: component filtering, markers and instance partitioning
+src/yoloseg/train.py: original training delegation and saved resolved arguments
+src/yoloseg/data.py: polygon conversion and ground-truth loading
+src/yoloseg/evaluate.py: fixed inference settings, masks, timing, example selection
+src/yoloseg/metrics.py: overlap, matching, aggregation, merge/split definitions
+src/report_results.py: seed statistics and provenance checks
+prepare_external_test.py and prepare_pristine_stage2.py: RLE/source auditing
+outputs/unet_improvements/epochs40/seed_{42,43,44}/history.csv
+outputs/three_seed/yolo/seed_{42,43,44}/train_run/results.csv
+outputs/pristine_stage2/{unet,yolo}/seed_{42,43,44}/external_test/
+results/pristine_stage2/{main_results.txt,seed_summary.json,selection_seal.json}
+experiments/pristine_stage2_test_access.json
+experiments/{PRISTINE_STAGE2_PROTOCOL,UNET_IMPROVEMENT_REPRODUCTION}.txt
+
+EXTERNAL METHODOLOGICAL SOURCES
+Sivaprasad et al., Optimizer Benchmarking Needs to Account for Hyperparameter
+Tuning, ICML 2020: https://proceedings.mlr.press/v119/sivaprasad20a.html
+DSB evaluation: https://www.kaggle.com/c/data-science-bowl-2018/overview/evaluation
+Dataset: https://bbbc.broadinstitute.org/BBBC038
+Ultralytics input conventions: https://docs.ultralytics.com/modes/predict/

@@ -1,0 +1,115 @@
+UNET IMPLEMENTATION HANDOFF
+Date: 2026-11-23
+Working branch: unet-on-yoloseg (based on origin/yoloseg)
+
+Summary
+-------
+Integrated the existing compact U-Net and marker-controlled watershed work into
+the teammate's YOLOSeg branch, repaired the evaluator packaging, and aligned the
+U-Net evaluation output with the metrics used by YOLOSeg.
+
+Work completed
+--------------
+1. Created the unet-on-yoloseg branch from origin/yoloseg.
+2. Created a project-local .venv (Python 3.12) and installed all runtime and
+   test dependencies there. Added requirements-dev.txt for reproducible tests.
+3. Integrated the U-Net data loader, model, loss/metrics, training, prediction,
+   watershed, notebook, reference figures, and checked-in result tables from
+   origin/unet.
+4. Fixed a packaging error in origin/unet:
+   - evaluate_watershed.py and watershed.py had been placed at repository root,
+     even though they used package-relative imports and the README invoked
+     src.unet.evaluate_watershed.
+   - They now live under src/unet/, where both the documented module command and
+     relative imports work.
+   - Added evaluate_unet.py as a convenient top-level entry point.
+5. Extended U-Net evaluation to report metrics comparable to YOLOSeg:
+   - foreground Dice and IoU;
+   - instance precision, recall, F1, and FNR at IoU >= 0.50;
+   - instance results at relaxed IoU >= 0.30;
+   - DSB mean average precision at IoU 0.50:0.95;
+   - merge and split errors;
+   - 3-way density tertiles and a 2-way median-density split;
+   - parameter count, per-image inference/postprocessing timing, median total
+     time, and FPS.
+6. Added --refresh-cache to the U-Net evaluator so inference can be re-run and
+   timed instead of silently reusing cached probability maps. Cache length is
+   validated against the selected split.
+7. Updated evaluate_yoloseg.py with --unet-metrics. YOLO comparison plots now
+   use a measured U-Net watershed_metrics.json when present and retain the old
+   checked-in values only as a fallback for missing/legacy fields.
+8. Rewrote README.md with one combined setup, training, evaluation, and
+   comparison workflow for both models.
+9. Added .gitignore coverage for the local environment, data, checkpoints,
+   generated outputs, Python caches, and pytest caches.
+10. Added focused tests for watershed labeling, shared comparison metrics, and
+    loading measured U-Net results into the YOLO comparison.
+11. Corrected the old U-Net evaluator to score upsampled predictions against
+    native-resolution ground truth. The old 128 x 128 ground-truth resize had
+    silently dropped 126 tiny nuclei, so U-Net and YOLO were not initially
+    being scored against the same target population.
+12. Added an explicit YOLO evaluation --device option, trained YOLOv8n-Seg for
+    100 epochs, and evaluated both models on the identical 134 images and 6,618
+    native-resolution nuclei using the same RTX 3060.
+
+Verification performed inside .venv
+-----------------------------------
+- python -m pytest -q: 3 passed
+- python -m compileall -q src evaluate_unet.py evaluate_yoloseg.py: passed
+- python evaluate_unet.py --help: passed
+- python evaluate_yoloseg.py --help: passed
+- Full native-resolution 134-image U-Net evaluation: passed.
+- Full YOLOv8n-Seg 100-epoch training: passed in 14.1 minutes.
+- Full native-resolution 134-image YOLO evaluation: passed.
+- Both evaluators scored the same 6,618 ground-truth nuclei and generated JSON,
+  CSV, density analysis, qualitative examples, and comparison figures.
+
+Final native-resolution U-Net + watershed results:
+- foreground Dice / IoU: 0.821137 / 0.731653
+- instance precision / recall / F1: 0.658473 / 0.530221 / 0.587428
+- DSB mAP: 0.288904
+- global FNR: 0.469779
+- parameter count: 486,553
+
+Final native-resolution YOLOv8n-Seg results:
+- foreground Dice / IoU: 0.897333 / 0.820496
+- instance precision / recall / F1: 0.860759 / 0.822001 / 0.840934
+- DSB mAP: 0.549830
+- global FNR: 0.177999
+- parameter count: 3,385,123
+
+See MODEL_COMPARISON_RESULTS.txt for the complete comparison and limitations.
+
+A subsequent final test rerun retrained U-Net with the shared 536/67/67
+train/validation/test protocol, tuned watershed only on validation, and scored
+both models once on the 67-image test set. These images had appeared in earlier
+U-Net validation; see REPORT_TEMPLATE_AUDIT.txt for the exposure qualification
+and the template's unmet requirement for at least three training seeds. See
+FINAL_TEST_COMPARISON_RESULTS.txt; final-test instance F1 was 0.610214 for
+U-Net + watershed and 0.842022 for YOLOv8n-Seg.
+
+Not performed
+-------------
+- U-Net retraining was not repeated; the existing trained checkpoint was used
+  for end-to-end verification.
+- Nothing has been committed or pushed. Git author identity is not configured
+  in this checkout, and the user requested notification before any push.
+
+Commands
+--------
+Activate the environment:
+  source .venv/bin/activate
+
+Train U-Net:
+  python -m src.unet.train --epochs 5 --image-size 128 --base-channels 8 \
+    --batch-size 8 --output-dir outputs/unet_baseline_128
+
+Evaluate and tune U-Net:
+  python evaluate_unet.py --output-dir outputs/unet_baseline_128 --tune \
+    --refresh-cache
+
+Evaluate YOLO and use fresh measured U-Net results:
+  python evaluate_yoloseg.py \
+    --weights outputs/yolov8n_seg/train_run/weights/best.pt \
+    --eval-split unet_val_134 \
+    --unet-metrics outputs/unet_baseline_128/watershed_metrics.json

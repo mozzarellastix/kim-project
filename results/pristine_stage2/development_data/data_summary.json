@@ -1,0 +1,20 @@
+[
+  {
+    "split": "train",
+    "images": 536,
+    "mask_files": 22843,
+    "nonempty_instances": 22843,
+    "foreground_pixels": 10919921,
+    "total_pixels": 79583504,
+    "foreground_pixel_fraction": 0.13721337276126971
+  },
+  {
+    "split": "val",
+    "images": 67,
+    "mask_files": 3348,
+    "nonempty_instances": 3348,
+    "foreground_pixels": 1347093,
+    "total_pixels": 13276308,
+    "foreground_pixel_fraction": 0.10146593465592994
+  }
+]

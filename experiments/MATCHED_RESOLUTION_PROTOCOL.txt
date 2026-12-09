@@ -1,0 +1,117 @@
+SUPPLEMENTARY CONTROLLED COMPARISON -- 2026-12-07, before new training
+
+STATUS: User authorized resuming training after the scope summary.
+This protocol supersedes the initial resolution-only draft. The user expanded
+scope to address other controllable concerns from the audit, then specified
+that this is supplementary evidence within the ORIGINAL study.
+
+PAPER AND CONTRIBUTION BOUNDARIES
+Preserve the original title, all three research questions, overall structure,
+original experimental results, models, watershed ablation, figures, and both
+authors' contributions. Introduce no new research questions or research direction.
+Purpose: investigate whether findings on segmentation accuracy, computational
+efficiency and nucleus-level errors persist under standardized conditions.
+When ready, make small additions to existing Method, Experimental Setup,
+Results, Discussion and Conclusion sections. Do not replace the main comparison.
+Do not run the old report-building script to regenerate the paper wholesale.
+Original-study Word/PDF snapshots and hashes: ORIGINAL_STUDY_PRESERVATION.json.
+
+PRESERVATION AND OUTPUTS
+Keep prior checkpoints, result tables, figures, protocols and reports unchanged.
+New outputs: outputs/matched_resolution_256/; results/matched_resolution_256/.
+Freeze previous evidence hashes before training and verify them afterwards.
+Original default training/evaluation code paths remain available. Preserve all
+failure logs and negative results. Do not pick the best seed or rerun bad scores.
+
+SHARED CONDITIONS
+Use fixed 536 training / 67 validation IDs in experiments/shared_split.json.
+Seeds 42,43,44, independently trained. No old test is used for selection.
+Both networks start from scratch: classic U-Net with 20 base channels;
+YOLOv8n-Seg from YAML with pretrained=False. Keep native architectures/losses.
+Preserve its original classifier hidden width of 80 while adapting the final
+output to one class; all weights initialize randomly. This avoids the default
+fresh one-class YAML narrowing the classifier to 64. Exact parameter count:
+3,390,771, matching the original unfused nucleus model; no learned weights load.
+Both input pipelines: PIL RGB conversion; bilinear square resize to 256x256;
+values divided by 255. U-Net target masks: nearest-neighbor resize. YOLO:
+normalized polygons from original masks, exported square RGB images. Record
+contour omissions. Disable rectangular YOLO validation batching so its grid
+also stays exactly 256x256. Native representation/objective differences remain.
+Both: 100 epochs, batch 8, one optimizer update per minibatch, no early stopping.
+AdamW LR .001, betas (.9,.999), epsilon 1e-8. Weight decay .01 for ordinary
+weights, zero for biases and normalization weights. Linear LR factor
+max(1-epoch_index/100,0)*.99+.01, using epoch_index 0..99. No warmup. FP32.
+Clip gradient norm at 10. Horizontal/vertical flips independently at .5 each.
+Disable additional YOLO color/geometric/mosaic/mixup/copy-paste augmentation.
+No EMA averaging; YOLO validation EMA uses zero decay and final snapshot uses
+raw FP32 parameters. Deterministic operations requested where supported.
+Run sequentially on RTX3060. Record versions, optimizer, shapes and duration.
+This standardizes data exposure/update opportunities, not wall-clock compute.
+It does not estimate the best achievable tuned performance of either model.
+
+CHECKPOINTS AND CALIBRATION
+Use final epoch-100 checkpoints for BOTH models, fixed before training. Retain
+native best-validation checkpoints for diagnostics, but do not select them.
+Calibrate both pipelines on the SAME 67 validation images and native targets,
+maximizing pooled instance F1 at IoU >= .50; 45 candidates each.
+U-Net: thresholds (.35,.45,.50,.55,.65), marker distances (3,4,5), minimum areas
+(4,6,10) in 128-grid units; peak 1.5; scale lengths by 2 and areas by 4;
+skimage watershed backend. Connected components share maps/threshold/area.
+YOLO: confidence (.05,.10,.15,.20,.25,.30,.40,.50,.65) times NMS IoU
+(.30,.40,.50,.60,.70); max_det=1000; retina_masks=True. For each NMS setting,
+cache low-confidence IoUs and filter by confidence. First candidate wins ties
+in fixed source order. No further adaptive search. Candidate-count equality
+is a practical calibration control, not equality of hypothesis-space complexity.
+
+METRICS, TIMING AND PRESENTATION
+Primary: pooled instance F1 at IoU >= .50. Also image-mean Dice/IoU, instance
+precision/recall, FNR, DSB-style mAP, mean-image F1, merge/split errors, count
+MAE/bias. Score ORIGINAL native-resolution annotations. Restore binary masks
+or instance labels by nearest-neighbor interpolation. Remove empty mask
+representations consistently; never discard a valid image or outlier.
+Report mean and sample SD over all seeds; no unsupported significance claims.
+Retain original RQ3 wording and explain its count-based operational definition.
+Add image area and nuclei per million pixels as secondary descriptive fields;
+do not equate nuclei/image with spatial crowding or make causal claims.
+Batch-one timing includes common RGB I/O, square preprocessing, tensor transfer,
+GPU warmup/synchronization, inference and native instance output conversion.
+Exclude annotations, scoring, visualization, compression, loading weights and
+calibration. Distinguish latency from sustained throughput. Timing protocol v2.
+Save all training/validation curves, calibration tables and final prediction
+masks. Shared qualitative panels use seed42 and identical image IDs across
+methods, selected deterministically near count quantiles without consulting
+scores; add explicitly labeled worst-FP/split diagnostic cases. No best-F1
+representative selection. Preserve negative ablations and failures.
+
+NEW INDEPENDENT EXTERNAL TEST: ORIGINAL AND CONTROLLED MODELS
+Do not evaluate any old test again, including the 106 examined stage-two images.
+Candidate new source: full eligible paired images in BioStudies S-BSST265,
+Kromp et al., 2020, https://doi.org/10.1038/s41597-020-00608-w.
+Source: https://www.ebi.ac.uk/biostudies/studies/S-BSST265.
+Verify source, license, paired-image format, previous project usage, exact RGB
+and near-duplicate candidates against ALL previously used DSB images.
+No images from the new collection enter training, validation or calibration.
+Fix eligibility and technical exclusion rules without model scores. Do not
+claim specimen independence solely from image hashes. Keep mask rasters
+unmaterialized until all new training and validation selections are sealed.
+Use released full raw images, original masks, and the already-fixed RGB/resize
+policy; no test-derived normalization, size changes or model-specific filtering.
+Evaluate BOTH original frozen models (three seeds each) AND the controlled
+models (three seeds each) on the SAME new cohort, where technically compatible.
+Original models retain their original input policies/checkpoints/postprocessing;
+controlled models retain the prespecified standardized settings. Use common
+native metrics and visualization-free timing boundaries for all 12 checkpoints,
+including connected-component ablations. Keep these new external scores
+separate from the original 106-image stage-two results. Do not mix cohorts.
+Seal original checkpoint hashes, controlled final checkpoint hashes, all
+settings, code and cohort membership BEFORE decoding labels/scoring. Record
+first access and evaluate each frozen checkpoint once. Publish every result.
+Interpret as external generalization and acknowledge cohort/source shift.
+If a suitable independent source cannot be verified, finish training/validation
+and state external-test pending. Never silently substitute an examined test.
+No subsequent optimization using this external test while claiming it unseen.
+
+Execution when training is resumed:
+  .venv/bin/python -B run_matched_resolution.py
+That runner performs training/validation ONLY and cannot select a test split.
+External scoring is a separate sealed phase after development is complete.

@@ -1,0 +1,48 @@
+U-NET IMPROVEMENT -- STEP 1: TRAINING DURATION ONLY
+Chosen before examining the candidate's validation results, 2026-12-03.
+
+Question: does giving the existing compact U-Net 20 epochs instead of 5 improve
+validation foreground Dice and instance F1?
+
+Only changed factor: training budget, 5 -> 20 epochs.
+Fixed settings: 128x128 input, base_channels=8 (486,553 parameters), batch=8,
+AdamW learning rate 0.001 with weight decay 0.01, existing plateau scheduler,
+0.5 BCE + 0.5 Dice loss, horizontal/vertical flips, scratch initialization,
+checkpoint selection by highest validation Dice at threshold 0.5, and RTX 3060.
+Seeds: 42, 43, 44. Each candidate trains from scratch with its respective seed.
+Training and validation IDs remain the existing 536 / 67 image partitions.
+
+Each seed's existing watershed parameters are held fixed from the 5-epoch
+baseline. There is no watershed search in this step: this isolates additional
+training rather than changing training and postprocessing together.
+
+Compare against saved 5-epoch validation results, with mean +/- sample std
+across seeds and paired per-seed differences. Native-resolution Dice/IoU and
+instance F1 are reported separately from the resized training-curve metrics.
+Both checkpoints use the same selection rule. No early-stopping change is made.
+
+Neither the old 67-image internal test subset nor the 65-image official test
+set is evaluated. This is validation-guided development, not a new final test.
+The previous official-test results remain historical baseline evidence.
+
+Run: .venv/bin/python run_unet_duration_experiment.py
+Results: results/unet_step1_epochs20/
+Weights, histories and validation rows: outputs/unet_step1_epochs20/
+
+Stop after this step's comparison. Choose the next single change using these
+validation results; do not automatically change resolution, width, losses,
+augmentation or postprocessing in the same experiment.
+
+COMPLETED RESULT
+All three 20-epoch runs and validation evaluations completed. F1 improved in
+each seed (42: +0.0104, 43: +0.0390, 44: +0.0190).
+Native-resolution foreground Dice: 0.7684 +/- 0.0124 -> 0.8066 +/- 0.0120.
+Instance F1: 0.5358 +/- 0.0155 -> 0.5586 +/- 0.0072.
+Recall: 0.4707 +/- 0.0211 -> 0.5096 +/- 0.0100.
+Merge and split errors increased; longer training does not resolve all
+instance-separation errors. These are validation results, not official-test
+scores, and should not be directly compared to the earlier official-test table.
+The best checkpoints occurred at epochs 11, 20 and 18, respectively.
+These are fresh seeded reruns; CUDA training is not forced bitwise deterministic,
+so the early epochs need not numerically reproduce the original baseline run.
+Original official-test metric files were verified unchanged using their hashes.

@@ -1,0 +1,280 @@
+{
+  "sealed_at_utc": "2026-12-07T04:34:13.047539+00:00",
+  "models": [
+    {
+      "recipe": "original",
+      "model": "unet",
+      "seed": 42,
+      "checkpoint": "outputs/pristine_stage2/unet/seed_42/best.pt",
+      "checkpoint_sha256": "60cf57118c7ab1fdbeee46616d38ea1c13703915ada5f68e500c98dcdff60299",
+      "image_size": 128,
+      "resize_policy": "square",
+      "parameters": {
+        "threshold": 0.65,
+        "min_distance": 4,
+        "min_size": 4,
+        "peak_threshold": 1.5,
+        "backend": "skimage"
+      }
+    },
+    {
+      "recipe": "original",
+      "model": "yolo",
+      "seed": 42,
+      "checkpoint": "outputs/pristine_stage2/yolo/seed_42/train_run/weights/best.pt",
+      "checkpoint_sha256": "6b67d0dcea2ae6b717d75eef002375156c778b924c7b874922ea5f3b80cfcc21",
+      "image_size": 640,
+      "resize_policy": "native_letterbox",
+      "parameters": {
+        "confidence": 0.25,
+        "nms_iou": 0.5,
+        "max_det": 1000
+      }
+    },
+    {
+      "recipe": "original",
+      "model": "unet",
+      "seed": 43,
+      "checkpoint": "outputs/pristine_stage2/unet/seed_43/best.pt",
+      "checkpoint_sha256": "431b1e14ed798201287cc6c3ce3aa75c747b2dca4de00ba28177607d0f51c52b",
+      "image_size": 128,
+      "resize_policy": "square",
+      "parameters": {
+        "threshold": 0.45,
+        "min_distance": 4,
+        "min_size": 4,
+        "peak_threshold": 1.5,
+        "backend": "skimage"
+      }
+    },
+    {
+      "recipe": "original",
+      "model": "yolo",
+      "seed": 43,
+      "checkpoint": "outputs/pristine_stage2/yolo/seed_43/train_run/weights/best.pt",
+      "checkpoint_sha256": "97961f4c6b26d686b2b51efa7f0cf8455e90f0f16e2ff2b18c9af5739f3aa724",
+      "image_size": 640,
+      "resize_policy": "native_letterbox",
+      "parameters": {
+        "confidence": 0.25,
+        "nms_iou": 0.5,
+        "max_det": 1000
+      }
+    },
+    {
+      "recipe": "original",
+      "model": "unet",
+      "seed": 44,
+      "checkpoint": "outputs/pristine_stage2/unet/seed_44/best.pt",
+      "checkpoint_sha256": "a003daa44b0053fb7c6d03de79b7e64087b4c39314210c98a3d8994e6ef7cfa3",
+      "image_size": 128,
+      "resize_policy": "square",
+      "parameters": {
+        "threshold": 0.55,
+        "min_distance": 4,
+        "min_size": 4,
+        "peak_threshold": 1.5,
+        "backend": "skimage"
+      }
+    },
+    {
+      "recipe": "original",
+      "model": "yolo",
+      "seed": 44,
+      "checkpoint": "outputs/pristine_stage2/yolo/seed_44/train_run/weights/best.pt",
+      "checkpoint_sha256": "e04d63d5ee53a45411fcbdae7cbc676f47a50b90ef31bceed91949cb6d3a9723",
+      "image_size": 640,
+      "resize_policy": "native_letterbox",
+      "parameters": {
+        "confidence": 0.25,
+        "nms_iou": 0.5,
+        "max_det": 1000
+      }
+    },
+    {
+      "recipe": "controlled",
+      "model": "unet",
+      "seed": 42,
+      "checkpoint": "outputs/matched_resolution_256/unet/seed_42/final.pt",
+      "checkpoint_sha256": "3432b638ea405937e5bd352c7fb25ca11db3ce339adcfce55e06568568253ef1",
+      "image_size": 256,
+      "resize_policy": "square",
+      "parameters": {
+        "threshold": 0.55,
+        "min_distance": 6,
+        "min_size": 16,
+        "peak_threshold": 3.0,
+        "backend": "skimage"
+      }
+    },
+    {
+      "recipe": "controlled",
+      "model": "yolo",
+      "seed": 42,
+      "checkpoint": "outputs/matched_resolution_256/yolo/seed_42/train_run/weights/final.pt",
+      "checkpoint_sha256": "4d1ddc1e69fc4f4d5b84417afa7b8f7a0d8e7a6ab1c53e37217a05388b75f5a0",
+      "image_size": 256,
+      "resize_policy": "square",
+      "parameters": {
+        "confidence": 0.25,
+        "nms_iou": 0.3,
+        "max_det": 1000
+      }
+    },
+    {
+      "recipe": "controlled",
+      "model": "unet",
+      "seed": 43,
+      "checkpoint": "outputs/matched_resolution_256/unet/seed_43/final.pt",
+      "checkpoint_sha256": "bb2c1091012fd9958ec0fd40ed80d2d4aa0fc43a7e7c389e67bee675e929d81a",
+      "image_size": 256,
+      "resize_policy": "square",
+      "parameters": {
+        "threshold": 0.35,
+        "min_distance": 6,
+        "min_size": 16,
+        "peak_threshold": 3.0,
+        "backend": "skimage"
+      }
+    },
+    {
+      "recipe": "controlled",
+      "model": "yolo",
+      "seed": 43,
+      "checkpoint": "outputs/matched_resolution_256/yolo/seed_43/train_run/weights/final.pt",
+      "checkpoint_sha256": "0ab93b8e40b849add7c42bfed09c9f5c190b55027dbf13dc3c853054406cd17a",
+      "image_size": 256,
+      "resize_policy": "square",
+      "parameters": {
+        "confidence": 0.25,
+        "nms_iou": 0.3,
+        "max_det": 1000
+      }
+    },
+    {
+      "recipe": "controlled",
+      "model": "unet",
+      "seed": 44,
+      "checkpoint": "outputs/matched_resolution_256/unet/seed_44/final.pt",
+      "checkpoint_sha256": "b1f45491dedfaedb7b64f3d2e81d0f194c5348d88aebeb053af1956c6615c088",
+      "image_size": 256,
+      "resize_policy": "square",
+      "parameters": {
+        "threshold": 0.35,
+        "min_distance": 6,
+        "min_size": 16,
+        "peak_threshold": 3.0,
+        "backend": "skimage"
+      }
+    },
+    {
+      "recipe": "controlled",
+      "model": "yolo",
+      "seed": 44,
+      "checkpoint": "outputs/matched_resolution_256/yolo/seed_44/train_run/weights/final.pt",
+      "checkpoint_sha256": "0b6a98f6b3b7cd9253d7c82ed20f5c0dba8f0f0b4c41bd2389ea537a7819b6dd",
+      "image_size": 256,
+      "resize_policy": "square",
+      "parameters": {
+        "confidence": 0.3,
+        "nms_iou": 0.4,
+        "max_det": 1000
+      }
+    }
+  ],
+  "source_audit_sha256": "6ed47b42f7b1819101076702e3bc9b468f6a4f170df6105dfd71f7adb273eb31",
+  "image_ids": [
+    "kromp_Ganglioneuroblastoma_0",
+    "kromp_Ganglioneuroblastoma_1",
+    "kromp_Ganglioneuroblastoma_10",
+    "kromp_Ganglioneuroblastoma_2",
+    "kromp_Ganglioneuroblastoma_3",
+    "kromp_Ganglioneuroblastoma_4",
+    "kromp_Ganglioneuroblastoma_6",
+    "kromp_Ganglioneuroblastoma_7",
+    "kromp_Ganglioneuroblastoma_8",
+    "kromp_Ganglioneuroblastoma_9",
+    "kromp_Neuroblastoma_0",
+    "kromp_Neuroblastoma_1",
+    "kromp_Neuroblastoma_10",
+    "kromp_Neuroblastoma_11",
+    "kromp_Neuroblastoma_12",
+    "kromp_Neuroblastoma_13",
+    "kromp_Neuroblastoma_14",
+    "kromp_Neuroblastoma_15",
+    "kromp_Neuroblastoma_16",
+    "kromp_Neuroblastoma_17",
+    "kromp_Neuroblastoma_2",
+    "kromp_Neuroblastoma_3",
+    "kromp_Neuroblastoma_4",
+    "kromp_Neuroblastoma_5",
+    "kromp_Neuroblastoma_6",
+    "kromp_Neuroblastoma_7",
+    "kromp_Neuroblastoma_8",
+    "kromp_Neuroblastoma_9",
+    "kromp_normal_0",
+    "kromp_normal_1",
+    "kromp_normal_10",
+    "kromp_normal_11",
+    "kromp_normal_12",
+    "kromp_normal_13",
+    "kromp_normal_14",
+    "kromp_normal_15",
+    "kromp_normal_16",
+    "kromp_normal_17",
+    "kromp_normal_18",
+    "kromp_normal_19",
+    "kromp_normal_2",
+    "kromp_normal_20",
+    "kromp_normal_21",
+    "kromp_normal_22",
+    "kromp_normal_23",
+    "kromp_normal_24",
+    "kromp_normal_25",
+    "kromp_normal_26",
+    "kromp_normal_27",
+    "kromp_normal_28",
+    "kromp_normal_29",
+    "kromp_normal_3",
+    "kromp_normal_30",
+    "kromp_normal_31",
+    "kromp_normal_32",
+    "kromp_normal_33",
+    "kromp_normal_34",
+    "kromp_normal_35",
+    "kromp_normal_36",
+    "kromp_normal_37",
+    "kromp_normal_38",
+    "kromp_normal_39",
+    "kromp_normal_4",
+    "kromp_normal_40",
+    "kromp_normal_5",
+    "kromp_normal_6",
+    "kromp_normal_7",
+    "kromp_normal_8",
+    "kromp_normal_9",
+    "kromp_otherspecimen_0",
+    "kromp_otherspecimen_1",
+    "kromp_otherspecimen_2",
+    "kromp_otherspecimen_3",
+    "kromp_otherspecimen_4",
+    "kromp_otherspecimen_5",
+    "kromp_otherspecimen_6",
+    "kromp_otherspecimen_7",
+    "kromp_otherspecimen_8",
+    "kromp_otherspecimen_9"
+  ],
+  "protocol_sha256": "4135ca73be2f31d7c975044f48306871bb18573b9e3a279279076b1f41d3e1c2",
+  "timing_protocol": "batch1_common_rgb_square_no_visualization_v2",
+  "cohort": "BioStudies S-BSST265, all 79 paired images",
+  "selection": "All settings fixed before decoding external annotation rasters.",
+  "code_sha256": {
+    "evaluate_supplementary_external.py": "8925176e7837632fdf464068fed48fd899fe2f10d847c79ba1154b71c3a9b3b7",
+    "prepare_supplementary_external.py": "6107cabb855a4c105582226268795ab5f41386b58c97dea7c3d710c8db6ab601",
+    "build_supplementary_figures.py": "98d1448ecf9d682e5efc7c9ddbf5dbad0bc16122f1196046cbe5c99c513aa664",
+    "src/controlled_evaluation.py": "1fca2fc92303c7618d7de2c46e167fbe87ad06929925f094ce36a320d0be430d",
+    "src/yoloseg/metrics.py": "d543aa50ce2285993f54dc12871a418a8a28458106fa109ef823aabc3831994d",
+    "src/unet/watershed.py": "ad0148dc26e1f5380ef2bdec4e82e787339dbda2d7a2a52ec98d7133c681bd02",
+    "src/unet/predict.py": "3a3d06dde81674a3a0cf5c87e68cf05b2b23c69f20ef431e3d8b418be003a253"
+  }
+}

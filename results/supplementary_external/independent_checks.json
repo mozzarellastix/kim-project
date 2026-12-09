@@ -1,0 +1,13 @@
+{
+  "checkpoint_evaluations": 12,
+  "method_seed_results": 18,
+  "identical_cohort_verified": true,
+  "annotation_counts_verified": true,
+  "pooled_and_image_aggregates_verified": true,
+  "sample_standard_deviations_verified": true,
+  "selection_precedes_annotation_access": true,
+  "saved_prediction_counts_verified": true,
+  "same_physical_gpu_and_timing_protocol": true,
+  "sealed_evaluation_code_unchanged": true,
+  "checkpoint_hashes_unchanged": true
+}

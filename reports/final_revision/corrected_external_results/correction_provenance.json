@@ -1,0 +1,927 @@
+{
+  "correction": [
+    {
+      "image_id": "kromp_Ganglioneuroblastoma_8",
+      "old_instances": 183,
+      "corrected_instances": 185,
+      "foreground_identical": true
+    },
+    {
+      "image_id": "kromp_otherspecimen_3",
+      "old_instances": 55,
+      "corrected_instances": 102,
+      "foreground_identical": true
+    }
+  ],
+  "corrected_rows": [
+    {
+      "recipe": "original",
+      "model": "unet",
+      "cc": false,
+      "seed": 42,
+      "image_id": "kromp_Ganglioneuroblastoma_8",
+      "old": {
+        "tp": 57,
+        "fp": 89,
+        "fn": 126,
+        "f1": 0.3465045592705167,
+        "target_instances": 183,
+        "merge_errors": 36,
+        "split_errors": 1
+      },
+      "corrected": {
+        "tp": 57,
+        "fp": 89,
+        "fn": 128,
+        "f1": 0.34441087613293053,
+        "target_instances": 185,
+        "merge_errors": 36,
+        "split_errors": 1
+      }
+    },
+    {
+      "recipe": "original",
+      "model": "unet",
+      "cc": false,
+      "seed": 42,
+      "image_id": "kromp_otherspecimen_3",
+      "old": {
+        "tp": 16,
+        "fp": 77,
+        "fn": 39,
+        "f1": 0.21621621621621623,
+        "target_instances": 55,
+        "merge_errors": 1,
+        "split_errors": 28
+      },
+      "corrected": {
+        "tp": 52,
+        "fp": 41,
+        "fn": 50,
+        "f1": 0.5333333333333333,
+        "target_instances": 102,
+        "merge_errors": 16,
+        "split_errors": 17
+      }
+    },
+    {
+      "recipe": "original",
+      "model": "unet",
+      "cc": true,
+      "seed": 42,
+      "image_id": "kromp_Ganglioneuroblastoma_8",
+      "old": {
+        "tp": 56,
+        "fp": 83,
+        "fn": 127,
+        "f1": 0.34782608695652173,
+        "target_instances": 183,
+        "merge_errors": 39,
+        "split_errors": 0
+      },
+      "corrected": {
+        "tp": 56,
+        "fp": 83,
+        "fn": 129,
+        "f1": 0.345679012345679,
+        "target_instances": 185,
+        "merge_errors": 39,
+        "split_errors": 0
+      }
+    },
+    {
+      "recipe": "original",
+      "model": "unet",
+      "cc": true,
+      "seed": 42,
+      "image_id": "kromp_otherspecimen_3",
+      "old": {
+        "tp": 17,
+        "fp": 40,
+        "fn": 38,
+        "f1": 0.30357142857142855,
+        "target_instances": 55,
+        "merge_errors": 6,
+        "split_errors": 11
+      },
+      "corrected": {
+        "tp": 45,
+        "fp": 12,
+        "fn": 57,
+        "f1": 0.5660377358490566,
+        "target_instances": 102,
+        "merge_errors": 18,
+        "split_errors": 1
+      }
+    },
+    {
+      "recipe": "original",
+      "model": "unet",
+      "cc": false,
+      "seed": 43,
+      "image_id": "kromp_Ganglioneuroblastoma_8",
+      "old": {
+        "tp": 59,
+        "fp": 88,
+        "fn": 124,
+        "f1": 0.3575757575757576,
+        "target_instances": 183,
+        "merge_errors": 38,
+        "split_errors": 0
+      },
+      "corrected": {
+        "tp": 59,
+        "fp": 88,
+        "fn": 126,
+        "f1": 0.35542168674698793,
+        "target_instances": 185,
+        "merge_errors": 38,
+        "split_errors": 0
+      }
+    },
+    {
+      "recipe": "original",
+      "model": "unet",
+      "cc": false,
+      "seed": 43,
+      "image_id": "kromp_otherspecimen_3",
+      "old": {
+        "tp": 19,
+        "fp": 72,
+        "fn": 36,
+        "f1": 0.2602739726027397,
+        "target_instances": 55,
+        "merge_errors": 3,
+        "split_errors": 24
+      },
+      "corrected": {
+        "tp": 53,
+        "fp": 38,
+        "fn": 49,
+        "f1": 0.5492227979274611,
+        "target_instances": 102,
+        "merge_errors": 15,
+        "split_errors": 12
+      }
+    },
+    {
+      "recipe": "original",
+      "model": "unet",
+      "cc": true,
+      "seed": 43,
+      "image_id": "kromp_Ganglioneuroblastoma_8",
+      "old": {
+        "tp": 56,
+        "fp": 80,
+        "fn": 127,
+        "f1": 0.3510971786833856,
+        "target_instances": 183,
+        "merge_errors": 40,
+        "split_errors": 0
+      },
+      "corrected": {
+        "tp": 56,
+        "fp": 80,
+        "fn": 129,
+        "f1": 0.34890965732087226,
+        "target_instances": 185,
+        "merge_errors": 40,
+        "split_errors": 0
+      }
+    },
+    {
+      "recipe": "original",
+      "model": "unet",
+      "cc": true,
+      "seed": 43,
+      "image_id": "kromp_otherspecimen_3",
+      "old": {
+        "tp": 17,
+        "fp": 39,
+        "fn": 38,
+        "f1": 0.3063063063063063,
+        "target_instances": 55,
+        "merge_errors": 6,
+        "split_errors": 9
+      },
+      "corrected": {
+        "tp": 42,
+        "fp": 14,
+        "fn": 60,
+        "f1": 0.5316455696202531,
+        "target_instances": 102,
+        "merge_errors": 18,
+        "split_errors": 1
+      }
+    },
+    {
+      "recipe": "original",
+      "model": "unet",
+      "cc": false,
+      "seed": 44,
+      "image_id": "kromp_Ganglioneuroblastoma_8",
+      "old": {
+        "tp": 51,
+        "fp": 89,
+        "fn": 132,
+        "f1": 0.3157894736842105,
+        "target_instances": 183,
+        "merge_errors": 37,
+        "split_errors": 1
+      },
+      "corrected": {
+        "tp": 51,
+        "fp": 89,
+        "fn": 134,
+        "f1": 0.31384615384615383,
+        "target_instances": 185,
+        "merge_errors": 37,
+        "split_errors": 1
+      }
+    },
+    {
+      "recipe": "original",
+      "model": "unet",
+      "cc": false,
+      "seed": 44,
+      "image_id": "kromp_otherspecimen_3",
+      "old": {
+        "tp": 15,
+        "fp": 81,
+        "fn": 40,
+        "f1": 0.1986754966887417,
+        "target_instances": 55,
+        "merge_errors": 0,
+        "split_errors": 28
+      },
+      "corrected": {
+        "tp": 43,
+        "fp": 53,
+        "fn": 59,
+        "f1": 0.43434343434343436,
+        "target_instances": 102,
+        "merge_errors": 12,
+        "split_errors": 20
+      }
+    },
+    {
+      "recipe": "original",
+      "model": "unet",
+      "cc": true,
+      "seed": 44,
+      "image_id": "kromp_Ganglioneuroblastoma_8",
+      "old": {
+        "tp": 51,
+        "fp": 81,
+        "fn": 132,
+        "f1": 0.3238095238095238,
+        "target_instances": 183,
+        "merge_errors": 39,
+        "split_errors": 0
+      },
+      "corrected": {
+        "tp": 51,
+        "fp": 81,
+        "fn": 134,
+        "f1": 0.3217665615141956,
+        "target_instances": 185,
+        "merge_errors": 39,
+        "split_errors": 0
+      }
+    },
+    {
+      "recipe": "original",
+      "model": "unet",
+      "cc": true,
+      "seed": 44,
+      "image_id": "kromp_otherspecimen_3",
+      "old": {
+        "tp": 19,
+        "fp": 38,
+        "fn": 36,
+        "f1": 0.3392857142857143,
+        "target_instances": 55,
+        "merge_errors": 4,
+        "split_errors": 11
+      },
+      "corrected": {
+        "tp": 43,
+        "fp": 14,
+        "fn": 59,
+        "f1": 0.5408805031446541,
+        "target_instances": 102,
+        "merge_errors": 17,
+        "split_errors": 0
+      }
+    },
+    {
+      "recipe": "original",
+      "model": "yolo",
+      "cc": false,
+      "seed": 42,
+      "image_id": "kromp_Ganglioneuroblastoma_8",
+      "old": {
+        "tp": 98,
+        "fp": 86,
+        "fn": 85,
+        "f1": 0.5340599455040872,
+        "target_instances": 183,
+        "merge_errors": 30,
+        "split_errors": 1
+      },
+      "corrected": {
+        "tp": 98,
+        "fp": 86,
+        "fn": 87,
+        "f1": 0.5311653116531165,
+        "target_instances": 185,
+        "merge_errors": 30,
+        "split_errors": 1
+      }
+    },
+    {
+      "recipe": "original",
+      "model": "yolo",
+      "cc": false,
+      "seed": 42,
+      "image_id": "kromp_otherspecimen_3",
+      "old": {
+        "tp": 35,
+        "fp": 72,
+        "fn": 20,
+        "f1": 0.43209876543209874,
+        "target_instances": 55,
+        "merge_errors": 2,
+        "split_errors": 40
+      },
+      "corrected": {
+        "tp": 90,
+        "fp": 17,
+        "fn": 12,
+        "f1": 0.861244019138756,
+        "target_instances": 102,
+        "merge_errors": 9,
+        "split_errors": 7
+      }
+    },
+    {
+      "recipe": "original",
+      "model": "yolo",
+      "cc": false,
+      "seed": 43,
+      "image_id": "kromp_Ganglioneuroblastoma_8",
+      "old": {
+        "tp": 113,
+        "fp": 104,
+        "fn": 70,
+        "f1": 0.565,
+        "target_instances": 183,
+        "merge_errors": 23,
+        "split_errors": 2
+      },
+      "corrected": {
+        "tp": 113,
+        "fp": 104,
+        "fn": 72,
+        "f1": 0.5621890547263682,
+        "target_instances": 185,
+        "merge_errors": 23,
+        "split_errors": 2
+      }
+    },
+    {
+      "recipe": "original",
+      "model": "yolo",
+      "cc": false,
+      "seed": 43,
+      "image_id": "kromp_otherspecimen_3",
+      "old": {
+        "tp": 35,
+        "fp": 89,
+        "fn": 20,
+        "f1": 0.39106145251396646,
+        "target_instances": 55,
+        "merge_errors": 1,
+        "split_errors": 44
+      },
+      "corrected": {
+        "tp": 91,
+        "fp": 33,
+        "fn": 11,
+        "f1": 0.8053097345132744,
+        "target_instances": 102,
+        "merge_errors": 6,
+        "split_errors": 16
+      }
+    },
+    {
+      "recipe": "original",
+      "model": "yolo",
+      "cc": false,
+      "seed": 44,
+      "image_id": "kromp_Ganglioneuroblastoma_8",
+      "old": {
+        "tp": 115,
+        "fp": 104,
+        "fn": 68,
+        "f1": 0.572139303482587,
+        "target_instances": 183,
+        "merge_errors": 28,
+        "split_errors": 0
+      },
+      "corrected": {
+        "tp": 115,
+        "fp": 104,
+        "fn": 70,
+        "f1": 0.5693069306930693,
+        "target_instances": 185,
+        "merge_errors": 28,
+        "split_errors": 0
+      }
+    },
+    {
+      "recipe": "original",
+      "model": "yolo",
+      "cc": false,
+      "seed": 44,
+      "image_id": "kromp_otherspecimen_3",
+      "old": {
+        "tp": 36,
+        "fp": 77,
+        "fn": 19,
+        "f1": 0.42857142857142855,
+        "target_instances": 55,
+        "merge_errors": 1,
+        "split_errors": 42
+      },
+      "corrected": {
+        "tp": 91,
+        "fp": 22,
+        "fn": 11,
+        "f1": 0.8465116279069768,
+        "target_instances": 102,
+        "merge_errors": 3,
+        "split_errors": 9
+      }
+    },
+    {
+      "recipe": "controlled",
+      "model": "unet",
+      "cc": false,
+      "seed": 42,
+      "image_id": "kromp_Ganglioneuroblastoma_8",
+      "old": {
+        "tp": 64,
+        "fp": 85,
+        "fn": 119,
+        "f1": 0.3855421686746988,
+        "target_instances": 183,
+        "merge_errors": 37,
+        "split_errors": 1
+      },
+      "corrected": {
+        "tp": 64,
+        "fp": 85,
+        "fn": 121,
+        "f1": 0.38323353293413176,
+        "target_instances": 185,
+        "merge_errors": 37,
+        "split_errors": 1
+      }
+    },
+    {
+      "recipe": "controlled",
+      "model": "unet",
+      "cc": false,
+      "seed": 42,
+      "image_id": "kromp_otherspecimen_3",
+      "old": {
+        "tp": 25,
+        "fp": 69,
+        "fn": 30,
+        "f1": 0.33557046979865773,
+        "target_instances": 55,
+        "merge_errors": 5,
+        "split_errors": 26
+      },
+      "corrected": {
+        "tp": 55,
+        "fp": 39,
+        "fn": 47,
+        "f1": 0.5612244897959183,
+        "target_instances": 102,
+        "merge_errors": 18,
+        "split_errors": 13
+      }
+    },
+    {
+      "recipe": "controlled",
+      "model": "unet",
+      "cc": true,
+      "seed": 42,
+      "image_id": "kromp_Ganglioneuroblastoma_8",
+      "old": {
+        "tp": 55,
+        "fp": 66,
+        "fn": 128,
+        "f1": 0.3618421052631579,
+        "target_instances": 183,
+        "merge_errors": 43,
+        "split_errors": 0
+      },
+      "corrected": {
+        "tp": 55,
+        "fp": 66,
+        "fn": 130,
+        "f1": 0.35947712418300654,
+        "target_instances": 185,
+        "merge_errors": 43,
+        "split_errors": 0
+      }
+    },
+    {
+      "recipe": "controlled",
+      "model": "unet",
+      "cc": true,
+      "seed": 42,
+      "image_id": "kromp_otherspecimen_3",
+      "old": {
+        "tp": 22,
+        "fp": 34,
+        "fn": 33,
+        "f1": 0.3963963963963964,
+        "target_instances": 55,
+        "merge_errors": 7,
+        "split_errors": 9
+      },
+      "corrected": {
+        "tp": 47,
+        "fp": 9,
+        "fn": 55,
+        "f1": 0.5949367088607594,
+        "target_instances": 102,
+        "merge_errors": 20,
+        "split_errors": 0
+      }
+    },
+    {
+      "recipe": "controlled",
+      "model": "unet",
+      "cc": false,
+      "seed": 43,
+      "image_id": "kromp_Ganglioneuroblastoma_8",
+      "old": {
+        "tp": 67,
+        "fp": 88,
+        "fn": 116,
+        "f1": 0.39644970414201186,
+        "target_instances": 183,
+        "merge_errors": 37,
+        "split_errors": 2
+      },
+      "corrected": {
+        "tp": 67,
+        "fp": 88,
+        "fn": 118,
+        "f1": 0.3941176470588235,
+        "target_instances": 185,
+        "merge_errors": 37,
+        "split_errors": 2
+      }
+    },
+    {
+      "recipe": "controlled",
+      "model": "unet",
+      "cc": false,
+      "seed": 43,
+      "image_id": "kromp_otherspecimen_3",
+      "old": {
+        "tp": 24,
+        "fp": 69,
+        "fn": 31,
+        "f1": 0.32432432432432434,
+        "target_instances": 55,
+        "merge_errors": 3,
+        "split_errors": 23
+      },
+      "corrected": {
+        "tp": 49,
+        "fp": 44,
+        "fn": 53,
+        "f1": 0.5025641025641026,
+        "target_instances": 102,
+        "merge_errors": 19,
+        "split_errors": 15
+      }
+    },
+    {
+      "recipe": "controlled",
+      "model": "unet",
+      "cc": true,
+      "seed": 43,
+      "image_id": "kromp_Ganglioneuroblastoma_8",
+      "old": {
+        "tp": 55,
+        "fp": 69,
+        "fn": 128,
+        "f1": 0.3583061889250814,
+        "target_instances": 183,
+        "merge_errors": 39,
+        "split_errors": 0
+      },
+      "corrected": {
+        "tp": 55,
+        "fp": 69,
+        "fn": 130,
+        "f1": 0.3559870550161812,
+        "target_instances": 185,
+        "merge_errors": 39,
+        "split_errors": 0
+      }
+    },
+    {
+      "recipe": "controlled",
+      "model": "unet",
+      "cc": true,
+      "seed": 43,
+      "image_id": "kromp_otherspecimen_3",
+      "old": {
+        "tp": 23,
+        "fp": 32,
+        "fn": 32,
+        "f1": 0.41818181818181815,
+        "target_instances": 55,
+        "merge_errors": 7,
+        "split_errors": 8
+      },
+      "corrected": {
+        "tp": 46,
+        "fp": 9,
+        "fn": 56,
+        "f1": 0.5859872611464968,
+        "target_instances": 102,
+        "merge_errors": 21,
+        "split_errors": 0
+      }
+    },
+    {
+      "recipe": "controlled",
+      "model": "unet",
+      "cc": false,
+      "seed": 44,
+      "image_id": "kromp_Ganglioneuroblastoma_8",
+      "old": {
+        "tp": 71,
+        "fp": 76,
+        "fn": 112,
+        "f1": 0.4303030303030303,
+        "target_instances": 183,
+        "merge_errors": 35,
+        "split_errors": 1
+      },
+      "corrected": {
+        "tp": 71,
+        "fp": 76,
+        "fn": 114,
+        "f1": 0.42771084337349397,
+        "target_instances": 185,
+        "merge_errors": 35,
+        "split_errors": 1
+      }
+    },
+    {
+      "recipe": "controlled",
+      "model": "unet",
+      "cc": false,
+      "seed": 44,
+      "image_id": "kromp_otherspecimen_3",
+      "old": {
+        "tp": 22,
+        "fp": 70,
+        "fn": 33,
+        "f1": 0.29931972789115646,
+        "target_instances": 55,
+        "merge_errors": 6,
+        "split_errors": 24
+      },
+      "corrected": {
+        "tp": 53,
+        "fp": 39,
+        "fn": 49,
+        "f1": 0.5463917525773195,
+        "target_instances": 102,
+        "merge_errors": 22,
+        "split_errors": 15
+      }
+    },
+    {
+      "recipe": "controlled",
+      "model": "unet",
+      "cc": true,
+      "seed": 44,
+      "image_id": "kromp_Ganglioneuroblastoma_8",
+      "old": {
+        "tp": 58,
+        "fp": 65,
+        "fn": 125,
+        "f1": 0.3790849673202614,
+        "target_instances": 183,
+        "merge_errors": 41,
+        "split_errors": 0
+      },
+      "corrected": {
+        "tp": 58,
+        "fp": 65,
+        "fn": 127,
+        "f1": 0.37662337662337664,
+        "target_instances": 185,
+        "merge_errors": 41,
+        "split_errors": 0
+      }
+    },
+    {
+      "recipe": "controlled",
+      "model": "unet",
+      "cc": true,
+      "seed": 44,
+      "image_id": "kromp_otherspecimen_3",
+      "old": {
+        "tp": 22,
+        "fp": 34,
+        "fn": 33,
+        "f1": 0.3963963963963964,
+        "target_instances": 55,
+        "merge_errors": 7,
+        "split_errors": 8
+      },
+      "corrected": {
+        "tp": 47,
+        "fp": 9,
+        "fn": 55,
+        "f1": 0.5949367088607594,
+        "target_instances": 102,
+        "merge_errors": 20,
+        "split_errors": 1
+      }
+    },
+    {
+      "recipe": "controlled",
+      "model": "yolo",
+      "cc": false,
+      "seed": 42,
+      "image_id": "kromp_Ganglioneuroblastoma_8",
+      "old": {
+        "tp": 60,
+        "fp": 88,
+        "fn": 123,
+        "f1": 0.36253776435045315,
+        "target_instances": 183,
+        "merge_errors": 30,
+        "split_errors": 0
+      },
+      "corrected": {
+        "tp": 60,
+        "fp": 88,
+        "fn": 125,
+        "f1": 0.36036036036036034,
+        "target_instances": 185,
+        "merge_errors": 30,
+        "split_errors": 0
+      }
+    },
+    {
+      "recipe": "controlled",
+      "model": "yolo",
+      "cc": false,
+      "seed": 42,
+      "image_id": "kromp_otherspecimen_3",
+      "old": {
+        "tp": 19,
+        "fp": 83,
+        "fn": 36,
+        "f1": 0.24203821656050956,
+        "target_instances": 55,
+        "merge_errors": 2,
+        "split_errors": 32
+      },
+      "corrected": {
+        "tp": 59,
+        "fp": 43,
+        "fn": 43,
+        "f1": 0.5784313725490197,
+        "target_instances": 102,
+        "merge_errors": 8,
+        "split_errors": 18
+      }
+    },
+    {
+      "recipe": "controlled",
+      "model": "yolo",
+      "cc": false,
+      "seed": 43,
+      "image_id": "kromp_Ganglioneuroblastoma_8",
+      "old": {
+        "tp": 59,
+        "fp": 94,
+        "fn": 124,
+        "f1": 0.35119047619047616,
+        "target_instances": 183,
+        "merge_errors": 31,
+        "split_errors": 0
+      },
+      "corrected": {
+        "tp": 59,
+        "fp": 94,
+        "fn": 126,
+        "f1": 0.34911242603550297,
+        "target_instances": 185,
+        "merge_errors": 31,
+        "split_errors": 0
+      }
+    },
+    {
+      "recipe": "controlled",
+      "model": "yolo",
+      "cc": false,
+      "seed": 43,
+      "image_id": "kromp_otherspecimen_3",
+      "old": {
+        "tp": 19,
+        "fp": 79,
+        "fn": 36,
+        "f1": 0.24836601307189543,
+        "target_instances": 55,
+        "merge_errors": 2,
+        "split_errors": 31
+      },
+      "corrected": {
+        "tp": 69,
+        "fp": 29,
+        "fn": 33,
+        "f1": 0.69,
+        "target_instances": 102,
+        "merge_errors": 10,
+        "split_errors": 12
+      }
+    },
+    {
+      "recipe": "controlled",
+      "model": "yolo",
+      "cc": false,
+      "seed": 44,
+      "image_id": "kromp_Ganglioneuroblastoma_8",
+      "old": {
+        "tp": 51,
+        "fp": 100,
+        "fn": 132,
+        "f1": 0.30538922155688625,
+        "target_instances": 183,
+        "merge_errors": 37,
+        "split_errors": 0
+      },
+      "corrected": {
+        "tp": 51,
+        "fp": 100,
+        "fn": 134,
+        "f1": 0.30357142857142855,
+        "target_instances": 185,
+        "merge_errors": 37,
+        "split_errors": 0
+      }
+    },
+    {
+      "recipe": "controlled",
+      "model": "yolo",
+      "cc": false,
+      "seed": 44,
+      "image_id": "kromp_otherspecimen_3",
+      "old": {
+        "tp": 18,
+        "fp": 87,
+        "fn": 37,
+        "f1": 0.225,
+        "target_instances": 55,
+        "merge_errors": 1,
+        "split_errors": 32
+      },
+      "corrected": {
+        "tp": 63,
+        "fp": 42,
+        "fn": 39,
+        "f1": 0.6086956521739131,
+        "target_instances": 102,
+        "merge_errors": 10,
+        "split_errors": 20
+      }
+    }
+  ],
+  "old_total": 7764,
+  "corrected_total": 7813,
+  "original_publication_total": 7813,
+  "publication": "https://doi.org/10.1038/s41597-020-00608-w",
+  "annotation_source_sha256": "8285987ed4d57c46a46a55a33c1c085875ea41f429b59cde31d249741aa07ad1",
+  "all_original_artifacts_preserved": true,
+  "same_foreground_all_images": true,
+  "timing_values_reused_unchanged": true,
+  "no_new_training_or_inference_or_hyperparameter_selection": true
+}

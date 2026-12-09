@@ -1,0 +1,140 @@
+{
+  "directory": "outputs/unet_pretrained_postprocessing/round1_min_size",
+  "configuration": {
+    "epochs": 40,
+    "image_size": 256,
+    "base_channels": 20,
+    "batch_size": 8,
+    "learning_rate": 0.001,
+    "weight_decay": 0.01,
+    "augmentation": "flips",
+    "architecture": "mobilenet_unet",
+    "pretrained_encoder": true
+  },
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "validation_metrics": {
+    "mean_fg_dice": {
+      "mean": 0.8866353482921903,
+      "std": 0.0007726741943547197,
+      "values": [
+        0.8874681003736488,
+        0.8859416306052165,
+        0.8864963138977057
+      ]
+    },
+    "mean_fg_iou": {
+      "mean": 0.8071649971785358,
+      "std": 0.0008344733272495939,
+      "values": [
+        0.808062860243677,
+        0.8064132007072838,
+        0.8070189305846468
+      ]
+    },
+    "f1": {
+      "mean": 0.6237856850919771,
+      "std": 0.0007795990772107347,
+      "values": [
+        0.6235565819861432,
+        0.6231463079039902,
+        0.6246541653857978
+      ]
+    },
+    "precision": {
+      "mean": 0.6417288027280204,
+      "std": 0.002994381536495062,
+      "values": [
+        0.6434699714013346,
+        0.6382712182900094,
+        0.643445218492717
+      ]
+    },
+    "recall": {
+      "mean": 0.6068299482277977,
+      "std": 0.0019433712958923546,
+      "values": [
+        0.6048387096774194,
+        0.6087216248506571,
+        0.6069295101553166
+      ]
+    },
+    "global_fnr": {
+      "mean": 0.3931700517722023,
+      "std": 0.0019433712958923817,
+      "values": [
+        0.3951612903225806,
+        0.3912783751493429,
+        0.3930704898446834
+      ]
+    },
+    "mean_average_precision": {
+      "mean": 0.31671391304079943,
+      "std": 0.0011211445715877757,
+      "values": [
+        0.3166498077083086,
+        0.3156261965209353,
+        0.3178657348931544
+      ]
+    },
+    "mean_merge_errors": {
+      "mean": 4.791044776119403,
+      "std": 0.2847579705722225,
+      "values": [
+        4.940298507462686,
+        4.970149253731344,
+        4.462686567164179
+      ]
+    },
+    "mean_split_errors": {
+      "mean": 5.656716417910448,
+      "std": 0.15147599350883909,
+      "values": [
+        5.492537313432836,
+        5.686567164179104,
+        5.791044776119403
+      ]
+    }
+  },
+  "selection_role": "Foreground-Dice alternative, selected on validation before final test",
+  "selection_rule": "Highest validation Dice among pretrained trials with mean F1 within 0.005 of the primary instance model",
+  "test_evaluated": false,
+  "checkpoints": {
+    "42": {
+      "path": "outputs/unet_pretrained_postprocessing/round1_min_size/seed_42/best.pt",
+      "sha256": "074a196d1fd8671f25f8c3ce070733d3566d4c7eb009581b0e5397bbe3273e6a",
+      "watershed_parameters": {
+        "threshold": 0.5,
+        "min_distance": 8,
+        "min_size": 8,
+        "peak_threshold": 3.0,
+        "backend": "skimage"
+      }
+    },
+    "43": {
+      "path": "outputs/unet_pretrained_postprocessing/round1_min_size/seed_43/best.pt",
+      "sha256": "46ba61f9c517d87ebbd00716aaa4c9c157f53d855aaccafd1edc29fae3b26ab1",
+      "watershed_parameters": {
+        "threshold": 0.5,
+        "min_distance": 8,
+        "min_size": 8,
+        "peak_threshold": 3.0,
+        "backend": "skimage"
+      }
+    },
+    "44": {
+      "path": "outputs/unet_pretrained_postprocessing/round1_min_size/seed_44/best.pt",
+      "sha256": "7e1c54f442995f0202e42435115134fde0f218420d089d1026cc67893727bad1",
+      "watershed_parameters": {
+        "threshold": 0.5,
+        "min_distance": 8,
+        "min_size": 8,
+        "peak_threshold": 3.0,
+        "backend": "skimage"
+      }
+    }
+  }
+}

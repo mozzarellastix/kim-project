@@ -1,0 +1,42 @@
+FINAL MINOR REVISION — 2026-12-08
+Input: reports/project_report.final_revised.docx/.pdf (preserved).
+Outputs: reports/project_report.submission.docx/.pdf.
+
+No substantive scientific changes were necessary. All verified numerical results,
+the current annotation interpretation, title, research questions, section structure,
+six figures, table widths, team contributions, and AI statement were retained.
+No model training, inference, calibration, or model selection was performed.
+
+Only minor edits:
+- Prefer “dataset,” “original image resolution,” and clearer processing-time wording.
+  Model-specific losses/decoders are not confused with image resolution.
+- Expand MAE, IoU, FNR, TP/FP/FN, NMS, AP/mAP50, FPS, BCE, ReLU, HSV, RLE, RGB,
+  FP32, EMA, and SD at their relevant first uses; maintain the existing terminology
+  where it identifies a standard model or benchmark.
+- Label Table III “Pooled instance F1,” matching its actual aggregation. Change
+  Table V's “Recipe” header to “Configuration.” Numerical cells/bolding unchanged.
+- Explicitly restrict confidence0.25/NMS IoU0.50 to the original pretrained YOLO.
+  Controlled YOLO trained from scratch and uses validation-selected thresholds.
+- Add one brief distinction from the Caicedo studies, preserving the six-paper
+  thematic Related Work structure and closing position paragraph.
+- Identify compact U-Net as the simple neural comparator; retain the explanation
+  that CC tests watershed rather than neural versus classical segmentation.
+
+Verification completed:
+- All 79 released external masks rechecked; 7,764 positive labels versus 7,813
+  distinct same-label regions, with only the same two reused-label images affected.
+- All 36 corrected image-score rows recalculated from saved masks and matched.
+- All 1,422 corrected external rows, aggregate means/sample SD, and count groups
+  checked; foreground metrics, predictions/counts, and timings remain unchanged.
+- Twelve checkpoint hashes match the pre-test selection seal. The 6,608-file
+  manifest predating the correction remains unchanged.
+- Both table-regeneration commands executed successfully with archived data only,
+  writing fresh outputs under /tmp rather than altering original results.
+- Git remote reachable; archived versions match metadata; missing synchronization
+  documented in repository_sync.txt and its exact CSV inventory.
+- PDF exported directly from the editable Word source, with native equations;
+  every page rendered and inspected. No font/margin compression was used to force
+  a page cap absent from the template. Minor expansions affect pagination only.
+
+See template_compliance_checklist.txt, annotation_correction_explained.txt,
+repository_sync.txt, and unresolved_manual_review.txt for the final handoff.

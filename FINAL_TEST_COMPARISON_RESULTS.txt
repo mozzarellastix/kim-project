@@ -1,0 +1,81 @@
+FINAL 67-IMAGE TEST COMPARISON: U-NET VS YOLOV8N-SEG
+Date: 2026-11-23
+
+HISTORICAL SINGLE-SEED RESULTS. The new three-seed comparison on the separate
+65-image official test set is in results/three_seed/main_results.txt. See
+experiments/PROTOCOL.txt for the current experimental protocol.
+
+Protocol
+--------
+- Shared seed-42 split: 536 train, 67 validation, 67 final test images.
+- Both models used exactly the same image IDs in each partition.
+- U-Net was retrained on train only; checkpoint selection used validation only.
+- Watershed parameters were tuned on validation only and frozen before test:
+  threshold=0.50, min_distance=3, min_size=6, peak_threshold=1.5.
+- YOLO was trained on train only; checkpoint selection used validation only.
+- The 67 final test images were not used for model selection or watershed
+  tuning in this rerun.
+- These images were part of the earlier 134-image U-Net validation set.
+  The rerun separates training, validation, and test, but the test images
+  were exposed during earlier exploration; do not describe them as globally
+  untouched. See REPORT_TEMPLATE_AUDIT.txt.
+- Both final evaluations used the same 3,270 native-resolution test nuclei.
+- Timing for both pipelines used the same NVIDIA GeForce RTX 3060.
+
+Final test results
+------------------
+Metric                         U-Net + watershed    YOLOv8n-Seg
+Foreground Dice                      0.8536             0.9064
+Foreground IoU                       0.7632             0.8354
+Instance precision                   0.6541             0.8737
+Instance recall                      0.5719             0.8125
+Instance F1                          0.6102             0.8420
+False negative rate                  0.4281             0.1875
+DSB mAP (IoU 0.50:0.95)              0.2894             0.5805
+Mean merge errors / image            3.0149             1.5373
+Mean split errors / image            5.3731             1.0448
+Median end-to-end ms / image        35.9294            12.1262
+FPS from median latency             27.8324            82.4660
+
+YOLO improved instance F1 by 0.2318 absolute, reduced FNR by 0.2407
+absolute, and ran about 2.96 times faster by median end-to-end latency.
+
+Final test instance F1 by density tertile
+-----------------------------------------
+Density group                  U-Net + watershed    YOLOv8n-Seg
+Low                                   0.6309             0.9028
+Medium                                0.6991             0.9117
+High                                  0.5788             0.8151
+
+Artifacts
+---------
+- Final comparison figure:
+  results/final_test/yoloseg_vs_unet_comparison.png
+- U-Net final-test metrics:
+  outputs/final_test/unet/test/watershed_metrics.json
+- U-Net final-test per-image rows:
+  outputs/final_test/unet/test/watershed_per_image.csv
+- Frozen watershed parameters:
+  outputs/final_test/unet/watershed_parameters.json
+- YOLO final-test metrics:
+  outputs/final_test/yoloseg/yoloseg_metrics.json
+- YOLO final-test per-image rows:
+  outputs/final_test/yoloseg/yoloseg_per_image.csv
+- YOLO best checkpoint:
+  outputs/yolov8n_seg/train_run/weights/best.pt
+
+Remaining limitations
+---------------------
+- This is one seeded training run (seed 42) per model. The final report
+  template REQUIRES every method to use at least three random seeds and
+  report mean and standard deviation across seeds. These results do not yet
+  satisfy that requirement. Bootstrap intervals or repeated evaluation of
+  the same checkpoint do not replace independent seeded training runs.
+- YOLO starts from pretrained weights and uses 640 x 640 input; U-Net starts
+  from scratch and uses 128 x 128 input. The result compares the practical
+  pipelines, not architecture alone under equal pretraining/resolution.
+- Timing is practical end-to-end latency; preprocessing and batching differ
+  between pipelines. U-Net assigns batch-average inference time to each image;
+  YOLO measures individual-image latency. Rebenchmark with a common timing
+  protocol before making a controlled per-image speed comparison.
+- Nothing has been committed or pushed.

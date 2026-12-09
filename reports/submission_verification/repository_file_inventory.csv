@@ -1,0 +1,171 @@
+path,category,status
+CSCI6379_Final_Report_Template.docx,code / dependencies,tracked clean
+build_supplementary_figures.py,code / dependencies,untracked: add/synchronize intentionally
+evaluate_pristine_stage2.py,code / dependencies,tracked clean
+evaluate_supplementary_external.py,code / dependencies,untracked: add/synchronize intentionally
+evaluate_unet.py,code / dependencies,tracked clean
+evaluate_yoloseg.py,code / dependencies,tracked modified: synchronize changes
+experiments/MATCHED_RESOLUTION_PROTOCOL.txt,split / protocol / provenance,untracked: add/synchronize intentionally
+experiments/ORIGINAL_STUDY_PRESERVATION.json,split / protocol / provenance,untracked: add/synchronize intentionally
+experiments/PRISTINE_STAGE2_PROTOCOL.txt,split / protocol / provenance,tracked clean
+experiments/UNET_IMPROVEMENT_REPRODUCTION.txt,split / protocol / provenance,tracked clean
+experiments/pristine_stage2_source.json,split / protocol / provenance,tracked clean
+experiments/pristine_stage2_split.json,split / protocol / provenance,tracked clean
+experiments/pristine_stage2_test_access.json,split / protocol / provenance,tracked clean
+experiments/shared_split.json,split / protocol / provenance,tracked clean
+prepare_external_test.py,code / dependencies,tracked clean
+prepare_pristine_stage2.py,code / dependencies,tracked clean
+prepare_supplementary_external.py,code / dependencies,untracked: add/synchronize intentionally
+reports/final_revision/annotation_representation_audit.json,corrected evidence / report generation,untracked: add/synchronize intentionally
+reports/final_revision/build_corrected_supplement.py,corrected evidence / report generation,untracked: add/synchronize intentionally
+reports/final_revision/build_final_report.py,corrected evidence / report generation,untracked: add/synchronize intentionally
+reports/final_revision/changelog.txt,corrected evidence / report generation,untracked: add/synchronize intentionally
+reports/final_revision/citation_verification.txt,corrected evidence / report generation,untracked: add/synchronize intentionally
+reports/final_revision/correct_saved_external_scores.py,corrected evidence / report generation,untracked: add/synchronize intentionally
+reports/final_revision/corrected_external_comparison.pdf,corrected evidence / report generation,untracked: add/synchronize intentionally
+reports/final_revision/corrected_external_comparison.png,corrected evidence / report generation,untracked: add/synchronize intentionally
+reports/final_revision/corrected_external_results/annotation_counts.json,corrected evidence / report generation,untracked: add/synchronize intentionally
+reports/final_revision/corrected_external_results/controlled/unet/seed_42/connected_components_per_image.csv,corrected evidence / report generation,untracked: add/synchronize intentionally
+reports/final_revision/corrected_external_results/controlled/unet/seed_42/metrics.json,corrected evidence / report generation,untracked: add/synchronize intentionally
+reports/final_revision/corrected_external_results/controlled/unet/seed_42/per_image.csv,corrected evidence / report generation,untracked: add/synchronize intentionally
+reports/final_revision/corrected_external_results/controlled/unet/seed_43/connected_components_per_image.csv,corrected evidence / report generation,untracked: add/synchronize intentionally
+reports/final_revision/corrected_external_results/controlled/unet/seed_43/metrics.json,corrected evidence / report generation,untracked: add/synchronize intentionally
+reports/final_revision/corrected_external_results/controlled/unet/seed_43/per_image.csv,corrected evidence / report generation,untracked: add/synchronize intentionally
+reports/final_revision/corrected_external_results/controlled/unet/seed_44/connected_components_per_image.csv,corrected evidence / report generation,untracked: add/synchronize intentionally
+reports/final_revision/corrected_external_results/controlled/unet/seed_44/metrics.json,corrected evidence / report generation,untracked: add/synchronize intentionally
+reports/final_revision/corrected_external_results/controlled/unet/seed_44/per_image.csv,corrected evidence / report generation,untracked: add/synchronize intentionally
+reports/final_revision/corrected_external_results/controlled/yolo/seed_42/metrics.json,corrected evidence / report generation,untracked: add/synchronize intentionally
+reports/final_revision/corrected_external_results/controlled/yolo/seed_42/per_image.csv,corrected evidence / report generation,untracked: add/synchronize intentionally
+reports/final_revision/corrected_external_results/controlled/yolo/seed_43/metrics.json,corrected evidence / report generation,untracked: add/synchronize intentionally
+reports/final_revision/corrected_external_results/controlled/yolo/seed_43/per_image.csv,corrected evidence / report generation,untracked: add/synchronize intentionally
+reports/final_revision/corrected_external_results/controlled/yolo/seed_44/metrics.json,corrected evidence / report generation,untracked: add/synchronize intentionally
+reports/final_revision/corrected_external_results/controlled/yolo/seed_44/per_image.csv,corrected evidence / report generation,untracked: add/synchronize intentionally
+reports/final_revision/corrected_external_results/correction_provenance.json,corrected evidence / report generation,untracked: add/synchronize intentionally
+reports/final_revision/corrected_external_results/kromp_Ganglioneuroblastoma_8_annotation.npz,corrected evidence / report generation,untracked: add/synchronize intentionally
+reports/final_revision/corrected_external_results/kromp_otherspecimen_3_annotation.npz,corrected evidence / report generation,untracked: add/synchronize intentionally
+reports/final_revision/corrected_external_results/metric_summary.csv,corrected evidence / report generation,untracked: add/synchronize intentionally
+reports/final_revision/corrected_external_results/original/unet/seed_42/connected_components_per_image.csv,corrected evidence / report generation,untracked: add/synchronize intentionally
+reports/final_revision/corrected_external_results/original/unet/seed_42/metrics.json,corrected evidence / report generation,untracked: add/synchronize intentionally
+reports/final_revision/corrected_external_results/original/unet/seed_42/per_image.csv,corrected evidence / report generation,untracked: add/synchronize intentionally
+reports/final_revision/corrected_external_results/original/unet/seed_43/connected_components_per_image.csv,corrected evidence / report generation,untracked: add/synchronize intentionally
+reports/final_revision/corrected_external_results/original/unet/seed_43/metrics.json,corrected evidence / report generation,untracked: add/synchronize intentionally
+reports/final_revision/corrected_external_results/original/unet/seed_43/per_image.csv,corrected evidence / report generation,untracked: add/synchronize intentionally
+reports/final_revision/corrected_external_results/original/unet/seed_44/connected_components_per_image.csv,corrected evidence / report generation,untracked: add/synchronize intentionally
+reports/final_revision/corrected_external_results/original/unet/seed_44/metrics.json,corrected evidence / report generation,untracked: add/synchronize intentionally
+reports/final_revision/corrected_external_results/original/unet/seed_44/per_image.csv,corrected evidence / report generation,untracked: add/synchronize intentionally
+reports/final_revision/corrected_external_results/original/yolo/seed_42/metrics.json,corrected evidence / report generation,untracked: add/synchronize intentionally
+reports/final_revision/corrected_external_results/original/yolo/seed_42/per_image.csv,corrected evidence / report generation,untracked: add/synchronize intentionally
+reports/final_revision/corrected_external_results/original/yolo/seed_43/metrics.json,corrected evidence / report generation,untracked: add/synchronize intentionally
+reports/final_revision/corrected_external_results/original/yolo/seed_43/per_image.csv,corrected evidence / report generation,untracked: add/synchronize intentionally
+reports/final_revision/corrected_external_results/original/yolo/seed_44/metrics.json,corrected evidence / report generation,untracked: add/synchronize intentionally
+reports/final_revision/corrected_external_results/original/yolo/seed_44/per_image.csv,corrected evidence / report generation,untracked: add/synchronize intentionally
+reports/final_revision/corrected_external_results/summary.json,corrected evidence / report generation,untracked: add/synchronize intentionally
+reports/final_revision/corrected_qualitative_comparison.pdf,corrected evidence / report generation,untracked: add/synchronize intentionally
+reports/final_revision/corrected_qualitative_comparison.png,corrected evidence / report generation,untracked: add/synchronize intentionally
+reports/final_revision/corrected_qualitative_selection.json,corrected evidence / report generation,untracked: add/synchronize intentionally
+reports/final_revision/diagnostic_selection.json,corrected evidence / report generation,untracked: add/synchronize intentionally
+reports/final_revision/document_checks.json,corrected evidence / report generation,untracked: add/synchronize intentionally
+reports/final_revision/external_foreground_statistics.json,corrected evidence / report generation,untracked: add/synchronize intentionally
+reports/final_revision/figure1_complete_pipeline.pdf,corrected evidence / report generation,untracked: add/synchronize intentionally
+reports/final_revision/figure1_complete_pipeline.png,corrected evidence / report generation,untracked: add/synchronize intentionally
+reports/final_revision/figure6_split_diagnostic.pdf,corrected evidence / report generation,untracked: add/synchronize intentionally
+reports/final_revision/figure6_split_diagnostic.png,corrected evidence / report generation,untracked: add/synchronize intentionally
+reports/final_revision/final_verification.json,corrected evidence / report generation,untracked: add/synchronize intentionally
+reports/final_revision/manual_verification.txt,corrected evidence / report generation,untracked: add/synchronize intentionally
+reports/final_revision/numerical_audit.json,corrected evidence / report generation,untracked: add/synchronize intentionally
+reports/final_revision/preservation_before.json,corrected evidence / report generation,untracked: add/synchronize intentionally
+reports/final_revision/regenerate_tables.py,corrected evidence / report generation,untracked: add/synchronize intentionally
+reports/final_revision/template_compliance_checklist.txt,corrected evidence / report generation,untracked: add/synchronize intentionally
+reports/final_revision/text_changes.json,corrected evidence / report generation,untracked: add/synchronize intentionally
+reports/project_report.final_revised.docx,report source / deliverable,untracked: add/synchronize intentionally
+reports/project_report.revised.docx,report source / deliverable,untracked: add/synchronize intentionally
+reports/project_report.submission.docx,report source / deliverable,untracked: add/synchronize intentionally
+reports/project_report.submission.pdf,report source / deliverable,untracked: add/synchronize intentionally
+reports/submission_verification/annotation_audit.json,verification / submission,untracked: add/synchronize intentionally
+reports/submission_verification/annotation_correction_explained.txt,verification / submission,untracked: add/synchronize intentionally
+reports/submission_verification/build_submission.py,verification / submission,untracked: add/synchronize intentionally
+reports/submission_verification/changelog.txt,verification / submission,untracked: add/synchronize intentionally
+reports/submission_verification/correction_verification.json,verification / submission,untracked: add/synchronize intentionally
+reports/submission_verification/document_checks.json,verification / submission,untracked: add/synchronize intentionally
+reports/submission_verification/final_checks.py,verification / submission,untracked: add/synchronize intentionally
+reports/submission_verification/final_verification.json,verification / submission,untracked: add/synchronize intentionally
+reports/submission_verification/minor_text_changes.json,verification / submission,untracked: add/synchronize intentionally
+reports/submission_verification/preservation_before.json,verification / submission,untracked: add/synchronize intentionally
+reports/submission_verification/repository_file_inventory.csv,verification / submission,untracked: add/synchronize intentionally
+reports/submission_verification/repository_inventory.json,verification / submission,untracked: add/synchronize intentionally
+reports/submission_verification/repository_inventory.py,verification / submission,untracked: add/synchronize intentionally
+reports/submission_verification/repository_sync.txt,verification / submission,untracked: add/synchronize intentionally
+reports/submission_verification/template_compliance_checklist.txt,verification / submission,untracked: add/synchronize intentionally
+reports/submission_verification/unresolved_manual_review.txt,verification / submission,untracked: add/synchronize intentionally
+reports/submission_verification/verify_evidence.py,verification / submission,untracked: add/synchronize intentionally
+reports/supplementary_figures.final_revised.pdf,report source / deliverable,untracked: add/synchronize intentionally
+requirements-dev.txt,code / dependencies,tracked clean
+requirements.txt,code / dependencies,tracked clean
+results/matched_resolution_256/curve_summary.txt,controlled development evidence,untracked: add/synchronize intentionally
+results/matched_resolution_256/implementation_changes.txt,controlled development evidence,untracked: add/synchronize intentionally
+results/matched_resolution_256/independent_checks.json,controlled development evidence,untracked: add/synchronize intentionally
+results/matched_resolution_256/integrity_check.json,controlled development evidence,untracked: add/synchronize intentionally
+results/matched_resolution_256/original_training_curves.pdf,controlled development evidence,untracked: add/synchronize intentionally
+results/matched_resolution_256/original_training_curves.png,controlled development evidence,untracked: add/synchronize intentionally
+results/matched_resolution_256/progress.json,controlled development evidence,untracked: add/synchronize intentionally
+results/matched_resolution_256/protocol.txt,controlled development evidence,untracked: add/synchronize intentionally
+results/matched_resolution_256/run_provenance.json,controlled development evidence,untracked: add/synchronize intentionally
+results/matched_resolution_256/training_curves.pdf,controlled development evidence,untracked: add/synchronize intentionally
+results/matched_resolution_256/training_curves.png,controlled development evidence,untracked: add/synchronize intentionally
+results/matched_resolution_256/validation_comparison.png,controlled development evidence,untracked: add/synchronize intentionally
+results/matched_resolution_256/validation_results.txt,controlled development evidence,untracked: add/synchronize intentionally
+results/matched_resolution_256/validation_summary.csv,controlled development evidence,untracked: add/synchronize intentionally
+results/matched_resolution_256/validation_summary.json,controlled development evidence,untracked: add/synchronize intentionally
+results/pristine_stage2/density_results.png,original evidence,tracked clean
+results/pristine_stage2/development_data/data_summary.csv,original evidence,tracked clean
+results/pristine_stage2/development_data/data_summary.json,original evidence,tracked clean
+results/pristine_stage2/final_test_access.json,original evidence,tracked clean
+results/pristine_stage2/final_test_data/data_summary.csv,original evidence,tracked clean
+results/pristine_stage2/final_test_data/data_summary.json,original evidence,tracked clean
+results/pristine_stage2/interpretation.txt,original evidence,tracked clean
+results/pristine_stage2/main_results.png,original evidence,tracked clean
+results/pristine_stage2/main_results.txt,original evidence,tracked clean
+results/pristine_stage2/main_table.csv,original evidence,tracked clean
+results/pristine_stage2/protocol.txt,original evidence,tracked clean
+results/pristine_stage2/report_data_table.csv,original evidence,tracked clean
+results/pristine_stage2/run_provenance.json,original evidence,tracked clean
+results/pristine_stage2/seed_summary.csv,original evidence,tracked clean
+results/pristine_stage2/seed_summary.json,original evidence,tracked clean
+results/pristine_stage2/selection_seal.json,original evidence,tracked clean
+results/pristine_stage2/source_audit.json,original evidence,tracked clean
+results/pristine_stage2/split.json,original evidence,tracked clean
+results/supplementary_external/annotation_access.json,precorrection external evidence / selection provenance,untracked: add/synchronize intentionally
+results/supplementary_external/annotation_counts.json,precorrection external evidence / selection provenance,untracked: add/synchronize intentionally
+results/supplementary_external/annotation_format_headers.json,precorrection external evidence / selection provenance,untracked: add/synchronize intentionally
+results/supplementary_external/comparison.pdf,precorrection external evidence / selection provenance,untracked: add/synchronize intentionally
+results/supplementary_external/comparison.png,precorrection external evidence / selection provenance,untracked: add/synchronize intentionally
+results/supplementary_external/count_group_summary.csv,precorrection external evidence / selection provenance,untracked: add/synchronize intentionally
+results/supplementary_external/independent_checks.json,precorrection external evidence / selection provenance,untracked: add/synchronize intentionally
+results/supplementary_external/main_results.txt,precorrection external evidence / selection provenance,untracked: add/synchronize intentionally
+results/supplementary_external/qualitative_comparison.pdf,precorrection external evidence / selection provenance,untracked: add/synchronize intentionally
+results/supplementary_external/qualitative_comparison.png,precorrection external evidence / selection provenance,untracked: add/synchronize intentionally
+results/supplementary_external/qualitative_selection.json,precorrection external evidence / selection provenance,untracked: add/synchronize intentionally
+results/supplementary_external/seed_summary.csv,precorrection external evidence / selection provenance,untracked: add/synchronize intentionally
+results/supplementary_external/selection_seal.json,precorrection external evidence / selection provenance,untracked: add/synchronize intentionally
+results/supplementary_external/source_audit.json,precorrection external evidence / selection provenance,untracked: add/synchronize intentionally
+results/supplementary_external/summary.json,precorrection external evidence / selection provenance,untracked: add/synchronize intentionally
+results/supplementary_external/test_access.json,precorrection external evidence / selection provenance,untracked: add/synchronize intentionally
+run_matched_resolution.py,code / dependencies,untracked: add/synchronize intentionally
+src/__init__.py,code / dependencies,tracked clean
+src/controlled_evaluation.py,code / dependencies,untracked: add/synchronize intentionally
+src/controlled_training.py,code / dependencies,untracked: add/synchronize intentionally
+src/experiments.py,code / dependencies,tracked clean
+src/report_results.py,code / dependencies,tracked clean
+src/unet/__init__.py,code / dependencies,tracked clean
+src/unet/data.py,code / dependencies,tracked clean
+src/unet/evaluate_watershed.py,code / dependencies,tracked modified: synchronize changes
+src/unet/metrics.py,code / dependencies,tracked clean
+src/unet/model.py,code / dependencies,tracked clean
+src/unet/predict.py,code / dependencies,tracked clean
+src/unet/train.py,code / dependencies,tracked modified: synchronize changes
+src/unet/watershed.py,code / dependencies,tracked clean
+src/yoloseg/__init__.py,code / dependencies,tracked clean
+src/yoloseg/data.py,code / dependencies,tracked modified: synchronize changes
+src/yoloseg/evaluate.py,code / dependencies,tracked modified: synchronize changes
+src/yoloseg/metrics.py,code / dependencies,tracked clean
+src/yoloseg/train.py,code / dependencies,tracked modified: synchronize changes

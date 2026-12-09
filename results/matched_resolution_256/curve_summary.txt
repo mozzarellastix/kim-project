@@ -1,0 +1,17 @@
+SUPPLEMENTARY DEVELOPMENT CURVES: descriptive validation analysis only
+Fixed epoch-100 checkpoints were chosen before training. No external scores inform this analysis.
+Native validation metrics differ between models and must not be compared numerically.
+
+U-Net seed 42, val_dice: epochs61-80 mean 0.89412; epochs81-100 mean 0.89881; change +0.00469; final 0.90138; maximum 0.90157 at epoch 95.
+YOLO seed 42, metrics/mAP50-95(M): epochs61-80 mean 0.18080; epochs81-100 mean 0.18077; change -0.00003; final 0.18068; maximum 0.20172 at epoch 38.
+
+U-Net seed 43, val_dice: epochs61-80 mean 0.88861; epochs81-100 mean 0.89304; change +0.00443; final 0.89351; maximum 0.89743 at epoch 86.
+YOLO seed 43, metrics/mAP50-95(M): epochs61-80 mean 0.17909; epochs81-100 mean 0.17801; change -0.00108; final 0.18025; maximum 0.20712 at epoch 37.
+
+U-Net seed 44, val_dice: epochs61-80 mean 0.89051; epochs81-100 mean 0.89535; change +0.00483; final 0.89804; maximum 0.89804 at epoch 100.
+YOLO seed 44, metrics/mAP50-95(M): epochs61-80 mean 0.17889; epochs81-100 mean 0.18261; change +0.00372; final 0.18038; maximum 0.22223 at epoch 37.
+
+These summaries describe stability, not a proof of convergence or a stopping rule.
+Small remaining validation improvements do not justify changing the frozen training duration after external evaluation.
+
+YOLO training segmentation loss falls while validation segmentation loss rises late in all three histories, consistent with overfitting in that native loss. Native mask AP largely plateaus. U-Net retains modest late validation Dice gains. This budget comparison does not establish equal convergence or best-checkpoint performance.

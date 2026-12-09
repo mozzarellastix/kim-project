@@ -1,0 +1,55 @@
+U-NET REPORT DRAFT -- 2026-12-04
+
+Deliverables:
+- Silvia_UNet_Methodology_Results.docx: editable sections IV, V and VI.
+- Silvia_UNet_Methodology_Results.pdf: readable preview with text equations.
+- Silvia_UNet_Methodology_Results.txt: copy/paste text, tables and figure paths.
+
+Scope and style:
+The draft covers Silvia's U-Net method, relevant experimental setup, and results.
+It follows the team's existing proposal as the available writing sample, using
+plain academic prose and first-person plural. The YOLO row and comparisons are
+included to answer the joint research questions; its methodology is left for the
+other team member. The original report template was not overwritten. This is
+not a completed team report; introduction, related work, data section, discussion,
+conclusion, contributions, AI-use statement and availability sections still need
+to be assembled with the teammate's writing. Reference, table and figure numbers
+are local to this draft and need to be merged with the full report's numbering.
+
+YOLO clarification:
+We retained the standard YOLOv8n-Seg architecture and baseline training recipe.
+Earlier work did change shared-split handling, seed/provenance recording and
+common evaluation/timing code, and trained three baseline seeds. The final-stage
+comparison reused those existing checkpoints. The boundary-loss follow-up did
+not modify or train YOLO. Do not write that no YOLO-related code changed.
+
+Evidence:
+Final main scores/density/timing: results/pristine_stage2/seed_summary.json.
+U-Net architecture: src/unet/model.py; preprocessing: src/unet/data.py.
+Training records: outputs/unet_backend_standard/standard_watershed/seed_*/.
+Development: results/unet_step1_epochs20/, unet_improvements/,
+  unet_encoder_study/, unet_postprocessing/.
+Validation-only boundary follow-up: results/unet_boundary_study/.
+Citations checked against the original U-Net paper, Broad's official dataset
+page, and the official scikit-image API documentation.
+
+Chronology:
+The stage-two cohort was first scored after checkpoint/settings freeze. The
+boundary-loss follow-up came afterward, used train/validation only, and did not
+replace the selected model or rerun tests. This is explicitly disclosed.
+The 67 internal and 65 official stage-one historical test cohorts have prior
+exposure; the draft does not call those untouched. Image disjointness does not
+prove patient/specimen independence.
+
+Verification:
+Three result tables are generated from preserved JSON summaries. Best means in
+the final main table are bolded, with ties retained. The 72 protected earlier
+evidence files remain unchanged. No model training or inference was run while
+writing this draft. PDF pages were rendered and inspected, and PDF equations
+were checked for visibility. Native editable equations are preserved in Word;
+the PDF uses a text-equation export fallback for the local LibreOffice renderer.
+
+AI-use disclosure:
+Codex assisted with the experimental code, analysis, and drafting these sections.
+Include that accurately in the full report's AI-use statement and review the
+wording as a team before submission.

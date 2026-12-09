@@ -1,0 +1,35 @@
+REMAINING MANUAL ITEMS
+
+1. Simple-baseline interpretation
+Compact U-Net is a reasonable simple neural-network baseline against YOLO; a small
+CNN is explicitly allowed by the template. Connected components is a postprocessing
+baseline on the SAME U-Net output, not an independently classical segmentation
+baseline. Instructor confirmation is needed only if they intended a separate
+non-neural comparator. Do not add an experiment just because this is ambiguous.
+
+2. Repository / reproduction package
+The URL is the configured reachable Git remote, but required supplementary code,
+corrected results, and reports remain untracked or modified locally. Data, weights,
+and most prediction archives are Git-ignored. Review repository_sync.txt and the
+exact repository_file_inventory.csv; synchronize/supply intentionally. No files
+were committed, pushed, uploaded, or published in this task.
+
+3. Individual contributions
+Retained verbatim:
+Christian Saldana: YOLO model development and writing.
+Silvia Flores-Osuna: U-Net model development and writing.
+The U-Net handoff and presentation notes support the broad U-Net association;
+they do not establish who performed every supplementary task. Do not infer new
+human responsibilities from AI-generated files. Each author should confirm the
+statements and understand the complete project. AI disclosure remains explicit.
+
+4. Separate course policy
+The supplied template requires a 150–250-word abstract, numbered equations,
+three seeds, AI disclosure, and main text ending on page4 or later. It supplies
+no maximum page limit and does not establish the separate permission policy for
+AI-assisted experimentation/writing. Confirm any syllabus/LMS instructions.
+
+No unresolved numerical or annotation-correction issue was found in this final
+audit. No further training, calibration, model inference, or experimental expansion
+is needed. The manuscript files are complete; these author/instructor/sharing
+items prevent unconditional certification of public reproducibility or rubric acceptance.

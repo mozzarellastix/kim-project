@@ -1,0 +1,20 @@
+TEST RESULTS: mean +/- sample standard deviation over 3 seeds [42, 43, 44]
+Fixed split: 536 train / 67 val / 65 external_test images
+Official stage-one test images; excluded from recorded project training and selection.
+Timing: batch=1, image loading through postprocessing; hardware: NVIDIA GeForce RTX 3060
+
+Metric                    U-Net + connected components            U-Net + watershed                  YOLOv8n-Seg
+Foreground Dice                      0.7608 +/- 0.0345            0.7608 +/- 0.0345            0.8286 +/- 0.0092
+Foreground IoU                       0.6535 +/- 0.0324            0.6535 +/- 0.0324            0.7244 +/- 0.0107
+Instance precision                   0.5982 +/- 0.0335            0.4970 +/- 0.0313            0.8350 +/- 0.0093
+Instance recall                      0.2655 +/- 0.0306            0.3700 +/- 0.0352            0.7588 +/- 0.0057
+Instance F1                          0.3675 +/- 0.0349            0.4238 +/- 0.0308            0.7950 +/- 0.0012
+False negative rate                  0.7345 +/- 0.0306            0.6300 +/- 0.0352            0.2412 +/- 0.0057
+DSB mAP                              0.2417 +/- 0.0224            0.2216 +/- 0.0177            0.4038 +/- 0.0052
+Merge errors/image                   7.8667 +/- 0.5913            5.6564 +/- 1.3321            2.2667 +/- 0.8449
+Split errors/image                   0.1231 +/- 0.0705            5.0154 +/- 0.8943            2.1128 +/- 0.5312
+Median ms/image                      4.7277 +/- 0.2746           10.1274 +/- 0.5829           19.5375 +/- 0.5569
+FPS from median                   212.0132 +/- 12.7386           98.9680 +/- 5.8867           51.2110 +/- 1.4431
+
+Std uses n-1 denominator across independent training seeds, not across images.
+Full density, training-time, and paired-difference results: seed_summary.csv and seed_summary.json.

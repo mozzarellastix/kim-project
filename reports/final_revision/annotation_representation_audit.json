@@ -1,0 +1,27 @@
+{
+  "mismatched_images": [
+    {
+      "image_id": "kromp_Ganglioneuroblastoma_8",
+      "positive_ids": 183,
+      "same_label_connected_regions": 185,
+      "svg": {
+        "member": "groundtruth_svgs/Ganglioneuroblastoma_8.svg",
+        "paths": 0,
+        "polygons": 267
+      }
+    },
+    {
+      "image_id": "kromp_otherspecimen_3",
+      "positive_ids": 55,
+      "same_label_connected_regions": 102,
+      "svg": {
+        "member": "groundtruth_svgs/otherspecimen_3.svg",
+        "paths": 5,
+        "polygons": 104
+      }
+    }
+  ],
+  "positive_id_total": 7764,
+  "same_label_connected_total": 7813,
+  "method": "Read released TIFF; compare unique positive IDs against same-label 8-connected regions; no annotations/predictions/results changed."
+}

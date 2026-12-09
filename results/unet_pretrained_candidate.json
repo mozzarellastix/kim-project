@@ -1,0 +1,137 @@
+{
+  "directory": "outputs/unet_encoder_study/mobile_pretrained",
+  "configuration": {
+    "epochs": 40,
+    "image_size": 256,
+    "base_channels": 20,
+    "batch_size": 8,
+    "learning_rate": 0.001,
+    "weight_decay": 0.01,
+    "augmentation": "flips",
+    "architecture": "mobilenet_unet",
+    "pretrained_encoder": true
+  },
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "validation_metrics": {
+    "mean_fg_dice": {
+      "mean": 0.8804835175595735,
+      "std": 0.0036907860599447216,
+      "values": [
+        0.8847452620850147,
+        0.8783454383428252,
+        0.8783598522508806
+      ]
+    },
+    "mean_fg_iou": {
+      "mean": 0.8006088714083575,
+      "std": 0.0038349275065384823,
+      "values": [
+        0.8050262250748985,
+        0.7981320361910534,
+        0.7986683529591203
+      ]
+    },
+    "f1": {
+      "mean": 0.6221073236499808,
+      "std": 0.0015847241459033057,
+      "values": [
+        0.6234132581100141,
+        0.6203442879499218,
+        0.6225644248900063
+      ]
+    },
+    "precision": {
+      "mean": 0.6547205416785264,
+      "std": 0.002799161001564502,
+      "values": [
+        0.655786350148368,
+        0.6515450361604208,
+        0.6568302387267905
+      ]
+    },
+    "recall": {
+      "mean": 0.5925925925925927,
+      "std": 0.001301941142037227,
+      "values": [
+        0.5940860215053764,
+        0.5919952210274791,
+        0.5916965352449224
+      ]
+    },
+    "global_fnr": {
+      "mean": 0.4074074074074074,
+      "std": 0.001301941142037259,
+      "values": [
+        0.40591397849462363,
+        0.4080047789725209,
+        0.40830346475507767
+      ]
+    },
+    "mean_average_precision": {
+      "mean": 0.3190400400576287,
+      "std": 0.001976616349875257,
+      "values": [
+        0.3198136772280584,
+        0.3167936176595033,
+        0.3205128252853243
+      ]
+    },
+    "mean_merge_errors": {
+      "mean": 4.437810945273632,
+      "std": 0.3358485339649287,
+      "values": [
+        4.701492537313433,
+        4.552238805970149,
+        4.059701492537314
+      ]
+    },
+    "mean_split_errors": {
+      "mean": 5.621890547263681,
+      "std": 0.16508119425907503,
+      "values": [
+        5.447761194029851,
+        5.641791044776119,
+        5.776119402985074
+      ]
+    }
+  },
+  "checkpoints": {
+    "42": {
+      "path": "outputs/unet_encoder_study/mobile_pretrained/seed_42/best.pt",
+      "sha256": "074a196d1fd8671f25f8c3ce070733d3566d4c7eb009581b0e5397bbe3273e6a",
+      "watershed_parameters": {
+        "threshold": 0.5,
+        "min_distance": 8,
+        "min_size": 16,
+        "peak_threshold": 3.0,
+        "backend": "skimage"
+      }
+    },
+    "43": {
+      "path": "outputs/unet_encoder_study/mobile_pretrained/seed_43/best.pt",
+      "sha256": "46ba61f9c517d87ebbd00716aaa4c9c157f53d855aaccafd1edc29fae3b26ab1",
+      "watershed_parameters": {
+        "threshold": 0.5,
+        "min_distance": 8,
+        "min_size": 16,
+        "peak_threshold": 3.0,
+        "backend": "skimage"
+      }
+    },
+    "44": {
+      "path": "outputs/unet_encoder_study/mobile_pretrained/seed_44/best.pt",
+      "sha256": "7e1c54f442995f0202e42435115134fde0f218420d089d1026cc67893727bad1",
+      "watershed_parameters": {
+        "threshold": 0.5,
+        "min_distance": 8,
+        "min_size": 16,
+        "peak_threshold": 3.0,
+        "backend": "skimage"
+      }
+    }
+  }
+}

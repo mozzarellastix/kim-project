@@ -1,0 +1,565 @@
+{
+  "method": "Native released groundtruth TIFF union: count(label>0)/all pixels, pooled across 79 images. No predictions or inference.",
+  "images": 79,
+  "instances": 7813,
+  "foreground_pixels": 25856656,
+  "total_pixels": 99762548,
+  "foreground_percentage": 25.918199282560426,
+  "per_image": [
+    {
+      "image_id": "kromp_Ganglioneuroblastoma_0",
+      "pixels": 1119650,
+      "foreground_pixels": 105021,
+      "instances": 300,
+      "positive_label_id_count": 300
+    },
+    {
+      "image_id": "kromp_Ganglioneuroblastoma_1",
+      "pixels": 1119650,
+      "foreground_pixels": 127968,
+      "instances": 398,
+      "positive_label_id_count": 398
+    },
+    {
+      "image_id": "kromp_Ganglioneuroblastoma_10",
+      "pixels": 1392640,
+      "foreground_pixels": 56632,
+      "instances": 38,
+      "positive_label_id_count": 38
+    },
+    {
+      "image_id": "kromp_Ganglioneuroblastoma_2",
+      "pixels": 1119650,
+      "foreground_pixels": 126277,
+      "instances": 368,
+      "positive_label_id_count": 368
+    },
+    {
+      "image_id": "kromp_Ganglioneuroblastoma_3",
+      "pixels": 1119650,
+      "foreground_pixels": 203191,
+      "instances": 378,
+      "positive_label_id_count": 378
+    },
+    {
+      "image_id": "kromp_Ganglioneuroblastoma_4",
+      "pixels": 1119650,
+      "foreground_pixels": 114268,
+      "instances": 363,
+      "positive_label_id_count": 363
+    },
+    {
+      "image_id": "kromp_Ganglioneuroblastoma_6",
+      "pixels": 1392640,
+      "foreground_pixels": 55799,
+      "instances": 75,
+      "positive_label_id_count": 75
+    },
+    {
+      "image_id": "kromp_Ganglioneuroblastoma_7",
+      "pixels": 1119650,
+      "foreground_pixels": 289217,
+      "instances": 585,
+      "positive_label_id_count": 585
+    },
+    {
+      "image_id": "kromp_Ganglioneuroblastoma_8",
+      "pixels": 1119650,
+      "foreground_pixels": 84232,
+      "instances": 185,
+      "positive_label_id_count": 183
+    },
+    {
+      "image_id": "kromp_Ganglioneuroblastoma_9",
+      "pixels": 236500,
+      "foreground_pixels": 23310,
+      "instances": 83,
+      "positive_label_id_count": 83
+    },
+    {
+      "image_id": "kromp_Neuroblastoma_0",
+      "pixels": 1310720,
+      "foreground_pixels": 236894,
+      "instances": 30,
+      "positive_label_id_count": 30
+    },
+    {
+      "image_id": "kromp_Neuroblastoma_1",
+      "pixels": 1310720,
+      "foreground_pixels": 126314,
+      "instances": 15,
+      "positive_label_id_count": 15
+    },
+    {
+      "image_id": "kromp_Neuroblastoma_10",
+      "pixels": 1310720,
+      "foreground_pixels": 113723,
+      "instances": 16,
+      "positive_label_id_count": 16
+    },
+    {
+      "image_id": "kromp_Neuroblastoma_11",
+      "pixels": 1310720,
+      "foreground_pixels": 544061,
+      "instances": 66,
+      "positive_label_id_count": 66
+    },
+    {
+      "image_id": "kromp_Neuroblastoma_12",
+      "pixels": 1310720,
+      "foreground_pixels": 180584,
+      "instances": 22,
+      "positive_label_id_count": 22
+    },
+    {
+      "image_id": "kromp_Neuroblastoma_13",
+      "pixels": 1310720,
+      "foreground_pixels": 174242,
+      "instances": 13,
+      "positive_label_id_count": 13
+    },
+    {
+      "image_id": "kromp_Neuroblastoma_14",
+      "pixels": 1310720,
+      "foreground_pixels": 363890,
+      "instances": 59,
+      "positive_label_id_count": 59
+    },
+    {
+      "image_id": "kromp_Neuroblastoma_15",
+      "pixels": 1310720,
+      "foreground_pixels": 733072,
+      "instances": 124,
+      "positive_label_id_count": 124
+    },
+    {
+      "image_id": "kromp_Neuroblastoma_16",
+      "pixels": 1310720,
+      "foreground_pixels": 82610,
+      "instances": 16,
+      "positive_label_id_count": 16
+    },
+    {
+      "image_id": "kromp_Neuroblastoma_17",
+      "pixels": 1310720,
+      "foreground_pixels": 59807,
+      "instances": 12,
+      "positive_label_id_count": 12
+    },
+    {
+      "image_id": "kromp_Neuroblastoma_2",
+      "pixels": 1310720,
+      "foreground_pixels": 464450,
+      "instances": 60,
+      "positive_label_id_count": 60
+    },
+    {
+      "image_id": "kromp_Neuroblastoma_3",
+      "pixels": 1310720,
+      "foreground_pixels": 304674,
+      "instances": 48,
+      "positive_label_id_count": 48
+    },
+    {
+      "image_id": "kromp_Neuroblastoma_4",
+      "pixels": 1310720,
+      "foreground_pixels": 273506,
+      "instances": 31,
+      "positive_label_id_count": 31
+    },
+    {
+      "image_id": "kromp_Neuroblastoma_5",
+      "pixels": 1310720,
+      "foreground_pixels": 145798,
+      "instances": 18,
+      "positive_label_id_count": 18
+    },
+    {
+      "image_id": "kromp_Neuroblastoma_6",
+      "pixels": 1310720,
+      "foreground_pixels": 266480,
+      "instances": 26,
+      "positive_label_id_count": 26
+    },
+    {
+      "image_id": "kromp_Neuroblastoma_7",
+      "pixels": 1310720,
+      "foreground_pixels": 603884,
+      "instances": 72,
+      "positive_label_id_count": 72
+    },
+    {
+      "image_id": "kromp_Neuroblastoma_8",
+      "pixels": 1310720,
+      "foreground_pixels": 346069,
+      "instances": 40,
+      "positive_label_id_count": 40
+    },
+    {
+      "image_id": "kromp_Neuroblastoma_9",
+      "pixels": 1310720,
+      "foreground_pixels": 448117,
+      "instances": 60,
+      "positive_label_id_count": 60
+    },
+    {
+      "image_id": "kromp_normal_0",
+      "pixels": 1310720,
+      "foreground_pixels": 543099,
+      "instances": 21,
+      "positive_label_id_count": 21
+    },
+    {
+      "image_id": "kromp_normal_1",
+      "pixels": 1310720,
+      "foreground_pixels": 643855,
+      "instances": 28,
+      "positive_label_id_count": 28
+    },
+    {
+      "image_id": "kromp_normal_10",
+      "pixels": 1310720,
+      "foreground_pixels": 379134,
+      "instances": 30,
+      "positive_label_id_count": 30
+    },
+    {
+      "image_id": "kromp_normal_11",
+      "pixels": 1310720,
+      "foreground_pixels": 433748,
+      "instances": 19,
+      "positive_label_id_count": 19
+    },
+    {
+      "image_id": "kromp_normal_12",
+      "pixels": 1310720,
+      "foreground_pixels": 305580,
+      "instances": 38,
+      "positive_label_id_count": 38
+    },
+    {
+      "image_id": "kromp_normal_13",
+      "pixels": 1310720,
+      "foreground_pixels": 205802,
+      "instances": 25,
+      "positive_label_id_count": 25
+    },
+    {
+      "image_id": "kromp_normal_14",
+      "pixels": 1310720,
+      "foreground_pixels": 244645,
+      "instances": 26,
+      "positive_label_id_count": 26
+    },
+    {
+      "image_id": "kromp_normal_15",
+      "pixels": 1310720,
+      "foreground_pixels": 185266,
+      "instances": 17,
+      "positive_label_id_count": 17
+    },
+    {
+      "image_id": "kromp_normal_16",
+      "pixels": 1310720,
+      "foreground_pixels": 517927,
+      "instances": 25,
+      "positive_label_id_count": 25
+    },
+    {
+      "image_id": "kromp_normal_17",
+      "pixels": 1310720,
+      "foreground_pixels": 203994,
+      "instances": 23,
+      "positive_label_id_count": 23
+    },
+    {
+      "image_id": "kromp_normal_18",
+      "pixels": 1310720,
+      "foreground_pixels": 563706,
+      "instances": 21,
+      "positive_label_id_count": 21
+    },
+    {
+      "image_id": "kromp_normal_19",
+      "pixels": 1310720,
+      "foreground_pixels": 469885,
+      "instances": 19,
+      "positive_label_id_count": 19
+    },
+    {
+      "image_id": "kromp_normal_2",
+      "pixels": 1310720,
+      "foreground_pixels": 241092,
+      "instances": 26,
+      "positive_label_id_count": 26
+    },
+    {
+      "image_id": "kromp_normal_20",
+      "pixels": 1310720,
+      "foreground_pixels": 661604,
+      "instances": 51,
+      "positive_label_id_count": 51
+    },
+    {
+      "image_id": "kromp_normal_21",
+      "pixels": 1310720,
+      "foreground_pixels": 390770,
+      "instances": 40,
+      "positive_label_id_count": 40
+    },
+    {
+      "image_id": "kromp_normal_22",
+      "pixels": 1310720,
+      "foreground_pixels": 534345,
+      "instances": 57,
+      "positive_label_id_count": 57
+    },
+    {
+      "image_id": "kromp_normal_23",
+      "pixels": 1310720,
+      "foreground_pixels": 381096,
+      "instances": 27,
+      "positive_label_id_count": 27
+    },
+    {
+      "image_id": "kromp_normal_24",
+      "pixels": 1310720,
+      "foreground_pixels": 505150,
+      "instances": 21,
+      "positive_label_id_count": 21
+    },
+    {
+      "image_id": "kromp_normal_25",
+      "pixels": 1310720,
+      "foreground_pixels": 697295,
+      "instances": 26,
+      "positive_label_id_count": 26
+    },
+    {
+      "image_id": "kromp_normal_26",
+      "pixels": 1310720,
+      "foreground_pixels": 464160,
+      "instances": 32,
+      "positive_label_id_count": 32
+    },
+    {
+      "image_id": "kromp_normal_27",
+      "pixels": 1310720,
+      "foreground_pixels": 346633,
+      "instances": 31,
+      "positive_label_id_count": 31
+    },
+    {
+      "image_id": "kromp_normal_28",
+      "pixels": 1310720,
+      "foreground_pixels": 407336,
+      "instances": 18,
+      "positive_label_id_count": 18
+    },
+    {
+      "image_id": "kromp_normal_29",
+      "pixels": 1310720,
+      "foreground_pixels": 205596,
+      "instances": 23,
+      "positive_label_id_count": 23
+    },
+    {
+      "image_id": "kromp_normal_3",
+      "pixels": 1310720,
+      "foreground_pixels": 557459,
+      "instances": 28,
+      "positive_label_id_count": 28
+    },
+    {
+      "image_id": "kromp_normal_30",
+      "pixels": 1310720,
+      "foreground_pixels": 615673,
+      "instances": 41,
+      "positive_label_id_count": 41
+    },
+    {
+      "image_id": "kromp_normal_31",
+      "pixels": 1310720,
+      "foreground_pixels": 194466,
+      "instances": 22,
+      "positive_label_id_count": 22
+    },
+    {
+      "image_id": "kromp_normal_32",
+      "pixels": 1310720,
+      "foreground_pixels": 670959,
+      "instances": 34,
+      "positive_label_id_count": 34
+    },
+    {
+      "image_id": "kromp_normal_33",
+      "pixels": 1310720,
+      "foreground_pixels": 549059,
+      "instances": 23,
+      "positive_label_id_count": 23
+    },
+    {
+      "image_id": "kromp_normal_34",
+      "pixels": 1392640,
+      "foreground_pixels": 223094,
+      "instances": 833,
+      "positive_label_id_count": 833
+    },
+    {
+      "image_id": "kromp_normal_35",
+      "pixels": 1392640,
+      "foreground_pixels": 258645,
+      "instances": 68,
+      "positive_label_id_count": 68
+    },
+    {
+      "image_id": "kromp_normal_36",
+      "pixels": 1392640,
+      "foreground_pixels": 221270,
+      "instances": 67,
+      "positive_label_id_count": 67
+    },
+    {
+      "image_id": "kromp_normal_37",
+      "pixels": 1392640,
+      "foreground_pixels": 271410,
+      "instances": 66,
+      "positive_label_id_count": 66
+    },
+    {
+      "image_id": "kromp_normal_38",
+      "pixels": 1392640,
+      "foreground_pixels": 249592,
+      "instances": 75,
+      "positive_label_id_count": 75
+    },
+    {
+      "image_id": "kromp_normal_39",
+      "pixels": 1392640,
+      "foreground_pixels": 223276,
+      "instances": 66,
+      "positive_label_id_count": 66
+    },
+    {
+      "image_id": "kromp_normal_4",
+      "pixels": 1310720,
+      "foreground_pixels": 121232,
+      "instances": 15,
+      "positive_label_id_count": 15
+    },
+    {
+      "image_id": "kromp_normal_40",
+      "pixels": 1392640,
+      "foreground_pixels": 288310,
+      "instances": 71,
+      "positive_label_id_count": 71
+    },
+    {
+      "image_id": "kromp_normal_5",
+      "pixels": 1310720,
+      "foreground_pixels": 297891,
+      "instances": 25,
+      "positive_label_id_count": 25
+    },
+    {
+      "image_id": "kromp_normal_6",
+      "pixels": 1310720,
+      "foreground_pixels": 696689,
+      "instances": 51,
+      "positive_label_id_count": 51
+    },
+    {
+      "image_id": "kromp_normal_7",
+      "pixels": 1310720,
+      "foreground_pixels": 582784,
+      "instances": 25,
+      "positive_label_id_count": 25
+    },
+    {
+      "image_id": "kromp_normal_8",
+      "pixels": 1310720,
+      "foreground_pixels": 462625,
+      "instances": 45,
+      "positive_label_id_count": 45
+    },
+    {
+      "image_id": "kromp_normal_9",
+      "pixels": 1310720,
+      "foreground_pixels": 538916,
+      "instances": 23,
+      "positive_label_id_count": 23
+    },
+    {
+      "image_id": "kromp_otherspecimen_0",
+      "pixels": 1310720,
+      "foreground_pixels": 253336,
+      "instances": 24,
+      "positive_label_id_count": 24
+    },
+    {
+      "image_id": "kromp_otherspecimen_1",
+      "pixels": 1310720,
+      "foreground_pixels": 98604,
+      "instances": 265,
+      "positive_label_id_count": 265
+    },
+    {
+      "image_id": "kromp_otherspecimen_2",
+      "pixels": 1310720,
+      "foreground_pixels": 658130,
+      "instances": 203,
+      "positive_label_id_count": 203
+    },
+    {
+      "image_id": "kromp_otherspecimen_3",
+      "pixels": 773682,
+      "foreground_pixels": 237635,
+      "instances": 102,
+      "positive_label_id_count": 55
+    },
+    {
+      "image_id": "kromp_otherspecimen_4",
+      "pixels": 1048576,
+      "foreground_pixels": 126527,
+      "instances": 100,
+      "positive_label_id_count": 100
+    },
+    {
+      "image_id": "kromp_otherspecimen_5",
+      "pixels": 1048576,
+      "foreground_pixels": 188381,
+      "instances": 20,
+      "positive_label_id_count": 20
+    },
+    {
+      "image_id": "kromp_otherspecimen_6",
+      "pixels": 1048576,
+      "foreground_pixels": 167032,
+      "instances": 969,
+      "positive_label_id_count": 969
+    },
+    {
+      "image_id": "kromp_otherspecimen_7",
+      "pixels": 1048576,
+      "foreground_pixels": 304359,
+      "instances": 135,
+      "positive_label_id_count": 135
+    },
+    {
+      "image_id": "kromp_otherspecimen_8",
+      "pixels": 1048576,
+      "foreground_pixels": 336632,
+      "instances": 147,
+      "positive_label_id_count": 147
+    },
+    {
+      "image_id": "kromp_otherspecimen_9",
+      "pixels": 1048576,
+      "foreground_pixels": 276862,
+      "instances": 125,
+      "positive_label_id_count": 125
+    }
+  ],
+  "positive_label_id_count": 7764,
+  "instance_definition": "8-connected regions within each positive TIFF label value"
+}

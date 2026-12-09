@@ -1,0 +1,52 @@
+U-NET BOUNDARY-WEIGHTING STUDY -- VALIDATION ONLY
+Specified 2026-12-04 before training either candidate.
+
+Question: does emphasizing background gaps between distinct nuclei during
+training improve instance separation under unchanged postprocessing?
+
+Baseline: existing selected classic U-Net from
+results/unet_postprocessing/selected_model.json. Preserve its three checkpoints,
+validation metrics, and per-seed watershed parameters. Do not replace the final
+report model based on this study or rerun any test set.
+
+Two independently specified candidates: boundary strength 5 and 10, each with
+distance sigma=2 network-input pixels. Train all three seeds 42,43,44 from
+scratch for each candidate; do not select a seed. Everything else is unchanged:
+536 train/67 validation IDs, classic base_channels=20, image_size=128, 40 epochs,
+batch=8, AdamW LR=.001, weight_decay=.01, flips, workers=0, cached arrays,
+plateau scheduler, best validation Dice checkpoint at threshold .5.
+
+For each original instance mask, resize with nearest-neighbor interpolation
+to the input grid. Find distances d1,d2 to the nearest two distinct nonempty
+instance masks. On background pixels only, use BCE weights
+1 + strength * exp(-(d1+d2)^2/(2*sigma^2)); foreground has weight 1.
+With fewer than two surviving instances, weights are uniformly 1.
+Normalize weighted BCE by the sum of weights. Keep the existing 50/50 BCE/Dice
+mixture and unchanged semantic union targets. No synthetic gap pixels, new
+output head, architecture or target-class changes. This is a background-gap
+weighting adaptation motivated by the original U-Net paper, not an exact
+reproduction of its class-balanced cross-entropy and modified separation labels.
+Reference: https://arxiv.org/pdf/1505.04597.
+
+Use unweighted validation loss and unchanged validation Dice checkpointing.
+Evaluate each new checkpoint on the 67 validation images ONLY, with the frozen
+baseline's watershed parameters for the corresponding seed; no calibration.
+Compare foreground Dice/IoU, pooled instance F1 at IoU .50, precision/recall,
+DSB-style mAP, merge and split errors. Report mean and sample std (ddof=1),
+all seed values, and paired differences from baseline. Include connected
+components as a postprocessing ablation using the same probability maps.
+
+An improvement qualifies if mean validation F1 increases at least .005,
+at least 2/3 seeds improve F1, and mean validation Dice drops no more than .01.
+Compare each candidate to the original baseline, not to the previous candidate.
+If both qualify, prefer greater mean F1; if neither qualifies retain baseline.
+Keep all negative results. Complete both candidates; no additional adaptive
+training search in this study. Fixed watershed settings isolate training effects
+but do not measure the optimum after candidate-specific calibration.
+
+Stage-two results have already been seen. This follow-up is exploratory.
+Neither the 106 stage-two test images nor the previously explored 65 official
+stage-one or 67 internal test images may be loaded or scored by this runner.
+Archive hashes of existing baseline models and report/test artifacts and verify
+them at completion. New outputs belong in outputs/unet_boundary_study/ and
+results/unet_boundary_study/; never overwrite prior evidence.
